@@ -1,7 +1,7 @@
 -- =====================================================================
 -- BD ADO | Datos de ejemplo: CUENTA (1400 registros)
 -- Valores escritos directamente (sin random, arrays ni funciones).
--- Requisito: ya cargaste 01_datos_cliente.sql (clientes 1 a 2000) y cuenta está vacía.
+-- cliente.sql (clientes 1 a 2000) y cuenta está vacía.
 -- 1400 de los 2000 clientes tienen cuenta; los otros 600 son invitados (sin cuenta).
 -- password_hash: hash FICTICIO con forma de bcrypt; no corresponde a ninguna contraseña real.
 -- genero NULL = sin dato (la columna es opcional).
