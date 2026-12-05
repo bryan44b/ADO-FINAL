@@ -1,5 +1,5 @@
 -- =====================================================================
--- BD ADO | Datos de ejemplo: CLIENTE (2000 registros)
+-- BD ADO: CLIENTE (2000 registros)
 -- Los IDs van explícitos (1 a 2000). Al final se ajusta el contador de IDENTITY
 -- Si el script se ejecuta dos veces, falla por llave primaria (no duplica datos).
 -- Para repetir la carga:  TRUNCATE cliente RESTART IDENTITY CASCADE;  (borra todo lo que dependa de cliente)
