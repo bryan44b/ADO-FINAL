@@ -1,1 +1,4 @@
-CREATE TABLE
+
+
+
+SET empleado 
