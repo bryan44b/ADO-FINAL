@@ -8527,7 +8527,7 @@ INSERT INTO public.autobus VALUES (8500, 8500, 'ADO0008500', 'Modelo 0008500', 4
 -- Name: autobus_autobus_id_seq; Type: SEQUENCE SET; Schema: public; Owner: codespace
 --
 
-SELECT pg_catalog.setval('public.autobus_autobus_id_seq', 1000000, true);
+SELECT pg_catalog.setval('public.autobus_autobus_id_seq', 8500, true);
 
 
 --
