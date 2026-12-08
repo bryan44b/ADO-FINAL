@@ -2,14 +2,14 @@
 -- BD ADO | Datos de ejemplo: DETALLE_DISPONIBILIDAD
 -- Módulo 6: Venta (3 de 6)
 -- Depende de: detalle_carrito.sql, carrito_reservacion.sql, tarifa.sql, categoria_pasajero,
---             y del módulo de rutas: parada_ruta, corrida, autobus, asiento, disponibilidad.
+--             y del módulo de rutas: tramo, corrida, autobus, asiento, disponibilidad.
 --
 -- Cómo se llena (bloque DO, un pasajero a la vez, en orden de detalle_id):
 --   1. Del detalle toma la tarifa (origen, destino, marca) y busca una corrida de esa marca cuya ruta
 --      pase por el origen y luego por el destino, que salga entre 1 hora y 90 días después de crear
 --      el carrito (1 día mínimo en los carritos de cambio). Reparte las corridas en orden de salida.
 --   2. Los pasajeros de un mismo carrito prefieren la misma corrida.
---   3. Busca un asiento cuyos tramos (paradas desde el origen hasta antes del destino) estén todos
+--   3. Busca un asiento cuyos tramos (del que sale del origen al que llega al destino) estén todos
 --      'libre' y respeta cupo_por_corrida de la categoría. Inserta una fila por tramo.
 --   4. Marca esos tramos en disponibilidad: 'vendido' si el carrito está pagado, o 'bloqueado'
 --      (con bloqueo_expira = expira_en del carrito) si está pendiente.
@@ -17,8 +17,8 @@
 --      reemplazo se libera el asiento del boleto original.
 --   * No se llenan: carritos 'expirado' (los asientos se liberan) ni categorías con ocupa_asiento = FALSE
 --     (p. ej. bebé en brazos: no ocupa asiento).
---   * Se asume que disponibilidad tiene un registro por (asiento, parada) para cada parada de la ruta
---     que sale de esa parada (tramo parada -> siguiente parada).
+--   * Se asume que disponibilidad tiene un registro por (asiento, tramo) para cada tramo de la ruta
+--     de la corrida.
 -- Si el script se ejecuta dos veces no duplica filas (omite los detalles que ya tienen asiento).
 -- Para repetir la carga:  TRUNCATE detalle_disponibilidad;
 --                         UPDATE disponibilidad SET estado = 'libre', bloqueo_expira = NULL WHERE estado <> 'libre';
@@ -88,14 +88,14 @@ BEGIN
             FOR c IN
                 SELECT co.corrida_id,
                        co.ruta_id,
-                       po.secuencia AS so,
-                       pd.secuencia AS sd
-                FROM parada_ruta po
-                JOIN parada_ruta pd ON pd.ruta_id = po.ruta_id AND pd.secuencia > po.secuencia
-                JOIN corrida co     ON co.ruta_id = po.ruta_id
-                JOIN autobus au     ON au.autobus_id = co.autobus_id
-                WHERE po.terminal_id = r.terminal_origen_id
-                  AND pd.terminal_id = r.terminal_destino_id
+                       t1.secuencia AS so,          -- primer tramo del viaje (sale del origen)
+                       t2.secuencia AS sd           -- último tramo del viaje (llega al destino)
+                FROM tramo t1
+                JOIN tramo t2   ON t2.ruta_id = t1.ruta_id AND t2.secuencia >= t1.secuencia
+                JOIN corrida co ON co.ruta_id = t1.ruta_id
+                JOIN autobus au ON au.autobus_id = co.autobus_id
+                WHERE t1.terminal_origen_id  = r.terminal_origen_id
+                  AND t2.terminal_destino_id = r.terminal_destino_id
                   AND au.marca_id    = r.marca_id
                   AND co.estado     <> 'cancelada'
                   AND co.fecha_hora_salida BETWEEN r.fecha_creacion + v_min_adv
@@ -119,18 +119,18 @@ BEGIN
 
                 -- Número de tramos que cubre el viaje
                 SELECT COUNT(*) INTO v_ntramos
-                FROM parada_ruta
-                WHERE ruta_id = c.ruta_id AND secuencia >= c.so AND secuencia < c.sd;
+                FROM tramo
+                WHERE ruta_id = c.ruta_id AND secuencia BETWEEN c.so AND c.sd;
 
                 -- Primer asiento con todos los tramos libres
                 v_asiento := NULL;
                 SELECT a.asiento_id INTO v_asiento
                 FROM asiento a
                 JOIN disponibilidad d ON d.asiento_id = a.asiento_id
-                JOIN parada_ruta p    ON p.parada_id = d.parada_id
+                JOIN tramo tr         ON tr.tramo_id = d.tramo_id
                 WHERE a.corrida_id = c.corrida_id
-                  AND p.ruta_id = c.ruta_id
-                  AND p.secuencia >= c.so AND p.secuencia < c.sd
+                  AND tr.ruta_id = c.ruta_id
+                  AND tr.secuencia BETWEEN c.so AND c.sd
                 GROUP BY a.asiento_id
                 HAVING COUNT(*) = v_ntramos AND bool_and(d.estado = 'libre')
                 ORDER BY a.asiento_id
@@ -142,20 +142,20 @@ BEGIN
                 INSERT INTO detalle_disponibilidad (detalle_id, disponibilidad_id)
                 SELECT r.detalle_id, d.disponibilidad_id
                 FROM disponibilidad d
-                JOIN parada_ruta p ON p.parada_id = d.parada_id
+                JOIN tramo tr ON tr.tramo_id = d.tramo_id
                 WHERE d.asiento_id = v_asiento
-                  AND p.ruta_id = c.ruta_id
-                  AND p.secuencia >= c.so AND p.secuencia < c.sd;
+                  AND tr.ruta_id = c.ruta_id
+                  AND tr.secuencia BETWEEN c.so AND c.sd;
 
                 -- Ocupa los tramos: vendido (pagado) o bloqueado mientras se paga (pendiente)
                 UPDATE disponibilidad d
                 SET estado         = CASE WHEN r.estado_carrito = 'pagado' THEN 'vendido' ELSE 'bloqueado' END,
                     bloqueo_expira = CASE WHEN r.estado_carrito = 'pagado' THEN NULL ELSE r.expira_en END
-                FROM parada_ruta p
-                WHERE p.parada_id = d.parada_id
+                FROM tramo tr
+                WHERE tr.tramo_id = d.tramo_id
                   AND d.asiento_id = v_asiento
-                  AND p.ruta_id = c.ruta_id
-                  AND p.secuencia >= c.so AND p.secuencia < c.sd;
+                  AND tr.ruta_id = c.ruta_id
+                  AND tr.secuencia BETWEEN c.so AND c.sd;
 
                 -- Manejo de cambios de boleto
                 IF r.estado_detalle = 'cambiado' THEN
