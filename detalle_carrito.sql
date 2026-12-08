@@ -2,7 +2,7 @@
 -- BD ADO | Datos de ejemplo: DETALLE_CARRITO (aprox. 850 pasajeros en los 500 carritos)
 -- Módulo 6: Venta (2 de 6)
 -- Depende de: carrito_reservacion.sql, tarifa.sql, tipo_tarifa.sql, categoria_pasajero,
---             y para elegir tarifas "vendibles": parada_ruta, corrida y autobus.
+--             y para elegir tarifas "vendibles": tramo, corrida y autobus.
 --
 -- Reglas usadas (determinísticas, sin random):
 --   * Pasajeros por carrito: id%10 = 6,7 -> 2; 8 -> 3; 9 -> 4; el resto -> 1.
@@ -42,12 +42,12 @@ WHERE t.vigencia_inicio <= DATE '2026-01-02'
   AND t.vigencia_fin    >= DATE '2026-12-07'
   AND EXISTS (
         SELECT 1
-        FROM parada_ruta po
-        JOIN parada_ruta pd ON pd.ruta_id = po.ruta_id AND pd.secuencia > po.secuencia
-        JOIN corrida co     ON co.ruta_id = po.ruta_id AND co.estado <> 'cancelada'
-        JOIN autobus au     ON au.autobus_id = co.autobus_id AND au.marca_id = t.marca_id
-        WHERE po.terminal_id = t.terminal_origen_id
-          AND pd.terminal_id = t.terminal_destino_id
+        FROM tramo tro
+        JOIN tramo trd  ON trd.ruta_id = tro.ruta_id AND trd.secuencia >= tro.secuencia
+        JOIN corrida co ON co.ruta_id = tro.ruta_id AND co.estado <> 'cancelada'
+        JOIN autobus au ON au.autobus_id = co.autobus_id AND au.marca_id = t.marca_id
+        WHERE tro.terminal_origen_id  = t.terminal_origen_id
+          AND trd.terminal_destino_id = t.terminal_destino_id
   );
 
 INSERT INTO detalle_carrito
