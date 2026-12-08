@@ -1,3 +1,9 @@
+-- =====================================================================
+-- Inserciones generadas para BD ADO | Tabla: autobus (09 de 30)
+-- Depende de: marca (06)
+-- Alineado con las 4 marcas: ADO Platino, AU, ADO GL, ADO
+-- =====================================================================
+
 SET client_encoding = 'UTF8';
 BEGIN;
 INSERT INTO autobus (marca_id, matricula, modelo, numero_asientos, estado_autobus) VALUES (1, 'AD0001AAB', 'Volvo 9800 DD', 27, 'activo');
@@ -8500,4 +8506,5 @@ INSERT INTO autobus (marca_id, matricula, modelo, numero_asientos, estado_autobu
 INSERT INTO autobus (marca_id, matricula, modelo, numero_asientos, estado_autobus) VALUES (2, 'AD8498QUC', 'Hino RK8J', 49, 'activo');
 INSERT INTO autobus (marca_id, matricula, modelo, numero_asientos, estado_autobus) VALUES (3, 'AD8499QUD', 'Volvo 9800', 36, 'activo');
 INSERT INTO autobus (marca_id, matricula, modelo, numero_asientos, estado_autobus) VALUES (4, 'AD8500QUE', 'Volvo 9700 Grand L', 40, 'activo');
+
 COMMIT;
