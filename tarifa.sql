@@ -2,7 +2,7 @@
 -- BD ADO | Datos de tarifas: TARIFA
 -- Módulo 5: Tarifas y tipos de pasajero
 -- Depende de: terminal.sql, marca.sql.
--- Cubre el 100% de los 6300 pares únicos de origen-destino derivables de parada_ruta.sql
+-- Cubre el 100% de los 6300 pares únicos de origen-destino derivables de tramo.sql
 -- en las 5 clases de servicio (marca_id 1 a 5), calibrado con tarifas reales de ADO.
 -- Vigencia: 2026-01-01 a 2026-12-31 (y tarifario base 2025 para histórico).
 -- Si el script se ejecuta dos veces, falla por llave primaria (no duplica datos).

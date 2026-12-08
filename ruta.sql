@@ -1,7 +1,7 @@
 -- =====================================================================
 -- BD ADO: RUTA (5516 registros)
 -- Incluye las 129 rutas matrices troncales/regionales del Mapa Oficial Mobility ADO + los 5387 pares únicos
--- de https://www.ado.com.mx/sitemap.xml, todos con nombres simples 'ORIGEN - DESTINO' (terminales detalladas en parada_ruta.sql).
+-- de https://www.ado.com.mx/sitemap.xml, todos con nombres simples 'ORIGEN - DESTINO' (tramos detallados en tramo.sql).
 -- Las primeras rutas corresponden a Coatza-Mina-Córdoba-Puebla-CDMX, Coatza-Mina-Acayucan-Veracruz y Coatza-Villahermosa-Mérida-Cancún.
 -- Depende de: ninguna.
 -- Si el script se ejecuta dos veces, falla por llave primaria (no duplica datos).
