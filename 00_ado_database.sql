@@ -210,7 +210,7 @@ CREATE TABLE corrida (
     CONSTRAINT pk_corrida PRIMARY KEY (corrida_id),
     CONSTRAINT fk_corrida_autobus FOREIGN KEY (autobus_id) REFERENCES autobus (autobus_id),
     CONSTRAINT fk_corrida_ruta FOREIGN KEY (ruta_id) REFERENCES ruta (ruta_id),
-    CONSTRAINT ck_corrida_tipo CHECK (tipo_corrida IN ('directo', 'con_escalas')),
+    CONSTRAINT ck_corrida_tipo CHECK (tipo_corrida IN ('directo', 'de_paso')),
     CONSTRAINT ck_corrida_estado CHECK (estado IN ('programada', 'abordando', 'en_ruta', 'finalizada', 'cancelada')),
     CONSTRAINT ck_corrida_anden CHECK (anden > 0),
     CONSTRAINT ck_corrida_puerta CHECK (puerta > 0)
