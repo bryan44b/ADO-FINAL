@@ -193,7 +193,8 @@ CREATE TABLE autobus (
 
 -- =====================================================================
 -- BD ADO | Tabla: corrida  (10 de 30)
--- Viaje concreto de una ruta en una fecha y hora.
+-- Viaje concreto de una ruta en una fecha y hora, con el andén y la puerta
+-- de donde sale en su terminal de origen.
 -- Depende de: autobus, ruta
 -- =====================================================================
 
@@ -204,11 +205,15 @@ CREATE TABLE corrida (
     fecha_hora_salida  TIMESTAMP   NOT NULL,
     tipo_corrida       VARCHAR(20) NOT NULL,
     estado             VARCHAR(20) NOT NULL DEFAULT 'programada',
+    anden              SMALLINT    NOT NULL,   -- andén de la terminal de origen donde se estaciona el autobús
+    puerta             SMALLINT    NOT NULL,   -- puerta (sala de abordar) por la que pasan los pasajeros
     CONSTRAINT pk_corrida PRIMARY KEY (corrida_id),
     CONSTRAINT fk_corrida_autobus FOREIGN KEY (autobus_id) REFERENCES autobus (autobus_id),
     CONSTRAINT fk_corrida_ruta FOREIGN KEY (ruta_id) REFERENCES ruta (ruta_id),
     CONSTRAINT ck_corrida_tipo CHECK (tipo_corrida IN ('directo', 'con_escalas')),
-    CONSTRAINT ck_corrida_estado CHECK (estado IN ('programada', 'abordando', 'en_ruta', 'finalizada', 'cancelada'))
+    CONSTRAINT ck_corrida_estado CHECK (estado IN ('programada', 'abordando', 'en_ruta', 'finalizada', 'cancelada')),
+    CONSTRAINT ck_corrida_anden CHECK (anden > 0),
+    CONSTRAINT ck_corrida_puerta CHECK (puerta > 0)
 );
 
 -- =====================================================================
