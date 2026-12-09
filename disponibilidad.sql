@@ -1,24 +1,31 @@
 -- =====================================================================
--- BD ADO | Datos de ejemplo: DISPONIBILIDAD (pendiente: aún sin registros)
+-- BD ADO | Datos de ejemplo: DISPONIBILIDAD (uno por asiento y tramo de cada corrida; 3969145 registros)
 -- BD ADO | Tabla: disponibilidad  (12 de 30)
 -- Estado de cada asiento en cada tramo de la corrida.
 -- Depende de: asiento.sql, corrida.sql, tramo.sql.
 --
--- Reglas que deben cumplir los datos para que concuerden con el resto de la base:
+-- Cómo se llena (INSERT ... SELECT, sin random):
 --   * Un registro por cada (asiento, tramo) de la ruta de la corrida del asiento: si la ruta tiene
 --     N tramos, cada asiento tiene N registros. detalle_disponibilidad.sql lo da por hecho.
 --   * Todos se cargan en estado 'libre' y sin bloqueo_expira. detalle_disponibilidad.sql los pasa a
 --     'vendido' o 'bloqueado' al ubicar a cada pasajero, y cancelacion.sql los regresa a 'libre'.
--- Si el script se ejecuta dos veces, falla por llave primaria (no duplica datos).
+--   * disponibilidad_id se asigna en orden de asiento_id y secuencia del tramo.
+-- Se genera con una consulta en lugar de escribir los valores porque serían millones de filas.
+-- Si el script se ejecuta dos veces no duplica filas (omite los asientos que ya tienen registros).
 -- Para repetir la carga:  TRUNCATE disponibilidad RESTART IDENTITY CASCADE;  (borra también detalle_disponibilidad)
 -- =====================================================================
 
 SET client_encoding = 'UTF8';
 
--- (Aquí van los INSERT INTO disponibilidad (disponibilidad_id, asiento_id, tramo_id, estado, bloqueo_expira) VALUES ...)
+INSERT INTO disponibilidad (asiento_id, tramo_id, estado)
+SELECT a.asiento_id, t.tramo_id, 'libre'
+FROM asiento a
+JOIN corrida co ON co.corrida_id = a.corrida_id
+JOIN tramo t    ON t.ruta_id = co.ruta_id
+WHERE NOT EXISTS (SELECT 1 FROM disponibilidad d WHERE d.asiento_id = a.asiento_id)
+ORDER BY a.asiento_id, t.secuencia;
 
--- Ajusta el contador de IDENTITY para los siguientes registros
-SELECT setval(pg_get_serial_sequence('disponibilidad', 'disponibilidad_id'), COALESCE((SELECT MAX(disponibilidad_id) FROM disponibilidad), 0) + 1, false);
+ANALYZE disponibilidad;
 
 -- Verificación (ambas deben dar 0)
 -- Tramos que no pertenecen a la ruta de la corrida del asiento
@@ -35,3 +42,4 @@ JOIN corrida co ON co.corrida_id = a.corrida_id
 JOIN (SELECT ruta_id, COUNT(*) AS n FROM tramo GROUP BY ruta_id) t ON t.ruta_id = co.ruta_id
 LEFT JOIN (SELECT asiento_id, COUNT(*) AS n FROM disponibilidad GROUP BY asiento_id) d ON d.asiento_id = a.asiento_id
 WHERE COALESCE(d.n, 0) <> t.n;
+SELECT COUNT(*) AS total_disponibilidad FROM disponibilidad;
