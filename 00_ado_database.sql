@@ -1,7 +1,7 @@
 -- #####################################################################
 -- SCRIPT GENERAL - BASE DE DATOS ADO (PostgreSQL)
 -- 30 tablas con sus llaves y restricciones (sin datos).
--- Uso:  psql -d ado -f script_general_ado.sql
+-- Uso:  psql -d ado -f 00_ado_database.sql
 -- El script borra y vuelve a crear todas las tablas, así que se puede correr varias veces.
 -- #####################################################################
 
