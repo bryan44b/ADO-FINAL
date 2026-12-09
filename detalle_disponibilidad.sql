@@ -9,7 +9,7 @@
 --      pase por el origen y luego por el destino, que salga entre 1 hora y 90 días después de crear
 --      el carrito (1 día mínimo en los carritos de cambio). Reparte las corridas en orden de salida.
 --   2. Los pasajeros de un mismo carrito prefieren la misma corrida.
---   3. Busca un asiento cuyos tramos (desde el que sale del origen hasta el que llega al destino) estén todos
+--   3. Busca un asiento cuyos tramos (del que sale del origen al que llega al destino) estén todos
 --      'libre' y respeta cupo_por_corrida de la categoría. Inserta una fila por tramo.
 --   4. Marca esos tramos en disponibilidad: 'vendido' si el carrito está pagado, o 'bloqueado'
 --      (con bloqueo_expira = expira_en del carrito) si está pendiente.
@@ -88,14 +88,14 @@ BEGIN
             FOR c IN
                 SELECT co.corrida_id,
                        co.ruta_id,
-                       tro.secuencia AS so,   -- primer tramo (sale del origen)
-                       trd.secuencia AS sd    -- último tramo (llega al destino)
-                FROM tramo tro
-                JOIN tramo trd  ON trd.ruta_id = tro.ruta_id AND trd.secuencia >= tro.secuencia
-                JOIN corrida co ON co.ruta_id = tro.ruta_id
+                       t1.secuencia AS so,          -- primer tramo del viaje (sale del origen)
+                       t2.secuencia AS sd           -- último tramo del viaje (llega al destino)
+                FROM tramo t1
+                JOIN tramo t2   ON t2.ruta_id = t1.ruta_id AND t2.secuencia >= t1.secuencia
+                JOIN corrida co ON co.ruta_id = t1.ruta_id
                 JOIN autobus au ON au.autobus_id = co.autobus_id
-                WHERE tro.terminal_origen_id  = r.terminal_origen_id
-                  AND trd.terminal_destino_id = r.terminal_destino_id
+                WHERE t1.terminal_origen_id  = r.terminal_origen_id
+                  AND t2.terminal_destino_id = r.terminal_destino_id
                   AND au.marca_id    = r.marca_id
                   AND co.estado     <> 'cancelada'
                   AND co.fecha_hora_salida BETWEEN r.fecha_creacion + v_min_adv
@@ -118,7 +118,9 @@ BEGIN
                 END IF;
 
                 -- Número de tramos que cubre el viaje
-                v_ntramos := c.sd - c.so + 1;
+                SELECT COUNT(*) INTO v_ntramos
+                FROM tramo
+                WHERE ruta_id = c.ruta_id AND secuencia BETWEEN c.so AND c.sd;
 
                 -- Primer asiento con todos los tramos libres
                 v_asiento := NULL;

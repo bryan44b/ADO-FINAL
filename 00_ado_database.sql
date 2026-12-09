@@ -106,7 +106,8 @@ CREATE TABLE ruta (
 
 -- =====================================================================
 -- BD ADO | Tabla: tramo  (05 de 30)
--- Segmentos consecutivos (terminal origen -> terminal destino) de cada ruta, en orden.
+-- Tramos de cada ruta, en orden: el pedazo de camino entre dos paradas seguidas.
+-- Una ruta con N paradas tiene N-1 tramos. El asiento se vende por tramos.
 -- Depende de: ruta, terminal
 -- =====================================================================
 
@@ -116,12 +117,12 @@ CREATE TABLE tramo (
     terminal_origen_id   INTEGER  NOT NULL,
     terminal_destino_id  INTEGER  NOT NULL,
     secuencia            SMALLINT NOT NULL,
-    min_salida           INTEGER  NOT NULL,   -- minutos desde la salida de la corrida (sale del origen)
-    min_llegada          INTEGER  NOT NULL,   -- minutos desde la salida de la corrida (llega al destino)
+    min_salida           INTEGER  NOT NULL,   -- minutos desde la salida de la corrida en que sale del origen
+    min_llegada          INTEGER  NOT NULL,   -- minutos desde la salida de la corrida en que llega al destino
     CONSTRAINT pk_tramo PRIMARY KEY (tramo_id),
     CONSTRAINT fk_tramo_ruta FOREIGN KEY (ruta_id) REFERENCES ruta (ruta_id),
-    CONSTRAINT fk_tramo_origen FOREIGN KEY (terminal_origen_id) REFERENCES terminal (terminal_id),
-    CONSTRAINT fk_tramo_destino FOREIGN KEY (terminal_destino_id) REFERENCES terminal (terminal_id),
+    CONSTRAINT fk_tramo_terminal_origen FOREIGN KEY (terminal_origen_id) REFERENCES terminal (terminal_id),
+    CONSTRAINT fk_tramo_terminal_destino FOREIGN KEY (terminal_destino_id) REFERENCES terminal (terminal_id),
     CONSTRAINT uq_tramo_secuencia UNIQUE (ruta_id, secuencia),
     CONSTRAINT uq_tramo_origen UNIQUE (ruta_id, terminal_origen_id),
     CONSTRAINT ck_tramo_secuencia CHECK (secuencia > 0),

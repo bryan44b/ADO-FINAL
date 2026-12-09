@@ -1,9 +1,10 @@
 -- =====================================================================
 -- BD ADO: TRAMO (5890 registros)
--- Segmentos consecutivos (terminal origen -> terminal destino) de las 5516 rutas.
--- El tramo k de una ruta va de su parada k a su parada k+1; los minutos se cuentan
--- desde la salida de la corrida (min_salida del origen, min_llegada al destino).
--- Generado a partir del antiguo parada_ruta.sql (11406 paradas).
+-- Tramos de cada ruta: el pedazo de camino entre dos paradas seguidas (origen -> destino),
+-- en orden, para el 100% de las 5516 rutas. Una ruta con N paradas tiene N-1 tramos.
+-- min_salida  = minutos desde la salida de la corrida en que el autobús sale del origen del tramo.
+-- min_llegada = minutos desde la salida de la corrida en que llega al destino del tramo.
+-- Se obtuvo de los 11406 registros que antes tenía parada_ruta.sql.
 -- Depende de: ruta.sql, terminal.sql.
 -- Si el script se ejecuta dos veces, falla por llave primaria (no duplica datos).
 -- Para repetir la carga:  TRUNCATE tramo RESTART IDENTITY CASCADE;

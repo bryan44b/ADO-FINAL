@@ -42,12 +42,12 @@ WHERE t.vigencia_inicio <= DATE '2026-01-02'
   AND t.vigencia_fin    >= DATE '2026-12-07'
   AND EXISTS (
         SELECT 1
-        FROM tramo tro
-        JOIN tramo trd  ON trd.ruta_id = tro.ruta_id AND trd.secuencia >= tro.secuencia
-        JOIN corrida co ON co.ruta_id = tro.ruta_id AND co.estado <> 'cancelada'
+        FROM tramo t1                                  -- tramo donde sube (sale del origen)
+        JOIN tramo t2   ON t2.ruta_id = t1.ruta_id AND t2.secuencia >= t1.secuencia   -- tramo donde baja
+        JOIN corrida co ON co.ruta_id = t1.ruta_id AND co.estado <> 'cancelada'
         JOIN autobus au ON au.autobus_id = co.autobus_id AND au.marca_id = t.marca_id
-        WHERE tro.terminal_origen_id  = t.terminal_origen_id
-          AND trd.terminal_destino_id = t.terminal_destino_id
+        WHERE t1.terminal_origen_id  = t.terminal_origen_id
+          AND t2.terminal_destino_id = t.terminal_destino_id
   );
 
 INSERT INTO detalle_carrito
