@@ -19,6 +19,9 @@
 --   * folio_factura: los carritos 1 a 100 se facturan completos con FAC-000001 a FAC-000100
 --     (carrito n -> factura n). Los demás boletos quedan sin facturar (NULL).
 --     Solo se liga si la factura existe (factura.sql ya cargado).
+--   * Al final se recalculan los importes de esas facturas para que cuadren con lo pagado:
+--     total = suma de precios de sus boletos (= total del carrito), subtotal = total / 1.16
+--     (el precio del boleto ya incluye IVA) e impuestos = total - subtotal.
 -- Si el script se ejecuta dos veces, falla por llave primaria (no duplica datos).
 -- Para repetir la carga:  TRUNCATE boleto CASCADE;
 -- =====================================================================
@@ -74,6 +77,20 @@ WHERE cr.estado = 'pagado'
   AND pg.fecha_pago IS NOT NULL
 ORDER BY dc.detalle_id;
 
+-- Importes de cada factura = lo que se pagó por los boletos que ampara (el precio ya incluye IVA):
+-- total = suma de precios; subtotal = total / 1.16; impuestos = total - subtotal.
+UPDATE factura f
+SET total     = x.total,
+    subtotal  = ROUND(x.total / 1.16, 2),
+    impuestos = x.total - ROUND(x.total / 1.16, 2)
+FROM (SELECT b.folio_factura, SUM(dc.precio) AS total
+      FROM boleto b
+      JOIN detalle_carrito dc ON dc.detalle_id = b.detalle_id
+      WHERE b.folio_factura IS NOT NULL
+        AND b.estado <> 'cambiado'
+      GROUP BY b.folio_factura) x
+WHERE f.folio_factura = x.folio_factura;
+
 COMMIT;
 
 -- Verificación
@@ -97,4 +114,11 @@ JOIN factura f              ON f.folio_factura = b.folio_factura
 JOIN contribuyente co       ON co.contribuyente_id = f.contribuyente_id
 JOIN cuenta cu              ON cu.cuenta_id = co.cuenta_id
 WHERE cu.cliente_id <> cr.cliente_id;
+-- El total de cada factura debe ser el total de su carrito (debe dar 0)
+SELECT COUNT(*) AS facturas_con_total_distinto
+FROM factura f
+JOIN carrito_reservacion cr ON f.folio_factura = 'FAC-' || LPAD(cr.reservacion_id::text, 6, '0')
+WHERE cr.reservacion_id <= 100
+  AND EXISTS (SELECT 1 FROM boleto b WHERE b.folio_factura = f.folio_factura)
+  AND f.total <> cr.total;
 SELECT * FROM boleto ORDER BY boleto_id LIMIT 10;
