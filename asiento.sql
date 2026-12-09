@@ -1,5 +1,5 @@
 -- =====================================================================
--- BD ADO | Datos de ejemplo: ASIENTO (uno por lugar del autobús en cada corrida; 3618233 registros)
+-- BD ADO | Datos de ejemplo: ASIENTO (uno por lugar del autobús en cada corrida; 3618441 registros)
 -- BD ADO | Tabla: asiento  (11 de 30)
 -- Asientos de cada corrida.
 -- Depende de: corrida.sql, autobus.sql.

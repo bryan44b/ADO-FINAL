@@ -1,5 +1,5 @@
 -- =====================================================================
--- BD ADO | Datos de ejemplo: DISPONIBILIDAD (uno por asiento y tramo de cada corrida; 3969145 registros)
+-- BD ADO | Datos de ejemplo: DISPONIBILIDAD (uno por asiento y tramo de cada corrida; 3969413 registros)
 -- BD ADO | Tabla: disponibilidad  (12 de 30)
 -- Estado de cada asiento en cada tramo de la corrida.
 -- Depende de: asiento.sql, corrida.sql, tramo.sql.
