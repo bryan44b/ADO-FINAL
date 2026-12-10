@@ -1,0 +1,91 @@
+﻿=== ADO-FINAL E2E Suite Runner ===
+Target: localhost:5432/ado_final (User: postgres, RequestedMode: Full, EffectiveMode: full)
+
+--- Ejecutando 01_e2e_operativo.sql ---
+powershell : psql:C:/Users/52922/ADO-FINAL/tests/01_e2e_operativo.sql:403: NOTICE:  E2E_MODE=FULL: Stage 6 & factura 
+populated; executing read-only operational verification (0 synthetic rows).
+En línea: 1 Carácter: 389
++ ... | Out-Null; powershell -ExecutionPolicy Bypass -File .\tests\run_test ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql:C:/Users/5...ynthetic rows).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+psql:C:/Users/52922/ADO-FINAL/tests/01_e2e_operativo.sql:1179: NOTICE:  01_e2e_operativo.sql PASSED (rolling back 
+transaction cleanly).
+SET
+BEGIN
+ set_config 
+------------
+ full
+(1 fila)
+
+CREATE TABLE
+CREATE TABLE
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+DO
+ROLLBACK
+
+--- Ejecutando 02_e2e_transaccional.sql ---
+psql:C:/Users/52922/ADO-FINAL/tests/02_e2e_transaccional.sql:230: NOTICE:  Workflow 1 PASSED (booking, seguro, 
+Infante, retry, split saldo_max, CFDI, ledger cargo).
+psql:C:/Users/52922/ADO-FINAL/tests/02_e2e_transaccional.sql:362: NOTICE:  Workflow 2 PASSED (100%/80%/50% refund 
+tiers, seat release, wallet abono reconciliation, 0.00 drain).
+psql:C:/Users/52922/ADO-FINAL/tests/02_e2e_transaccional.sql:508: NOTICE:  Workflow 3 PASSED (de_paso disjoint segment 
+reuse A->B + B->C and ticket exchange cambiado).
+psql:C:/Users/52922/ADO-FINAL/tests/02_e2e_transaccional.sql:568: NOTICE:  Workflow 4 PASSED (exact +2h cart 
+expiration & seat release).
+psql:C:/Users/52922/ADO-FINAL/tests/02_e2e_transaccional.sql:650: NOTICE:  Workflow 5 PASSED (NOM-087 >300m run, new 
+customer/wallet/contribuyente, setval nextval checks).
+psql:C:/Users/52922/ADO-FINAL/tests/02_e2e_transaccional.sql:656: NOTICE:  02_e2e_transaccional.sql PASSED (rolling 
+back all workflows cleanly).
+SET
+BEGIN
+SAVEPOINT
+DO
+RELEASE
+SAVEPOINT
+DO
+RELEASE
+SAVEPOINT
+DO
+RELEASE
+SAVEPOINT
+DO
+RELEASE
+SAVEPOINT
+DO
+ROLLBACK
+SAVEPOINT
+DO
+RELEASE
+DO
+ROLLBACK
+
+--- Ejecutando 03_pruebas_negativas.sql ---
+psql:C:/Users/52922/ADO-FINAL/tests/03_pruebas_negativas.sql:946: NOTICE:  03_pruebas_negativas.sql PASSED (65 
+negative probes & diagnostic checks verified).
+SET
+BEGIN
+DO
+ROLLBACK
+
+=== Resumen Suite E2E ===
+
+Step                        Status Detail                          
+----                        ------ ------                          
+00_precheck_zero_triggers   PASS   0 triggers / 0 funciones trigger
+01_e2e_operativo.sql        PASS   OK                              
+02_e2e_transaccional.sql    PASS   OK                              
+03_pruebas_negativas.sql    PASS   OK                              
+99_postcheck_zero_mutations PASS   14/14 tablas sin cambios        
+
+
+

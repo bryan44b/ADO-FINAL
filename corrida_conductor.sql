@@ -21,7 +21,7 @@
 --          (libre desde = llegada + duración + 8 h).
 --   * No se asignan conductores a las corridas 'cancelada'.
 --   * Si no hay ningún conductor libre la corrida se queda sin ese conductor y se cuenta en el aviso final.
---   Al terminar se actualiza conductor.estado_actual al corte 2026-12-07 00:00 (sin tocar 'inactivo'):
+--   Al terminar se actualiza conductor.estado_actual al corte 2026-12-14 18:00:00 (sin tocar 'inactivo'):
 --     - 'en_ruta'  si tiene una corrida 'abordando' o 'en_ruta';
 --     - 'asignado' si tiene una corrida 'programada' que sale en las 24 h siguientes al corte.
 -- Si el script se ejecuta dos veces no duplica filas (omite las corridas que ya tienen titular).
@@ -170,7 +170,7 @@ BEGIN
         END LOOP;
     END LOOP;
 
-    -- Estado de cada conductor al corte 2026-12-07 00:00
+    -- Estado de cada conductor al corte 2026-12-14 18:00:00
     UPDATE conductor c
     SET estado_actual = 'en_ruta'
     WHERE c.estado_actual <> 'inactivo'
@@ -182,8 +182,8 @@ BEGIN
     WHERE c.estado_actual NOT IN ('inactivo', 'en_ruta')
       AND EXISTS (SELECT 1 FROM corrida_conductor cc JOIN corrida co ON co.corrida_id = cc.corrida_id
                   WHERE cc.empleado_id = c.empleado_id AND co.estado = 'programada'
-                    AND co.fecha_hora_salida >= TIMESTAMP '2026-12-07 00:00'
-                    AND co.fecha_hora_salida <  TIMESTAMP '2026-12-08 00:00');
+                    AND co.fecha_hora_salida >= TIMESTAMP '2026-12-14 18:00:00'
+                    AND co.fecha_hora_salida <  TIMESTAMP '2026-12-15 18:00:00');
 
     RAISE NOTICE 'Titulares asignados: %, relevos asignados: %', v_titulares, v_relevos;
     RAISE NOTICE 'Asignaciones con conductor de otra terminal: %', v_fuera_base;

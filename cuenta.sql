@@ -11,6 +11,8 @@
 
 SET client_encoding = 'UTF8';
 
+BEGIN;
+
 INSERT INTO cuenta (cuenta_id, cliente_id, nombre, apellidos, fecha_nacimiento, genero, codigo_postal, password_hash) VALUES
     (1, 1, 'Elena', 'Reyes Silva', '1959-02-24', 'femenino', '87245', '$2b$10$6324076c3c954b17a81a6610cd07cee11814be94dff548d35be6a'),
     (2, 4, 'Eduardo', 'Guerrero Ruiz', '1953-06-05', 'masculino', '87824', '$2b$10$c0f52ffbf2063311f6a3a5f990b6f54f3763d985310d9072557d8'),
@@ -1424,7 +1426,9 @@ INSERT INTO cuenta (cuenta_id, cliente_id, nombre, apellidos, fecha_nacimiento, 
     (1400, 2000, 'Andrea', 'Torres Jiménez', '1968-08-07', 'femenino', '68832', '$2b$10$e24686b4b0eeff032e0f01387210f1dcaaea15e117accba575ee6');
 
 -- Ajusta el contador para que las cuentas agregadas después sigan en el 1401
-SELECT setval(pg_get_serial_sequence('cuenta', 'cuenta_id'), (SELECT MAX(cuenta_id) FROM cuenta));
+SELECT setval(pg_get_serial_sequence('cuenta', 'cuenta_id'), COALESCE((SELECT MAX(cuenta_id) FROM cuenta), 1));
+
+COMMIT;
 
 -- Verificación
 SELECT COUNT(*) AS total_cuentas FROM cuenta;   -- 1400

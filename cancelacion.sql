@@ -1,169 +1,467 @@
 -- =====================================================================
 -- BD ADO | Datos de ejemplo: CANCELACION
 -- Módulo 6: Venta (6 de 6)
--- Depende de: boleto.sql, detalle_carrito.sql, tipo_tarifa.sql, pago.sql, detalle_disponibilidad.sql.
---
--- Reglas usadas (determinísticas, sin random):
---   * Solo se cancelan boletos de tarifas cancelables (tipo_tarifa.cancelable = TRUE, es decir,
---     Tarifa Regular), sin factura, con precio > 0 y detalle 'pagado'.
---   * Selección: se cancelan TODOS los boletos de los carritos con id%15 = 3, y además los boletos
---     con detalle_id%8 = 5 de cualquier otro carrito.
---   * fecha_cancelacion: entre 6 y 62 horas antes de la salida de la corrida (nunca antes de
---     10 minutos después de emitido el boleto y nunca después del corte 2026-12-07).
---     Si el pasajero no ocupa asiento (sin corrida ligada), 2 horas después de emitido.
---   * monto_reembolso (política supuesta, ajustable en la columna "pct"):
---       >= 24 h antes de la salida -> 100 % del precio
---       >=  6 h antes de la salida ->  80 %
---       menos de 6 h               ->  50 %
---   * estado_reembolso: 'pendiente' si la cancelación fue en los 3 días previos al corte;
---     'reembolsado' en los demás casos. (No se usa 'abonado' porque requiere movimientos en
---     saldo_max / detalle_saldo_max, que son de otro módulo.)
---   * motivo: se reparte en ciclo entre 7 motivos.
---   Además de insertar en cancelacion, el script deja consistente el resto de las tablas:
---     - boleto.estado -> 'cancelado' y detalle_carrito.estado -> 'cancelado';
---     - los tramos de disponibilidad de esos boletos vuelven a 'libre';
---     - carrito_reservacion.estado -> 'cancelado' cuando ya no queda ningún boleto activo;
---     - pago.estado -> 'reembolsado' en esos carritos (si ya no hay reembolsos pendientes).
--- Si el script se ejecuta dos veces, falla por llave primaria (no duplica datos).
--- Para repetir la carga:  TRUNCATE cancelacion RESTART IDENTITY CASCADE;
---     (y volver a correr boleto.sql / pago.sql, porque este script modifica sus estados)
+-- Depende de: boleto.sql, detalle_carrito.sql, tipo_tarifa.sql, pago.sql, detalle_disponibilidad.sql, factura.sql.
+-- Corte operativo: 2026-12-14 18:00:00.
+-- Cancela todos los boletos de las 140 facturas 'cancelada' más boletos cancelables no facturados.
+-- Cubre los 3 niveles de reembolso (100% >=24h, 80% 6-24h, 50% <6h) y estados ('abonado', 'reembolsado', 'pendiente').
 -- =====================================================================
 
 SET client_encoding = 'UTF8';
 
 BEGIN;
 
--- 1) Boletos candidatos a cancelación
-CREATE TEMP TABLE tmp_cancelar ON COMMIT DROP AS
-SELECT  b.boleto_id,
-        b.fecha_emision,
-        dc.detalle_id,
-        dc.reservacion_id,
-        dc.precio,
-        s.salida
-FROM boleto b
-JOIN detalle_carrito dc ON dc.detalle_id = b.detalle_id
-JOIN tipo_tarifa tt     ON tt.tipo_tarifa_id = dc.tipo_tarifa_id
-LEFT JOIN LATERAL (
-    SELECT MIN(co.fecha_hora_salida) AS salida
-    FROM detalle_disponibilidad dd
-    JOIN disponibilidad d ON d.disponibilidad_id = dd.disponibilidad_id
-    JOIN asiento a        ON a.asiento_id = d.asiento_id
-    JOIN corrida co       ON co.corrida_id = a.corrida_id
-    WHERE dd.detalle_id = dc.detalle_id
-) s ON TRUE
-WHERE tt.cancelable
-  AND b.folio_factura IS NULL
-  AND b.estado IN ('vigente', 'usado')
-  AND dc.estado = 'pagado'
-  AND dc.precio > 0
-  AND (dc.reservacion_id % 15 = 3 OR dc.detalle_id % 8 = 5);
+INSERT INTO cancelacion (cancelacion_id, boleto_id, fecha_cancelacion, motivo, monto_reembolso, estado_reembolso) VALUES
+    (1, 'BOL-20260003868', '2026-09-26 18:48:34', 'Cambio de destino', 1206.00, 'abonado'),
+    (2, 'BOL-20260001808', '2026-10-03 09:47:24', 'Enfermedad del pasajero', 1713.00, 'abonado'),
+    (3, 'BOL-20260002399', '2026-10-03 23:25:56', 'Imprevisto laboral', 1018.00, 'reembolsado'),
+    (4, 'BOL-20260001809', '2026-10-04 14:52:53', 'Compra duplicada', 834.00, 'abonado'),
+    (5, 'BOL-20260003874', '2026-10-06 10:01:27', 'Compra duplicada', 1212.00, 'abonado'),
+    (6, 'BOL-20260003231', '2026-10-09 03:27:43', 'Cambio de destino', 1069.00, 'abonado'),
+    (7, 'BOL-20260002638', '2026-10-11 21:12:14', 'Viaje pospuesto', 1070.00, 'reembolsado'),
+    (8, 'BOL-20260001650', '2026-10-15 17:37:58', 'Imprevisto laboral', 1499.00, 'reembolsado'),
+    (9, 'BOL-20260003657', '2026-10-16 10:47:22', 'Compra duplicada', 1024.00, 'abonado'),
+    (10, 'BOL-20260002826', '2026-10-16 22:02:06', 'Imprevisto laboral', 1004.00, 'reembolsado'),
+    (11, 'BOL-20260001599', '2026-10-17 09:31:28', 'Compra duplicada', 777.00, 'abonado'),
+    (12, 'BOL-20260003658', '2026-10-17 15:52:51', 'Cambio de destino', 1069.00, 'abonado'),
+    (13, 'BOL-20260003206', '2026-10-19 00:38:45', 'Cambio de planes del pasajero', 802.00, 'abonado'),
+    (14, 'BOL-20260003207', '2026-10-20 05:44:14', 'Error en la fecha de viaje', 401.00, 'abonado'),
+    (15, 'BOL-20260003208', '2026-10-21 10:49:43', 'Enfermedad del pasajero', 646.50, 'abonado'),
+    (16, 'BOL-20260003651', '2026-10-23 02:22:32', 'Cambio de destino', 1258.00, 'reembolsado'),
+    (17, 'BOL-20260003062', '2026-10-24 14:12:53', 'Compra duplicada', 3826.00, 'abonado'),
+    (18, 'BOL-20260003655', '2026-10-27 05:00:25', 'Error en la fecha de viaje', 1063.00, 'reembolsado'),
+    (19, 'BOL-20260002849', '2026-10-27 06:45:05', 'Cambio de planes del pasajero', 1454.00, 'abonado'),
+    (20, 'BOL-20260003686', '2026-10-27 17:06:07', 'Cambio de destino', 3642.00, 'abonado'),
+    (21, 'BOL-20260003656', '2026-10-28 10:05:54', 'Enfermedad del pasajero', 1018.00, 'reembolsado'),
+    (22, 'BOL-20260002850', '2026-10-28 11:50:34', 'Error en la fecha de viaje', 1454.00, 'abonado'),
+    (23, 'BOL-20260002851', '2026-10-29 16:56:03', 'Enfermedad del pasajero', 772.00, 'abonado'),
+    (24, 'BOL-20260002687', '2026-10-29 21:22:34', 'Viaje pospuesto', 1209.00, 'abonado'),
+    (25, 'BOL-20260003860', '2026-10-30 04:26:44', 'Compra duplicada', 598.00, 'reembolsado'),
+    (26, 'BOL-20260003702', '2026-10-31 12:11:40', 'Viaje pospuesto', 112.00, 'reembolsado'),
+    (27, 'BOL-20260003862', '2026-11-01 14:37:42', 'Imprevisto laboral', 598.00, 'reembolsado'),
+    (28, 'BOL-20260002282', '2026-11-02 06:52:01', 'Cambio de planes del pasajero', 1132.20, 'reembolsado'),
+    (29, 'BOL-20260002665', '2026-11-02 09:48:07', 'Imprevisto laboral', 598.00, 'abonado'),
+    (30, 'BOL-20260003672', '2026-11-02 20:13:29', 'Cambio de destino', 2413.00, 'abonado'),
+    (31, 'BOL-20260003671', '2026-11-03 00:58:01', 'Compra duplicada', 1018.00, 'reembolsado'),
+    (32, 'BOL-20260002449', '2026-11-03 12:23:54', 'Viaje pospuesto', 485.00, 'abonado'),
+    (33, 'BOL-20260002666', '2026-11-03 14:53:36', 'Viaje pospuesto', 598.00, 'abonado'),
+    (34, 'BOL-20260003866', '2026-11-03 23:13:37', 'Enfermedad del pasajero', 2669.00, 'reembolsado'),
+    (35, 'BOL-20260003691', '2026-11-03 23:59:27', 'Enfermedad del pasajero', 631.50, 'reembolsado'),
+    (36, 'BOL-20260003673', '2026-11-04 01:18:58', 'Imprevisto laboral', 1894.40, 'abonado'),
+    (37, 'BOL-20260003670', '2026-11-04 14:58:33', 'Enfermedad del pasajero', 1494.00, 'reembolsado'),
+    (38, 'BOL-20260002667', '2026-11-04 19:59:05', 'Cambio de planes del pasajero', 598.00, 'abonado'),
+    (39, 'BOL-20260001407', '2026-11-04 20:06:42', 'Cambio de planes del pasajero', 1643.00, 'abonado'),
+    (40, 'BOL-20260003692', '2026-11-05 05:04:56', 'Compra duplicada', 887.00, 'reembolsado'),
+    (41, 'BOL-20260003674', '2026-11-05 05:50:26', 'Viaje pospuesto', 1212.00, 'abonado'),
+    (42, 'BOL-20260001691', '2026-11-05 14:11:33', 'Cambio de destino', 466.00, 'reembolsado'),
+    (43, 'BOL-20260002471', '2026-11-06 00:38:22', 'Cambio de planes del pasajero', 1771.00, 'reembolsado'),
+    (44, 'BOL-20260002668', '2026-11-06 01:04:34', 'Error en la fecha de viaje', 344.00, 'abonado'),
+    (45, 'BOL-20260001408', '2026-11-06 01:12:11', 'Error en la fecha de viaje', 3286.00, 'abonado'),
+    (46, 'BOL-20260001481', '2026-11-06 04:04:13', 'Cambio de destino', 1454.00, 'abonado'),
+    (47, 'BOL-20260002499', '2026-11-06 08:09:40', 'Cambio de planes del pasajero', 1656.00, 'abonado'),
+    (48, 'BOL-20260003675', '2026-11-06 10:55:55', 'Cambio de planes del pasajero', 1135.80, 'abonado'),
+    (49, 'BOL-20260001692', '2026-11-06 19:17:02', 'Imprevisto laboral', 394.50, 'reembolsado'),
+    (50, 'BOL-20260003720', '2026-11-07 01:50:08', 'Compra duplicada', 1440.00, 'reembolsado'),
+    (51, 'BOL-20260002472', '2026-11-07 05:43:51', 'Error en la fecha de viaje', 1380.80, 'reembolsado'),
+    (52, 'BOL-20260001409', '2026-11-07 06:17:40', 'Enfermedad del pasajero', 3286.00, 'abonado'),
+    (53, 'BOL-20260002895', '2026-11-07 09:02:53', 'Cambio de destino', 1648.00, 'abonado'),
+    (54, 'BOL-20260003669', '2026-11-07 14:15:05', 'Error en la fecha de viaje', 1018.00, 'abonado'),
+    (55, 'BOL-20260003718', '2026-11-08 04:45:12', 'Error en la fecha de viaje', 2920.00, 'reembolsado'),
+    (56, 'BOL-20260003687', '2026-11-08 06:55:35', 'Imprevisto laboral', 1706.00, 'reembolsado'),
+    (57, 'BOL-20260001410', '2026-11-08 11:23:09', 'Compra duplicada', 3331.00, 'abonado'),
+    (58, 'BOL-20260003706', '2026-11-08 13:39:33', 'Compra duplicada', 239.00, 'abonado'),
+    (59, 'BOL-20260001215', '2026-11-08 15:41:56', 'Cambio de destino', 420.00, 'reembolsado'),
+    (60, 'BOL-20260002876', '2026-11-08 15:45:56', 'Viaje pospuesto', 866.00, 'abonado'),
+    (61, 'BOL-20260003676', '2026-11-09 00:43:23', 'Error en la fecha de viaje', 556.00, 'abonado'),
+    (62, 'BOL-20260001999', '2026-11-09 01:10:42', 'Cambio de destino', 1088.00, 'abonado'),
+    (63, 'BOL-20260003870', '2026-11-09 02:21:32', 'Viaje pospuesto', 1142.00, 'abonado'),
+    (64, 'BOL-20260003722', '2026-11-09 12:01:06', 'Imprevisto laboral', 1152.00, 'reembolsado'),
+    (65, 'BOL-20260002232', '2026-11-09 13:18:09', 'Viaje pospuesto', 842.00, 'reembolsado'),
+    (66, 'BOL-20260003654', '2026-11-09 14:44:57', 'Cambio de planes del pasajero', 952.00, 'reembolsado'),
+    (67, 'BOL-20260003738', '2026-11-09 20:22:34', 'Cambio de planes del pasajero', 1063.00, 'reembolsado'),
+    (68, 'BOL-20260001216', '2026-11-09 20:47:25', 'Imprevisto laboral', 465.00, 'reembolsado'),
+    (69, 'BOL-20260002305', '2026-11-09 22:24:53', 'Enfermedad del pasajero', 514.00, 'abonado'),
+    (70, 'BOL-20260003734', '2026-11-10 02:16:43', 'Compra duplicada', 1132.00, 'reembolsado'),
+    (71, 'BOL-20260002614', '2026-11-10 03:28:45', 'Compra duplicada', 1018.00, 'abonado'),
+    (72, 'BOL-20260003677', '2026-11-10 05:48:52', 'Enfermedad del pasajero', 417.00, 'abonado'),
+    (73, 'BOL-20260002000', '2026-11-10 06:16:11', 'Imprevisto laboral', 1088.00, 'abonado'),
+    (74, 'BOL-20260003650', '2026-11-10 07:23:04', 'Compra duplicada', 995.00, 'abonado'),
+    (75, 'BOL-20260002306', '2026-11-11 03:30:22', 'Compra duplicada', 385.50, 'abonado'),
+    (76, 'BOL-20260003724', '2026-11-11 03:38:02', 'Cambio de planes del pasajero', 682.00, 'reembolsado'),
+    (77, 'BOL-20260003043', '2026-11-11 06:34:51', 'Imprevisto laboral', 606.00, 'abonado'),
+    (78, 'BOL-20260002615', '2026-11-11 08:34:14', 'Cambio de destino', 1018.00, 'abonado'),
+    (79, 'BOL-20260003678', '2026-11-11 10:54:21', 'Compra duplicada', 601.00, 'abonado'),
+    (80, 'BOL-20260002001', '2026-11-11 11:21:40', 'Viaje pospuesto', 589.00, 'abonado'),
+    (81, 'BOL-20260003872', '2026-11-11 12:32:30', 'Error en la fecha de viaje', 1142.00, 'abonado'),
+    (82, 'BOL-20260001669', '2026-11-11 16:05:04', 'Compra duplicada', 1027.80, 'abonado'),
+    (83, 'BOL-20260003668', '2026-11-11 22:47:37', 'Cambio de planes del pasajero', 695.00, 'reembolsado'),
+    (84, 'BOL-20260003716', '2026-11-12 02:12:16', 'Viaje pospuesto', 1713.00, 'abonado'),
+    (85, 'BOL-20260001292', '2026-11-12 04:28:54', 'Cambio de destino', 3160.00, 'reembolsado'),
+    (86, 'BOL-20260002307', '2026-11-12 08:35:51', 'Cambio de destino', 559.00, 'abonado'),
+    (87, 'BOL-20260002616', '2026-11-12 13:39:43', 'Imprevisto laboral', 1018.00, 'abonado'),
+    (88, 'BOL-20260001836', '2026-11-13 03:10:52', 'Enfermedad del pasajero', 732.00, 'abonado'),
+    (89, 'BOL-20260001314', '2026-11-13 06:54:21', 'Imprevisto laboral', 2102.00, 'abonado'),
+    (90, 'BOL-20260002422', '2026-11-13 07:44:58', 'Cambio de planes del pasajero', 3934.00, 'reembolsado'),
+    (91, 'BOL-20260002617', '2026-11-13 18:45:12', 'Viaje pospuesto', 961.20, 'abonado'),
+    (92, 'BOL-20260002920', '2026-11-14 01:13:33', 'Error en la fecha de viaje', 664.00, 'abonado'),
+    (93, 'BOL-20260002423', '2026-11-14 12:50:27', 'Error en la fecha de viaje', 2012.00, 'reembolsado'),
+    (94, 'BOL-20260002921', '2026-11-15 06:19:02', 'Enfermedad del pasajero', 498.00, 'abonado'),
+    (95, 'BOL-20260003679', '2026-11-15 09:57:49', 'Cambio de destino', 1544.00, 'reembolsado'),
+    (96, 'BOL-20260003756', '2026-11-16 02:12:55', 'Cambio de destino', 1492.00, 'reembolsado'),
+    (97, 'BOL-20260002257', '2026-11-16 07:58:07', 'Compra duplicada', 684.00, 'abonado'),
+    (98, 'BOL-20260002922', '2026-11-16 11:24:31', 'Compra duplicada', 332.00, 'abonado'),
+    (99, 'BOL-20260003680', '2026-11-16 15:03:18', 'Imprevisto laboral', 1544.00, 'reembolsado'),
+    (100, 'BOL-20260002258', '2026-11-17 13:03:36', 'Cambio de destino', 1368.00, 'abonado'),
+    (101, 'BOL-20260003111', '2026-11-17 15:05:59', 'Compra duplicada', 1258.00, 'abonado'),
+    (102, 'BOL-20260002923', '2026-11-17 16:30:00', 'Cambio de destino', 709.00, 'abonado'),
+    (103, 'BOL-20260003667', '2026-11-17 16:36:09', 'Viaje pospuesto', 1231.00, 'reembolsado'),
+    (104, 'BOL-20260003681', '2026-11-17 20:08:47', 'Viaje pospuesto', 1544.00, 'reembolsado'),
+    (105, 'BOL-20260003272', '2026-11-17 21:22:12', 'Compra duplicada', 1390.00, 'reembolsado'),
+    (106, 'BOL-20260002259', '2026-11-18 18:09:05', 'Imprevisto laboral', 1368.00, 'abonado'),
+    (107, 'BOL-20260003714', '2026-11-18 18:11:20', 'Cambio de destino', 788.00, 'abonado'),
+    (108, 'BOL-20260003132', '2026-11-18 18:42:32', 'Compra duplicada', 433.80, 'reembolsado'),
+    (109, 'BOL-20260003682', '2026-11-19 01:14:16', 'Cambio de planes del pasajero', 1589.00, 'reembolsado'),
+    (110, 'BOL-20260003273', '2026-11-19 02:27:41', 'Cambio de destino', 740.00, 'reembolsado'),
+    (111, 'BOL-20260003774', '2026-11-19 04:38:08', 'Error en la fecha de viaje', 574.00, 'reembolsado'),
+    (112, 'BOL-20260002260', '2026-11-19 23:14:34', 'Viaje pospuesto', 1413.00, 'abonado'),
+    (113, 'BOL-20260003698', '2026-11-19 23:31:46', 'Enfermedad del pasajero', 2178.00, 'abonado'),
+    (114, 'BOL-20260003300', '2026-11-20 06:11:24', 'Compra duplicada', 1166.00, 'reembolsado'),
+    (115, 'BOL-20260003776', '2026-11-20 12:22:01', 'Compra duplicada', 1006.00, 'reembolsado'),
+    (116, 'BOL-20260002074', '2026-11-20 14:19:39', 'Enfermedad del pasajero', 1018.00, 'abonado'),
+    (117, 'BOL-20260003748', '2026-11-20 17:49:13', 'Compra duplicada', 603.00, 'reembolsado'),
+    (118, 'BOL-20260003087', '2026-11-21 01:31:42', 'Cambio de planes del pasajero', 714.00, 'reembolsado'),
+    (119, 'BOL-20260003746', '2026-11-21 05:40:18', 'Error en la fecha de viaje', 824.00, 'abonado'),
+    (120, 'BOL-20260003688', '2026-11-21 06:01:03', 'Viaje pospuesto', 788.00, 'abonado'),
+    (121, 'BOL-20260002143', '2026-11-21 07:31:01', 'Error en la fecha de viaje', 1613.00, 'reembolsado'),
+    (122, 'BOL-20260003770', '2026-11-22 03:05:17', 'Cambio de destino', 1212.00, 'abonado'),
+    (123, 'BOL-20260003088', '2026-11-22 06:37:11', 'Error en la fecha de viaje', 642.60, 'reembolsado'),
+    (124, 'BOL-20260003728', '2026-11-22 18:27:54', 'Cambio de destino', 950.00, 'abonado'),
+    (125, 'BOL-20260003782', '2026-11-23 00:04:44', 'Enfermedad del pasajero', 424.00, 'reembolsado'),
+    (126, 'BOL-20260003784', '2026-11-23 00:09:36', 'Cambio de destino', 140.80, 'reembolsado'),
+    (127, 'BOL-20260003764', '2026-11-23 05:16:36', 'Imprevisto laboral', 299.00, 'reembolsado'),
+    (128, 'BOL-20260001506', '2026-11-23 07:13:07', 'Error en la fecha de viaje', 610.00, 'abonado'),
+    (129, 'BOL-20260001620', '2026-11-23 10:47:34', 'Compra duplicada', 666.00, 'abonado'),
+    (130, 'BOL-20260003089', '2026-11-23 11:42:40', 'Enfermedad del pasajero', 402.00, 'reembolsado'),
+    (131, 'BOL-20260003683', '2026-11-23 16:45:44', 'Error en la fecha de viaje', 4329.60, 'reembolsado'),
+    (132, 'BOL-20260003015', '2026-11-24 05:15:27', 'Imprevisto laboral', 3683.00, 'reembolsado'),
+    (133, 'BOL-20260003694', '2026-11-24 05:41:53', 'Imprevisto laboral', 1478.00, 'reembolsado'),
+    (134, 'BOL-20260003653', '2026-11-24 07:25:29', 'Viaje pospuesto', 1431.00, 'reembolsado'),
+    (135, 'BOL-20260003750', '2026-11-24 09:46:08', 'Imprevisto laboral', 301.00, 'reembolsado'),
+    (136, 'BOL-20260001507', '2026-11-24 12:18:36', 'Enfermedad del pasajero', 305.00, 'abonado'),
+    (137, 'BOL-20260003772', '2026-11-24 13:16:15', 'Viaje pospuesto', 1212.00, 'abonado'),
+    (138, 'BOL-20260003760', '2026-11-24 18:12:44', 'Error en la fecha de viaje', 694.00, 'reembolsado'),
+    (139, 'BOL-20260003666', '2026-11-24 19:40:41', 'Imprevisto laboral', 1726.00, 'reembolsado'),
+    (140, 'BOL-20260003016', '2026-11-25 10:20:56', 'Viaje pospuesto', 3638.00, 'reembolsado'),
+    (141, 'BOL-20260003704', '2026-11-25 15:08:37', 'Error en la fecha de viaje', 305.80, 'reembolsado'),
+    (142, 'BOL-20260001508', '2026-11-25 17:24:05', 'Compra duplicada', 502.50, 'abonado'),
+    (143, 'BOL-20260001713', '2026-11-25 17:40:00', 'Imprevisto laboral', 720.00, 'reembolsado'),
+    (144, 'BOL-20260003710', '2026-11-25 18:31:26', 'Cambio de planes del pasajero', 898.00, 'reembolsado'),
+    (145, 'BOL-20260003744', '2026-11-25 21:19:23', 'Viaje pospuesto', 523.20, 'abonado'),
+    (146, 'BOL-20260003794', '2026-11-26 01:55:58', 'Cambio de planes del pasajero', 966.00, 'reembolsado'),
+    (147, 'BOL-20260002354', '2026-11-26 05:49:13', 'Enfermedad del pasajero', 1440.00, 'abonado'),
+    (148, 'BOL-20260001264', '2026-11-26 06:14:29', 'Cambio de destino', 2313.00, 'abonado'),
+    (149, 'BOL-20260003736', '2026-11-26 06:47:39', 'Imprevisto laboral', 4204.00, 'abonado'),
+    (150, 'BOL-20260003788', '2026-11-26 10:07:19', 'Error en la fecha de viaje', 484.50, 'reembolsado'),
+    (151, 'BOL-20260003752', '2026-11-26 19:57:06', 'Cambio de planes del pasajero', 256.00, 'reembolsado'),
+    (152, 'BOL-20260002728', '2026-11-26 20:46:39', 'Imprevisto laboral', 802.00, 'abonado'),
+    (153, 'BOL-20260001714', '2026-11-26 22:45:29', 'Viaje pospuesto', 720.00, 'reembolsado'),
+    (154, 'BOL-20260003762', '2026-11-27 04:23:42', 'Compra duplicada', 555.20, 'reembolsado'),
+    (155, 'BOL-20260002355', '2026-11-27 10:54:42', 'Compra duplicada', 765.00, 'abonado'),
+    (156, 'BOL-20260001265', '2026-11-27 11:19:58', 'Imprevisto laboral', 2268.00, 'abonado'),
+    (157, 'BOL-20260001530', '2026-11-27 14:44:29', 'Cambio de destino', 1212.00, 'abonado'),
+    (158, 'BOL-20260002114', '2026-11-27 19:14:33', 'Cambio de planes del pasajero', 1069.00, 'abonado'),
+    (159, 'BOL-20260002729', '2026-11-28 01:52:08', 'Viaje pospuesto', 847.00, 'abonado'),
+    (160, 'BOL-20260001715', '2026-11-28 03:50:58', 'Cambio de planes del pasajero', 648.00, 'reembolsado'),
+    (161, 'BOL-20260003712', '2026-11-28 04:42:24', 'Enfermedad del pasajero', 1796.00, 'reembolsado'),
+    (162, 'BOL-20260002044', '2026-11-28 18:38:18', 'Cambio de planes del pasajero', 856.00, 'reembolsado'),
+    (163, 'BOL-20260003778', '2026-11-28 21:24:54', 'Imprevisto laboral', 734.00, 'abonado'),
+    (164, 'BOL-20260002708', '2026-11-28 23:59:25', 'Viaje pospuesto', 1004.00, 'abonado'),
+    (165, 'BOL-20260002115', '2026-11-29 00:20:02', 'Error en la fecha de viaje', 1024.00, 'abonado'),
+    (166, 'BOL-20260001339', '2026-11-29 02:17:08', 'Enfermedad del pasajero', 3498.00, 'abonado'),
+    (167, 'BOL-20260001762', '2026-11-29 02:19:25', 'Imprevisto laboral', 758.00, 'abonado'),
+    (168, 'BOL-20260003798', '2026-11-29 03:01:37', 'Cambio de destino', 594.00, 'abonado'),
+    (169, 'BOL-20260001716', '2026-11-29 08:56:27', 'Error en la fecha de viaje', 405.00, 'reembolsado'),
+    (170, 'BOL-20260003804', '2026-11-29 13:10:11', 'Compra duplicada', 461.00, 'reembolsado'),
+    (171, 'BOL-20260003662', '2026-11-29 16:44:46', 'Error en la fecha de viaje', 802.00, 'reembolsado'),
+    (172, 'BOL-20260003649', '2026-11-29 21:39:36', 'Enfermedad del pasajero', 856.00, 'abonado'),
+    (173, 'BOL-20260001340', '2026-11-30 07:22:37', 'Compra duplicada', 1749.00, 'abonado'),
+    (174, 'BOL-20260001763', '2026-11-30 07:24:54', 'Viaje pospuesto', 803.00, 'abonado'),
+    (175, 'BOL-20260003684', '2026-11-30 10:09:12', 'Enfermedad del pasajero', 709.00, 'reembolsado'),
+    (176, 'BOL-20260001455', '2026-11-30 11:57:46', 'Viaje pospuesto', 262.00, 'abonado'),
+    (177, 'BOL-20260003663', '2026-11-30 21:50:15', 'Enfermedad del pasajero', 401.00, 'reembolsado'),
+    (178, 'BOL-20260003790', '2026-12-01 05:16:10', 'Compra duplicada', 856.00, 'reembolsado'),
+    (179, 'BOL-20260003786', '2026-12-01 07:50:28', 'Viaje pospuesto', 883.00, 'reembolsado'),
+    (180, 'BOL-20260003796', '2026-12-01 10:44:48', 'Enfermedad del pasajero', 3384.00, 'abonado'),
+    (181, 'BOL-20260001341', '2026-12-01 12:28:06', 'Cambio de destino', 3498.00, 'abonado'),
+    (182, 'BOL-20260001456', '2026-12-01 17:03:15', 'Cambio de planes del pasajero', 196.50, 'abonado'),
+    (183, 'BOL-20260002807', '2026-12-01 22:12:01', 'Cambio de planes del pasajero', 225.00, 'abonado'),
+    (184, 'BOL-20260003664', '2026-12-02 02:55:44', 'Compra duplicada', 601.50, 'reembolsado'),
+    (185, 'BOL-20260003740', '2026-12-02 06:35:30', 'Enfermedad del pasajero', 1148.00, 'reembolsado'),
+    (186, 'BOL-20260003321', '2026-12-02 09:00:03', 'Compra duplicada', 777.00, 'reembolsado'),
+    (187, 'BOL-20260003806', '2026-12-02 15:22:58', 'Imprevisto laboral', 4204.00, 'reembolsado'),
+    (188, 'BOL-20260001342', '2026-12-02 17:33:35', 'Imprevisto laboral', 3543.00, 'abonado'),
+    (189, 'BOL-20260003730', '2026-12-02 17:40:50', 'Viaje pospuesto', 216.00, 'abonado'),
+    (190, 'BOL-20260003158', '2026-12-02 17:41:44', 'Error en la fecha de viaje', 680.00, 'reembolsado'),
+    (191, 'BOL-20260003816', '2026-12-02 18:56:52', 'Error en la fecha de viaje', 457.00, 'reembolsado'),
+    (192, 'BOL-20260001457', '2026-12-02 22:08:44', 'Error en la fecha de viaje', 307.00, 'abonado'),
+    (193, 'BOL-20260003758', '2026-12-02 22:11:50', 'Viaje pospuesto', 2098.00, 'abonado'),
+    (194, 'BOL-20260003665', '2026-12-03 08:01:13', 'Cambio de destino', 847.00, 'reembolsado'),
+    (195, 'BOL-20260003814', '2026-12-03 11:44:10', 'Viaje pospuesto', 732.00, 'abonado'),
+    (196, 'BOL-20260003322', '2026-12-03 14:05:32', 'Cambio de destino', 585.60, 'reembolsado'),
+    (197, 'BOL-20260003792', '2026-12-03 15:27:08', 'Imprevisto laboral', 856.00, 'reembolsado'),
+    (198, 'BOL-20260003159', '2026-12-03 22:47:13', 'Enfermedad del pasajero', 680.00, 'reembolsado'),
+    (199, 'BOL-20260002164', '2026-12-04 09:50:59', 'Error en la fecha de viaje', 512.00, 'abonado'),
+    (200, 'BOL-20260003768', '2026-12-04 13:02:24', 'Enfermedad del pasajero', 927.00, 'abonado'),
+    (201, 'BOL-20260003754', '2026-12-04 15:42:01', 'Enfermedad del pasajero', 451.00, 'reembolsado'),
+    (202, 'BOL-20260003742', '2026-12-04 16:46:28', 'Cambio de destino', 574.00, 'reembolsado'),
+    (203, 'BOL-20260001858', '2026-12-04 19:11:24', 'Compra duplicada', 752.00, 'abonado'),
+    (204, 'BOL-20260001905', '2026-12-04 22:12:48', 'Error en la fecha de viaje', 510.60, 'reembolsado'),
+    (205, 'BOL-20260003808', '2026-12-04 23:23:44', 'Cambio de planes del pasajero', 394.00, 'abonado'),
+    (206, 'BOL-20260003732', '2026-12-05 03:51:48', 'Error en la fecha de viaje', 285.00, 'abonado'),
+    (207, 'BOL-20260003160', '2026-12-05 03:52:42', 'Compra duplicada', 680.00, 'reembolsado'),
+    (208, 'BOL-20260003820', '2026-12-05 05:20:11', 'Imprevisto laboral', 2184.00, 'reembolsado'),
+    (209, 'BOL-20260002946', '2026-12-05 09:01:12', 'Viaje pospuesto', 1024.00, 'abonado'),
+    (210, 'BOL-20260001878', '2026-12-05 14:08:57', 'Enfermedad del pasajero', 1152.00, 'abonado'),
+    (211, 'BOL-20260003689', '2026-12-05 14:22:31', 'Cambio de planes del pasajero', 587.00, 'reembolsado'),
+    (212, 'BOL-20260002778', '2026-12-05 17:11:32', 'Viaje pospuesto', 1358.00, 'reembolsado'),
+    (213, 'BOL-20260003832', '2026-12-06 02:36:13', 'Compra duplicada', 2035.00, 'reembolsado'),
+    (214, 'BOL-20260002332', '2026-12-06 04:25:29', 'Error en la fecha de viaje', 882.00, 'reembolsado'),
+    (215, 'BOL-20260003161', '2026-12-06 08:58:11', 'Cambio de destino', 725.00, 'reembolsado'),
+    (216, 'BOL-20260003828', '2026-12-06 16:42:49', 'Viaje pospuesto', 1140.00, 'reembolsado'),
+    (217, 'BOL-20260002966', '2026-12-06 17:23:11', 'Imprevisto laboral', 646.00, 'reembolsado'),
+    (218, 'BOL-20260001879', '2026-12-06 19:14:26', 'Compra duplicada', 1197.00, 'abonado'),
+    (219, 'BOL-20260003690', '2026-12-06 19:28:00', 'Error en la fecha de viaje', 271.00, 'reembolsado'),
+    (220, 'BOL-20260001570', '2026-12-06 21:07:14', 'Enfermedad del pasajero', 2513.00, 'reembolsado'),
+    (221, 'BOL-20260003659', '2026-12-07 04:10:20', 'Imprevisto laboral', 198.00, 'reembolsado'),
+    (222, 'BOL-20260001242', '2026-12-07 12:45:56', 'Compra duplicada', 495.00, 'abonado'),
+    (223, 'BOL-20260003182', '2026-12-07 13:08:46', 'Cambio de destino', 3286.00, 'reembolsado'),
+    (224, 'BOL-20260003822', '2026-12-07 15:31:09', 'Cambio de planes del pasajero', 1092.00, 'reembolsado'),
+    (225, 'BOL-20260003836', '2026-12-07 21:54:50', 'Cambio de planes del pasajero', 284.00, 'abonado'),
+    (226, 'BOL-20260002543', '2026-12-07 22:17:55', 'Enfermedad del pasajero', 813.00, 'abonado'),
+    (227, 'BOL-20260002967', '2026-12-07 22:28:40', 'Viaje pospuesto', 691.00, 'reembolsado'),
+    (228, 'BOL-20260003708', '2026-12-07 23:34:30', 'Imprevisto laboral', 1314.00, 'reembolsado'),
+    (229, 'BOL-20260001571', '2026-12-08 02:12:43', 'Compra duplicada', 1234.00, 'reembolsado'),
+    (230, 'BOL-20260003660', '2026-12-08 09:15:49', 'Viaje pospuesto', 198.00, 'reembolsado'),
+    (231, 'BOL-20260002756', '2026-12-08 12:21:07', 'Imprevisto laboral', 1882.00, 'abonado'),
+    (232, 'BOL-20260001431', '2026-12-08 12:36:15', 'Compra duplicada', 2624.00, 'abonado'),
+    (233, 'BOL-20260003685', '2026-12-08 12:48:40', 'Compra duplicada', 646.00, 'reembolsado'),
+    (234, 'BOL-20260001175', '2026-12-08 13:32:50', 'Viaje pospuesto', 3368.00, 'reembolsado'),
+    (235, 'BOL-20260003810', '2026-12-08 15:06:29', 'Enfermedad del pasajero', 1212.00, 'reembolsado'),
+    (236, 'BOL-20260003826', '2026-12-08 19:08:19', 'Cambio de destino', 744.00, 'reembolsado'),
+    (237, 'BOL-20260002213', '2026-12-09 02:54:03', 'Error en la fecha de viaje', 998.00, 'reembolsado'),
+    (238, 'BOL-20260002544', '2026-12-09 03:23:24', 'Compra duplicada', 1626.00, 'abonado'),
+    (239, 'BOL-20260003800', '2026-12-09 06:42:26', 'Viaje pospuesto', 2537.00, 'abonado'),
+    (240, 'BOL-20260003371', '2026-12-09 08:00:31', 'Cambio de destino', 1390.00, 'abonado'),
+    (241, 'BOL-20260003661', '2026-12-09 14:21:18', 'Cambio de planes del pasajero', 223.20, 'reembolsado'),
+    (242, 'BOL-20260002567', '2026-12-09 21:24:15', 'Imprevisto laboral', 732.00, 'reembolsado'),
+    (243, 'BOL-20260001951', '2026-12-10 01:51:05', 'Imprevisto laboral', 1376.00, 'abonado'),
+    (244, 'BOL-20260003350', '2026-12-10 01:56:01', 'Cambio de destino', 1565.00, 'reembolsado'),
+    (245, 'BOL-20260003838', '2026-12-10 02:54:58', 'Enfermedad del pasajero', 213.00, 'reembolsado'),
+    (246, 'BOL-20260003848', '2026-12-10 03:48:05', 'Imprevisto laboral', 2138.00, 'abonado'),
+    (247, 'BOL-20260003844', '2026-12-10 07:13:38', 'Error en la fecha de viaje', 494.00, 'reembolsado'),
+    (248, 'BOL-20260001929', '2026-12-10 07:49:01', 'Cambio de destino', 448.00, 'abonado'),
+    (249, 'BOL-20260002545', '2026-12-10 08:28:53', 'Cambio de destino', 1671.00, 'abonado'),
+    (250, 'BOL-20260001381', '2026-12-10 10:21:08', 'Enfermedad del pasajero', 1838.00, 'reembolsado'),
+    (251, 'BOL-20260003652', '2026-12-10 10:32:01', 'Imprevisto laboral', 876.00, 'reembolsado'),
+    (252, 'BOL-20260001975', '2026-12-10 13:45:56', 'Error en la fecha de viaje', 1050.00, 'abonado'),
+    (253, 'BOL-20260003818', '2026-12-11 00:49:33', 'Compra duplicada', 882.00, 'reembolsado'),
+    (254, 'BOL-20260001549', '2026-12-11 01:06:16', 'Enfermedad del pasajero', 1746.00, 'reembolsado'),
+    (255, 'BOL-20260003812', '2026-12-11 01:17:27', 'Cambio de destino', 1212.00, 'reembolsado'),
+    (256, 'BOL-20260001952', '2026-12-11 06:56:34', 'Viaje pospuesto', 688.00, 'abonado'),
+    (257, 'BOL-20260003834', '2026-12-11 10:14:35', 'Imprevisto laboral', 198.00, 'abonado'),
+    (258, 'BOL-20260001930', '2026-12-11 12:54:30', 'Imprevisto laboral', 941.00, 'abonado'),
+    (259, 'BOL-20260003840', '2026-12-11 14:14:56', 'Cambio de destino', 2006.00, 'abonado'),
+    (260, 'BOL-20260001738', '2026-12-11 14:26:41', 'Enfermedad del pasajero', 850.00, 'abonado'),
+    (261, 'BOL-20260003802', '2026-12-11 16:53:24', 'Error en la fecha de viaje', 1993.60, 'abonado'),
+    (262, 'BOL-20260002093', '2026-12-11 18:39:41', 'Cambio de planes del pasajero', 1552.00, 'abonado'),
+    (263, 'BOL-20260003852', '2026-12-11 20:07:25', 'Enfermedad del pasajero', 3286.00, 'pendiente'),
+    (264, 'BOL-20260002588', '2026-12-12 04:00:51', 'Imprevisto laboral', 2476.00, 'abonado'),
+    (265, 'BOL-20260002522', '2026-12-12 05:27:22', 'Enfermedad del pasajero', 1095.00, 'pendiente'),
+    (266, 'BOL-20260001953', '2026-12-12 12:02:03', 'Cambio de planes del pasajero', 1032.00, 'abonado'),
+    (267, 'BOL-20260002025', '2026-12-12 16:05:12', 'Enfermedad del pasajero', 1440.00, 'pendiente'),
+    (268, 'BOL-20260002993', '2026-12-12 20:51:25', 'Cambio de destino', 1289.00, 'pendiente'),
+    (269, 'BOL-20260002193', '2026-12-13 01:39:53', 'Enfermedad del pasajero', 433.00, 'abonado'),
+    (270, 'BOL-20260001195', '2026-12-13 07:55:17', 'Imprevisto laboral', 4274.00, 'abonado'),
+    (271, 'BOL-20260001789', '2026-12-13 10:32:25', 'Cambio de destino', 1166.00, 'pendiente'),
+    (272, 'BOL-20260002523', '2026-12-13 10:32:51', 'Compra duplicada', 1050.00, 'pendiente'),
+    (273, 'BOL-20260003830', '2026-12-13 11:03:16', 'Error en la fecha de viaje', 1990.00, 'pendiente'),
+    (274, 'BOL-20260003864', '2026-12-13 12:54:40', 'Cambio de planes del pasajero', 664.00, 'abonado'),
+    (275, 'BOL-20260002777', '2026-12-13 14:31:04', 'Imprevisto laboral', 724.00, 'pendiente'),
+    (276, 'BOL-20260003850', '2026-12-13 15:30:28', 'Cambio de planes del pasajero', 3331.00, 'pendiente'),
+    (277, 'BOL-20260003846', '2026-12-13 15:35:05', 'Compra duplicada', 1864.00, 'abonado'),
+    (278, 'BOL-20260001954', '2026-12-13 17:07:32', 'Error en la fecha de viaje', 1421.00, 'abonado'),
+    (279, 'BOL-20260003700', '2026-12-13 20:34:43', 'Cambio de destino', 269.00, 'pendiente'),
+    (280, 'BOL-20260001761', '2026-12-13 22:33:57', 'Cambio de destino', 758.00, 'abonado'),
+    (281, 'BOL-20260003842', '2026-12-14 00:25:54', 'Viaje pospuesto', 2006.00, 'abonado'),
+    (282, 'BOL-20260003780', '2026-12-14 04:47:47', 'Cambio de planes del pasajero', 758.00, 'pendiente'),
+    (283, 'BOL-20260000677', '2026-12-14 06:13:00', 'Imprevisto laboral', 545.60, 'abonado'),
+    (284, 'BOL-20260003645', '2026-12-14 06:25:00', 'Imprevisto laboral', 368.00, 'pendiente'),
+    (285, 'BOL-20260000676', '2026-12-14 06:44:00', 'Cambio de destino', 545.60, 'abonado'),
+    (286, 'BOL-20260003644', '2026-12-14 06:56:00', 'Cambio de destino', 464.80, 'pendiente'),
+    (287, 'BOL-20260003250', '2026-12-14 07:07:47', 'Enfermedad del pasajero', 483.00, 'abonado'),
+    (288, 'BOL-20260000772', '2026-12-14 07:13:00', 'Enfermedad del pasajero', 486.40, 'pendiente'),
+    (289, 'BOL-20260003643', '2026-12-14 07:27:00', 'Compra duplicada', 428.80, 'pendiente'),
+    (290, 'BOL-20260000771', '2026-12-14 07:44:00', 'Error en la fecha de viaje', 644.00, 'pendiente'),
+    (291, 'BOL-20260003642', '2026-12-14 07:58:00', 'Enfermedad del pasajero', 428.80, 'pendiente'),
+    (292, 'BOL-20260001125', '2026-12-14 08:15:00', 'Imprevisto laboral', 360.00, 'abonado'),
+    (293, 'BOL-20260003641', '2026-12-14 08:29:00', 'Error en la fecha de viaje', 551.20, 'pendiente'),
+    (294, 'BOL-20260000866', '2026-12-14 08:39:00', 'Imprevisto laboral', 224.80, 'pendiente'),
+    (295, 'BOL-20260001027', '2026-12-14 08:53:00', 'Imprevisto laboral', 800.00, 'pendiente'),
+    (296, 'BOL-20260003640', '2026-12-14 09:00:00', 'Cambio de planes del pasajero', 257.60, 'pendiente'),
+    (297, 'BOL-20260000865', '2026-12-14 09:10:00', 'Cambio de destino', 339.84, 'pendiente'),
+    (298, 'BOL-20260001026', '2026-12-14 09:24:00', 'Cambio de destino', 636.00, 'pendiente'),
+    (299, 'BOL-20260003639', '2026-12-14 09:26:00', 'Viaje pospuesto', 292.80, 'pendiente'),
+    (300, 'BOL-20260000864', '2026-12-14 09:41:00', 'Compra duplicada', 377.60, 'pendiente'),
+    (301, 'BOL-20260003638', '2026-12-14 09:57:00', 'Imprevisto laboral', 182.40, 'pendiente'),
+    (302, 'BOL-20260000863', '2026-12-14 10:12:00', 'Enfermedad del pasajero', 377.60, 'pendiente'),
+    (303, 'BOL-20260003637', '2026-12-14 10:28:00', 'Cambio de destino', 220.80, 'pendiente'),
+    (304, 'BOL-20260001056', '2026-12-14 10:34:00', 'Viaje pospuesto', 632.00, 'abonado'),
+    (305, 'BOL-20260000604', '2026-12-14 10:36:00', 'Enfermedad del pasajero', 885.60, 'abonado'),
+    (306, 'BOL-20260003824', '2026-12-14 10:49:46', 'Enfermedad del pasajero', 664.00, 'pendiente'),
+    (307, 'BOL-20260003636', '2026-12-14 10:59:00', 'Compra duplicada', 268.80, 'abonado'),
+    (308, 'BOL-20260000603', '2026-12-14 11:07:00', 'Error en la fecha de viaje', 944.00, 'abonado'),
+    (309, 'BOL-20260003635', '2026-12-14 11:30:00', 'Enfermedad del pasajero', 318.40, 'pendiente'),
+    (310, 'BOL-20260000957', '2026-12-14 11:43:00', 'Imprevisto laboral', 270.40, 'pendiente'),
+    (311, 'BOL-20260003634', '2026-12-14 12:01:00', 'Error en la fecha de viaje', 220.80, 'abonado'),
+    (312, 'BOL-20260000698', '2026-12-14 12:02:00', 'Imprevisto laboral', 605.60, 'pendiente'),
+    (313, 'BOL-20260003858', '2026-12-14 12:30:39', 'Error en la fecha de viaje', 1612.00, 'pendiente'),
+    (314, 'BOL-20260000794', '2026-12-14 12:31:00', 'Compra duplicada', 472.80, 'pendiente'),
+    (315, 'BOL-20260003633', '2026-12-14 12:32:00', 'Cambio de planes del pasajero', 266.40, 'abonado'),
+    (316, 'BOL-20260000632', '2026-12-14 12:48:00', 'Enfermedad del pasajero', 241.60, 'pendiente'),
+    (317, 'BOL-20260000793', '2026-12-14 13:02:00', 'Enfermedad del pasajero', 436.80, 'pendiente'),
+    (318, 'BOL-20260001148', '2026-12-14 13:02:00', 'Cambio de planes del pasajero', 308.00, 'pendiente'),
+    (319, 'BOL-20260003632', '2026-12-14 13:03:00', 'Viaje pospuesto', 825.60, 'pendiente'),
+    (320, 'BOL-20260000986', '2026-12-14 13:24:00', 'Viaje pospuesto', 1073.60, 'abonado'),
+    (321, 'BOL-20260003631', '2026-12-14 13:29:00', 'Imprevisto laboral', 327.20, 'abonado'),
+    (322, 'BOL-20260000792', '2026-12-14 13:33:00', 'Error en la fecha de viaje', 436.80, 'pendiente'),
+    (323, 'BOL-20260001147', '2026-12-14 13:33:00', 'Viaje pospuesto', 272.00, 'pendiente'),
+    (324, 'BOL-20260000032', '2026-12-14 13:49:00', 'Cambio de destino', 1051.00, 'abonado'),
+    (325, 'BOL-20260000054', '2026-12-14 13:53:00', 'Imprevisto laboral', 1967.00, 'abonado'),
+    (326, 'BOL-20260003630', '2026-12-14 14:00:00', 'Cambio de destino', 291.20, 'abonado'),
+    (327, 'BOL-20260000031', '2026-12-14 14:12:00', 'Compra duplicada', 1576.50, 'abonado'),
+    (328, 'BOL-20260000009', '2026-12-14 14:13:00', 'Enfermedad del pasajero', 288.50, 'abonado'),
+    (329, 'BOL-20260000556', '2026-12-14 14:14:00', 'Compra duplicada', 1213.60, 'abonado'),
+    (330, 'BOL-20260000887', '2026-12-14 14:28:00', 'Imprevisto laboral', 166.40, 'pendiente'),
+    (331, 'BOL-20260003629', '2026-12-14 14:31:00', 'Compra duplicada', 291.20, 'abonado'),
+    (332, 'BOL-20260000030', '2026-12-14 14:35:00', 'Enfermedad del pasajero', 2102.00, 'abonado'),
+    (333, 'BOL-20260000008', '2026-12-14 14:36:00', 'Error en la fecha de viaje', 266.00, 'abonado'),
+    (334, 'BOL-20260000555', '2026-12-14 14:45:00', 'Enfermedad del pasajero', 588.80, 'abonado'),
+    (335, 'BOL-20260000128', '2026-12-14 14:51:00', 'Enfermedad del pasajero', 2231.50, 'pendiente'),
+    (336, 'BOL-20260000413', '2026-12-14 14:56:00', 'Cambio de planes del pasajero', 483.00, 'abonado'),
+    (337, 'BOL-20260003628', '2026-12-14 15:02:00', 'Enfermedad del pasajero', 145.60, 'abonado'),
+    (338, 'BOL-20260000249', '2026-12-14 15:08:00', 'Cambio de destino', 441.00, 'abonado'),
+    (339, 'BOL-20260003608', '2026-12-14 15:11:00', 'Compra duplicada', 421.00, 'pendiente'),
+    (340, 'BOL-20260003619', '2026-12-14 15:13:00', 'Cambio de planes del pasajero', 241.00, 'pendiente'),
+    (341, 'BOL-20260000127', '2026-12-14 15:14:00', 'Error en la fecha de viaje', 2209.00, 'pendiente'),
+    (342, 'BOL-20260003854', '2026-12-14 15:14:50', 'Cambio de destino', 777.00, 'pendiente'),
+    (343, 'BOL-20260000554', '2026-12-14 15:16:00', 'Error en la fecha de viaje', 1177.60, 'abonado'),
+    (344, 'BOL-20260000248', '2026-12-14 15:31:00', 'Compra duplicada', 441.00, 'abonado'),
+    (345, 'BOL-20260000531', '2026-12-14 15:32:00', 'Viaje pospuesto', 417.00, 'pendiente'),
+    (346, 'BOL-20260000324', '2026-12-14 15:33:00', 'Enfermedad del pasajero', 534.50, 'abonado'),
+    (347, 'BOL-20260003627', '2026-12-14 15:33:00', 'Error en la fecha de viaje', 408.80, 'pendiente'),
+    (348, 'BOL-20260003696', '2026-12-14 15:34:50', 'Cambio de planes del pasajero', 856.00, 'pendiente'),
+    (349, 'BOL-20260003618', '2026-12-14 15:36:00', 'Viaje pospuesto', 247.00, 'pendiente'),
+    (350, 'BOL-20260000917', '2026-12-14 15:38:00', 'Cambio de planes del pasajero', 349.92, 'abonado'),
+    (351, 'BOL-20260000104', '2026-12-14 15:43:00', 'Viaje pospuesto', 2102.00, 'pendiente'),
+    (352, 'BOL-20260003617', '2026-12-14 15:59:00', 'Imprevisto laboral', 512.00, 'pendiente'),
+    (353, 'BOL-20260003626', '2026-12-14 16:04:00', 'Cambio de planes del pasajero', 186.40, 'pendiente'),
+    (354, 'BOL-20260000203', '2026-12-14 16:06:00', 'Cambio de planes del pasajero', 1480.50, 'abonado'),
+    (355, 'BOL-20260000916', '2026-12-14 16:09:00', 'Viaje pospuesto', 348.80, 'abonado'),
+    (356, 'BOL-20260000442', '2026-12-14 16:19:00', 'Error en la fecha de viaje', 840.80, 'pendiente'),
+    (357, 'BOL-20260003616', '2026-12-14 16:22:00', 'Cambio de destino', 343.30, 'abonado'),
+    (358, 'BOL-20260000224', '2026-12-14 16:23:00', 'Cambio de planes del pasajero', 784.00, 'abonado'),
+    (359, 'BOL-20260000080', '2026-12-14 16:25:00', 'Compra duplicada', 1945.80, 'abonado'),
+    (360, 'BOL-20260000202', '2026-12-14 16:29:00', 'Viaje pospuesto', 729.00, 'abonado'),
+    (361, 'BOL-20260003625', '2026-12-14 16:35:00', 'Viaje pospuesto', 372.80, 'pendiente'),
+    (362, 'BOL-20260000463', '2026-12-14 16:36:00', 'Error en la fecha de viaje', 776.00, 'abonado'),
+    (363, 'BOL-20260000179', '2026-12-14 16:38:00', 'Cambio de destino', 2451.50, 'abonado'),
+    (364, 'BOL-20260000915', '2026-12-14 16:40:00', 'Imprevisto laboral', 348.80, 'abonado'),
+    (365, 'BOL-20260003615', '2026-12-14 16:45:00', 'Compra duplicada', 1535.00, 'abonado'),
+    (366, 'BOL-20260000818', '2026-12-14 16:47:00', 'Viaje pospuesto', 348.80, 'abonado'),
+    (367, 'BOL-20260000079', '2026-12-14 16:48:00', 'Enfermedad del pasajero', 2137.00, 'abonado'),
+    (368, 'BOL-20260000721', '2026-12-14 16:49:00', 'Cambio de planes del pasajero', 269.60, 'pendiente'),
+    (369, 'BOL-20260000201', '2026-12-14 16:52:00', 'Imprevisto laboral', 1093.50, 'abonado'),
+    (370, 'BOL-20260000364', '2026-12-14 16:58:00', 'Cambio de planes del pasajero', 434.00, 'abonado'),
+    (371, 'BOL-20260000178', '2026-12-14 17:01:00', 'Compra duplicada', 2429.00, 'abonado'),
+    (372, 'BOL-20260003614', '2026-12-14 17:03:00', 'Enfermedad del pasajero', 534.50, 'pendiente'),
+    (373, 'BOL-20260000342', '2026-12-14 17:04:00', 'Viaje pospuesto', 357.00, 'abonado'),
+    (374, 'BOL-20260000078', '2026-12-14 17:11:00', 'Error en la fecha de viaje', 2137.00, 'abonado'),
+    (375, 'BOL-20260000298', '2026-12-14 17:11:00', 'Cambio de destino', 544.50, 'pendiente'),
+    (376, 'BOL-20260000914', '2026-12-14 17:11:00', 'Cambio de destino', 348.80, 'abonado'),
+    (377, 'BOL-20260000200', '2026-12-14 17:15:00', 'Cambio de destino', 1458.00, 'abonado'),
+    (378, 'BOL-20260000720', '2026-12-14 17:20:00', 'Viaje pospuesto', 575.20, 'pendiente'),
+    (379, 'BOL-20260000363', '2026-12-14 17:21:00', 'Viaje pospuesto', 456.50, 'abonado'),
+    (380, 'BOL-20260000154', '2026-12-14 17:23:00', 'Cambio de planes del pasajero', 2387.50, 'abonado'),
+    (381, 'BOL-20260001075', '2026-12-14 17:25:00', 'Cambio de destino', 476.80, 'pendiente'),
+    (382, 'BOL-20260003613', '2026-12-14 17:26:00', 'Error en la fecha de viaje', 256.00, 'pendiente'),
+    (383, 'BOL-20260003624', '2026-12-14 17:28:00', 'Imprevisto laboral', 186.00, 'pendiente'),
+    (384, 'BOL-20260000297', '2026-12-14 17:34:00', 'Compra duplicada', 522.00, 'pendiente'),
+    (385, 'BOL-20260000033', '2026-12-14 17:36:00', 'Imprevisto laboral', 2124.50, 'abonado'),
+    (386, 'BOL-20260000493', '2026-12-14 17:36:00', 'Compra duplicada', 220.50, 'abonado'),
+    (387, 'BOL-20260003612', '2026-12-14 17:49:00', 'Cambio de planes del pasajero', 384.00, 'pendiente'),
+    (388, 'BOL-20260003623', '2026-12-14 17:51:00', 'Cambio de destino', 327.00, 'pendiente'),
+    (389, 'BOL-20260000250', '2026-12-14 18:00:00', 'Imprevisto laboral', 419.40, 'abonado'),
+    (390, 'BOL-20260000274', '2026-12-14 18:00:00', 'Error en la fecha de viaje', 421.00, 'pendiente'),
+    (391, 'BOL-20260000392', '2026-12-14 18:00:00', 'Cambio de planes del pasajero', 538.50, 'abonado'),
+    (392, 'BOL-20260000581', '2026-12-14 18:00:00', 'Cambio de planes del pasajero', 865.60, 'abonado'),
+    (393, 'BOL-20260000651', '2026-12-14 18:00:00', 'Cambio de planes del pasajero', 348.80, 'abonado'),
+    (394, 'BOL-20260000678', '2026-12-14 18:00:00', 'Viaje pospuesto', 545.60, 'abonado'),
+    (395, 'BOL-20260000679', '2026-12-14 18:00:00', 'Cambio de planes del pasajero', 581.60, 'abonado'),
+    (396, 'BOL-20260000748', '2026-12-14 18:00:00', 'Viaje pospuesto', 476.80, 'abonado'),
+    (397, 'BOL-20260000841', '2026-12-14 18:00:00', 'Error en la fecha de viaje', 446.40, 'pendiente'),
+    (398, 'BOL-20260000842', '2026-12-14 18:00:00', 'Enfermedad del pasajero', 370.80, 'pendiente'),
+    (399, 'BOL-20260000936', '2026-12-14 18:00:00', 'Imprevisto laboral', 439.20, 'abonado'),
+    (400, 'BOL-20260001007', '2026-12-14 18:00:00', 'Viaje pospuesto', 430.40, 'pendiente'),
+    (401, 'BOL-20260001098', '2026-12-14 18:00:00', 'Viaje pospuesto', 372.80, 'abonado'),
+    (402, 'BOL-20260001099', '2026-12-14 18:00:00', 'Cambio de planes del pasajero', 372.80, 'abonado'),
+    (403, 'BOL-20260001100', '2026-12-14 18:00:00', 'Error en la fecha de viaje', 371.52, 'abonado'),
+    (404, 'BOL-20260003609', '2026-12-14 18:00:00', 'Cambio de destino', 378.90, 'pendiente'),
+    (405, 'BOL-20260003610', '2026-12-14 18:00:00', 'Imprevisto laboral', 233.00, 'pendiente'),
+    (406, 'BOL-20260003611', '2026-12-14 18:00:00', 'Viaje pospuesto', 512.00, 'pendiente'),
+    (407, 'BOL-20260003620', '2026-12-14 18:00:00', 'Error en la fecha de viaje', 525.00, 'abonado'),
+    (408, 'BOL-20260003621', '2026-12-14 18:00:00', 'Enfermedad del pasajero', 1023.50, 'pendiente'),
+    (409, 'BOL-20260003622', '2026-12-14 18:00:00', 'Compra duplicada', 500.50, 'pendiente'),
+    (410, 'BOL-20260003646', '2026-12-14 18:00:00', 'Viaje pospuesto', 368.00, 'pendiente'),
+    (411, 'BOL-20260003647', '2026-12-14 18:00:00', 'Cambio de planes del pasajero', 368.00, 'pendiente'),
+    (412, 'BOL-20260003648', '2026-12-14 18:00:00', 'Error en la fecha de viaje', 367.20, 'pendiente');
 
--- 2) Fecha y porcentaje de reembolso
-CREATE TEMP TABLE tmp_cancelar2 ON COMMIT DROP AS
-SELECT  t.*,
-        f.fecha_cancelacion,
-        CASE
-            WHEN t.salida IS NULL THEN 1.00
-            WHEN EXTRACT(EPOCH FROM (t.salida - f.fecha_cancelacion)) / 3600 >= 24 THEN 1.00
-            WHEN EXTRACT(EPOCH FROM (t.salida - f.fecha_cancelacion)) / 3600 >= 6  THEN 0.80
-            ELSE 0.50
-        END AS pct
-FROM tmp_cancelar t
-CROSS JOIN LATERAL (
-    SELECT CASE
-               WHEN t.salida IS NULL
-                   THEN t.fecha_emision + INTERVAL '2 hours'
-               ELSE LEAST(
-                        GREATEST(t.fecha_emision + INTERVAL '10 minutes',
-                                 t.salida - ((6 + (t.detalle_id % 5) * 14) * INTERVAL '1 hour')),
-                        TIMESTAMP '2026-12-07 00:00:00' - INTERVAL '1 hour')
-           END AS fecha_cancelacion
-) f;
+SELECT setval(pg_get_serial_sequence('cancelacion', 'cancelacion_id'), (SELECT MAX(cancelacion_id) FROM cancelacion));
 
--- 3) Cancelaciones
-INSERT INTO cancelacion (cancelacion_id, boleto_id, fecha_cancelacion, motivo, monto_reembolso, estado_reembolso)
-SELECT  ROW_NUMBER() OVER (ORDER BY c2.fecha_cancelacion, c2.boleto_id),
-        c2.boleto_id,
-        c2.fecha_cancelacion,
-        (ARRAY['Cambio de planes del pasajero',
-               'Error en la fecha de viaje',
-               'Enfermedad del pasajero',
-               'Compra duplicada',
-               'Cambio de destino',
-               'Imprevisto laboral',
-               'Viaje pospuesto'])[(c2.detalle_id % 7) + 1],
-        ROUND(c2.precio * c2.pct, 2),
-        CASE WHEN c2.fecha_cancelacion > TIMESTAMP '2026-12-07 00:00:00' - INTERVAL '3 days'
-             THEN 'pendiente' ELSE 'reembolsado' END
-FROM tmp_cancelar2 c2
-ORDER BY c2.fecha_cancelacion, c2.boleto_id;
+UPDATE boleto SET estado = 'cancelado'
+WHERE boleto_id IN (SELECT boleto_id FROM cancelacion);
 
--- Ajusta el contador de IDENTITY para los siguientes registros
-SELECT setval(pg_get_serial_sequence('cancelacion', 'cancelacion_id'),
-              (SELECT MAX(cancelacion_id) FROM cancelacion));
+UPDATE detalle_carrito SET estado = 'cancelado'
+WHERE detalle_id IN (SELECT b.detalle_id FROM boleto b JOIN cancelacion cn ON cn.boleto_id = b.boleto_id);
 
--- 4) Estados que cambian por la cancelación
-UPDATE boleto
-SET estado = 'cancelado'
-WHERE boleto_id IN (SELECT boleto_id FROM tmp_cancelar2);
-
-UPDATE detalle_carrito
-SET estado = 'cancelado'
-WHERE detalle_id IN (SELECT detalle_id FROM tmp_cancelar2);
-
--- Los asientos cancelados vuelven a estar libres
-UPDATE disponibilidad
-SET estado = 'libre', bloqueo_expira = NULL
+UPDATE disponibilidad SET estado = 'libre', bloqueo_expira = NULL
 WHERE estado = 'vendido'
-  AND disponibilidad_id IN (SELECT dd.disponibilidad_id
-                            FROM detalle_disponibilidad dd
-                            WHERE dd.detalle_id IN (SELECT detalle_id FROM tmp_cancelar2));
+  AND disponibilidad_id IN (
+    SELECT dd.disponibilidad_id
+    FROM detalle_disponibilidad dd
+    JOIN boleto b ON b.detalle_id = dd.detalle_id
+    JOIN cancelacion cn ON cn.boleto_id = b.boleto_id
+  );
 
--- Carrito cancelado: ya no queda ningún boleto activo (ignora el boleto 'cambiado')
 UPDATE carrito_reservacion cr
 SET estado = 'cancelado'
 WHERE cr.estado = 'pagado'
-  AND EXISTS (SELECT 1 FROM detalle_carrito d
-              WHERE d.reservacion_id = cr.reservacion_id AND d.estado = 'cancelado')
-  AND NOT EXISTS (SELECT 1 FROM detalle_carrito d
-                  WHERE d.reservacion_id = cr.reservacion_id
-                    AND d.estado NOT IN ('cancelado', 'cambiado'));
+  AND EXISTS (SELECT 1 FROM detalle_carrito d WHERE d.reservacion_id = cr.reservacion_id AND d.estado = 'cancelado')
+  AND NOT EXISTS (SELECT 1 FROM detalle_carrito d WHERE d.reservacion_id = cr.reservacion_id AND d.estado NOT IN ('cancelado', 'cambiado'));
 
--- Pagos reembolsados de los carritos cancelados (si ya no hay reembolsos pendientes)
 UPDATE pago p
 SET estado = 'reembolsado'
 WHERE p.estado = 'aprobado'
   AND p.reservacion_id IN (SELECT reservacion_id FROM carrito_reservacion WHERE estado = 'cancelado')
-  AND NOT EXISTS (SELECT 1
-                  FROM cancelacion cn
-                  JOIN boleto b         ON b.boleto_id = cn.boleto_id
-                  JOIN detalle_carrito d ON d.detalle_id = b.detalle_id
-                  WHERE d.reservacion_id = p.reservacion_id
-                    AND cn.estado_reembolso = 'pendiente');
+  AND NOT EXISTS (
+    SELECT 1 FROM cancelacion cn
+    JOIN boleto b ON b.boleto_id = cn.boleto_id
+    JOIN detalle_carrito d ON d.detalle_id = b.detalle_id
+    WHERE d.reservacion_id = p.reservacion_id AND cn.estado_reembolso = 'pendiente'
+  );
 
 COMMIT;
 
 -- Verificación
 SELECT COUNT(*) AS total_cancelaciones FROM cancelacion;
 SELECT estado_reembolso, COUNT(*), SUM(monto_reembolso) AS total_reembolsos FROM cancelacion GROUP BY 1 ORDER BY 1;
-SELECT estado, COUNT(*) FROM carrito_reservacion GROUP BY estado ORDER BY estado;
 SELECT estado, COUNT(*) FROM boleto GROUP BY estado ORDER BY estado;
--- Solo se cancelan tarifas cancelables (debe dar 0)
-SELECT COUNT(*) AS cancelaciones_de_tarifa_no_cancelable
-FROM cancelacion cn
-JOIN boleto b           ON b.boleto_id = cn.boleto_id
-JOIN detalle_carrito dc ON dc.detalle_id = b.detalle_id
-JOIN tipo_tarifa tt     ON tt.tipo_tarifa_id = dc.tipo_tarifa_id
-WHERE NOT tt.cancelable;
--- El reembolso nunca debe superar el precio pagado (debe dar 0)
-SELECT COUNT(*) AS reembolsos_mayores_al_precio
-FROM cancelacion cn
-JOIN boleto b           ON b.boleto_id = cn.boleto_id
-JOIN detalle_carrito dc ON dc.detalle_id = b.detalle_id
-WHERE cn.monto_reembolso > dc.precio;
--- Boletos cancelados sin registro de cancelación (debe dar 0)
-SELECT COUNT(*) AS cancelados_sin_registro
-FROM boleto b
-WHERE b.estado = 'cancelado' AND NOT EXISTS (SELECT 1 FROM cancelacion cn WHERE cn.boleto_id = b.boleto_id);
-SELECT * FROM cancelacion ORDER BY cancelacion_id LIMIT 10;

@@ -4,8 +4,9 @@
 -- Requiere cuenta.sql (cuentas 1 a 1400).
 -- 45 personas físicas: los titulares de las cuentas 1 a 45, con RFC formado
 --   con su nombre y fecha de nacimiento, y su código postal de la cuenta.
--- 5 personas morales: empresas registradas por las cuentas 2, 9, 20, 33 y 41
---   (esas cuentas tienen dos contribuyentes).
+--   (su correo coincide 1:1 con cliente.correo).
+-- 5 personas morales (46..50, LENGTH(rfc) = 12): empresas registradas por las cuentas 2, 9, 20, 33 y 41
+--   (esas cuentas tienen dos contribuyentes; conservan su correo corporativo de facturación).
 -- Régimen fiscal y uso de CFDI según catálogos del SAT:
 --   601 General personas morales (G03)   603 Personas morales sin fines de lucro (G03)
 --   605 Sueldos y salarios (S01)          606 Arrendamiento (G03)
@@ -16,6 +17,8 @@
 -- =====================================================================
 
 SET client_encoding = 'UTF8';
+
+BEGIN;
 
 INSERT INTO contribuyente (contribuyente_id, cuenta_id, rfc, razon_social, regimen_fiscal, uso_cfdi, codigo_postal, correo) VALUES
     (1, 1, 'RESE590224K21', 'ELENA REYES SILVA', '605', 'S01', '87245', 'elena.reyes.silva@correo.com'),
@@ -70,7 +73,9 @@ INSERT INTO contribuyente (contribuyente_id, cuenta_id, rfc, razon_social, regim
     (50, 41, 'AVT200518GN3', 'AGENCIA DE VIAJES TURISMO MAYA', '601', 'G03', '97000', 'reservaciones@turismomaya.com');
 
 -- Ajusta el contador para que los contribuyentes agregados después sigan en el 51
-SELECT setval(pg_get_serial_sequence('contribuyente', 'contribuyente_id'), (SELECT MAX(contribuyente_id) FROM contribuyente));
+SELECT setval(pg_get_serial_sequence('contribuyente', 'contribuyente_id'), COALESCE((SELECT MAX(contribuyente_id) FROM contribuyente), 1));
+
+COMMIT;
 
 -- Verificación
 SELECT COUNT(*) AS total_contribuyentes FROM contribuyente;                       -- 50

@@ -1,6 +1,6 @@
 -- #####################################################################
 -- SCRIPT GENERAL - BASE DE DATOS ADO (PostgreSQL)
--- 30 tablas con sus llaves y restricciones (sin datos).
+-- 30 tablas con sus llaves y restricciones nativas (sin datos, sin triggers).
 -- Uso:  psql -d ado -f 00_ado_database.sql
 -- El script borra y vuelve a crear todas las tablas, así que se puede correr varias veces.
 -- #####################################################################
@@ -8,6 +8,8 @@
 SET client_encoding = 'UTF8';
 
 BEGIN;
+
+CREATE EXTENSION IF NOT EXISTS btree_gist;
 
 -- Borra todas las tablas (en orden inverso a su creación) para poder recrear la base desde cero.
 DROP TABLE IF EXISTS detalle_saldo_max CASCADE;
@@ -125,6 +127,7 @@ CREATE TABLE tramo (
     CONSTRAINT fk_tramo_terminal_destino FOREIGN KEY (terminal_destino_id) REFERENCES terminal (terminal_id),
     CONSTRAINT uq_tramo_secuencia UNIQUE (ruta_id, secuencia),
     CONSTRAINT uq_tramo_origen UNIQUE (ruta_id, terminal_origen_id),
+    CONSTRAINT uq_tramo_destino UNIQUE (ruta_id, terminal_destino_id),
     CONSTRAINT ck_tramo_secuencia CHECK (secuencia > 0),
     CONSTRAINT ck_tramo_terminales CHECK (terminal_origen_id <> terminal_destino_id),
     CONSTRAINT ck_tramo_minutos CHECK (min_salida >= 0 AND min_llegada > min_salida)
@@ -141,7 +144,8 @@ CREATE TABLE marca (
     nombre          VARCHAR(50) NOT NULL,
     clase_servicio  VARCHAR(30) NOT NULL,
     CONSTRAINT pk_marca PRIMARY KEY (marca_id),
-    CONSTRAINT uq_marca_nombre UNIQUE (nombre)
+    CONSTRAINT uq_marca_nombre UNIQUE (nombre),
+    CONSTRAINT ck_marca_clase CHECK (clase_servicio IN ('Lujo', 'Ejecutivo', 'Primera', 'Económico'))
 );
 
 -- =====================================================================
@@ -187,7 +191,8 @@ CREATE TABLE autobus (
     CONSTRAINT pk_autobus PRIMARY KEY (autobus_id),
     CONSTRAINT fk_autobus_marca FOREIGN KEY (marca_id) REFERENCES marca (marca_id),
     CONSTRAINT uq_autobus_matricula UNIQUE (matricula),
-    CONSTRAINT ck_autobus_asientos CHECK (numero_asientos > 0),
+    CONSTRAINT ck_autobus_asientos CHECK (numero_asientos BETWEEN 15 AND 60),
+    CONSTRAINT ck_autobus_matricula CHECK (matricula ~ '^[A-Z0-9-]{6,10}$'),
     CONSTRAINT ck_autobus_estado CHECK (estado_autobus IN ('activo', 'mantenimiento', 'fuera_servicio'))
 );
 
@@ -213,7 +218,8 @@ CREATE TABLE corrida (
     CONSTRAINT ck_corrida_tipo CHECK (tipo_corrida IN ('directo', 'de_paso')),
     CONSTRAINT ck_corrida_estado CHECK (estado IN ('programada', 'abordando', 'en_ruta', 'finalizada', 'cancelada')),
     CONSTRAINT ck_corrida_anden CHECK (anden > 0),
-    CONSTRAINT ck_corrida_puerta CHECK (puerta > 0)
+    CONSTRAINT ck_corrida_puerta CHECK (puerta > 0),
+    CONSTRAINT ck_corrida_puerta_anden CHECK (puerta = (anden + 3) / 4)
 );
 
 -- =====================================================================
@@ -248,7 +254,10 @@ CREATE TABLE disponibilidad (
     CONSTRAINT fk_disponibilidad_tramo FOREIGN KEY (tramo_id) REFERENCES tramo (tramo_id),
     CONSTRAINT uq_disponibilidad_asiento_tramo UNIQUE (asiento_id, tramo_id),
     CONSTRAINT ck_disponibilidad_estado CHECK (estado IN ('libre', 'bloqueado', 'vendido')),
-    CONSTRAINT ck_disponibilidad_bloqueo CHECK (estado <> 'bloqueado' OR bloqueo_expira IS NOT NULL)
+    CONSTRAINT ck_disponibilidad_bloqueo CHECK (
+        (estado = 'bloqueado' AND bloqueo_expira IS NOT NULL) OR
+        (estado <> 'bloqueado' AND bloqueo_expira IS NULL)
+    )
 );
 
 -- =====================================================================
@@ -266,7 +275,8 @@ CREATE TABLE empleado (
     terminal_id       INTEGER     NOT NULL,
     CONSTRAINT pk_empleado PRIMARY KEY (empleado_id),
     CONSTRAINT fk_empleado_terminal FOREIGN KEY (terminal_id) REFERENCES terminal (terminal_id),
-    CONSTRAINT ck_empleado_tipo CHECK (tipo_empleado IN ('conductor', 'taquillero', 'supervisor', 'mecanico', 'administrativo'))
+    CONSTRAINT ck_empleado_tipo CHECK (tipo_empleado IN ('conductor', 'taquillero', 'supervisor', 'mecanico', 'administrativo')),
+    CONSTRAINT uq_empleado_id_tipo UNIQUE (empleado_id, tipo_empleado)
 );
 
 -- =====================================================================
@@ -277,11 +287,13 @@ CREATE TABLE empleado (
 
 CREATE TABLE conductor (
     empleado_id           INTEGER     NOT NULL,
+    tipo_empleado         VARCHAR(30) GENERATED ALWAYS AS ('conductor') STORED,
     numero_licencia       VARCHAR(50) NOT NULL,
     vencimiento_licencia  DATE        NOT NULL,
     estado_actual         VARCHAR(30) NOT NULL DEFAULT 'disponible',
     CONSTRAINT pk_conductor PRIMARY KEY (empleado_id),
     CONSTRAINT fk_conductor_empleado FOREIGN KEY (empleado_id) REFERENCES empleado (empleado_id) ON DELETE CASCADE,
+    CONSTRAINT fk_conductor_empleado_tipo FOREIGN KEY (empleado_id, tipo_empleado) REFERENCES empleado (empleado_id, tipo_empleado) ON DELETE CASCADE,
     CONSTRAINT uq_conductor_licencia UNIQUE (numero_licencia),
     CONSTRAINT ck_conductor_estado CHECK (estado_actual IN ('disponible', 'asignado', 'en_ruta', 'descanso', 'inactivo'))
 );
@@ -301,6 +313,10 @@ CREATE TABLE corrida_conductor (
     CONSTRAINT fk_corrida_conductor_conductor FOREIGN KEY (empleado_id) REFERENCES conductor (empleado_id),
     CONSTRAINT ck_corrida_conductor_rol CHECK (rol IN ('titular', 'relevo'))
 );
+
+CREATE UNIQUE INDEX uq_corrida_conductor_titular
+    ON corrida_conductor (corrida_id)
+    WHERE (rol = 'titular');
 
 -- =====================================================================
 -- BD ADO | Tabla: tipo_tarifa  (16 de 30)
@@ -358,8 +374,14 @@ CREATE TABLE tarifa (
     CONSTRAINT fk_tarifa_marca FOREIGN KEY (marca_id) REFERENCES marca (marca_id),
     CONSTRAINT uq_tarifa_tramo_vigencia UNIQUE (terminal_origen_id, terminal_destino_id, marca_id, vigencia_inicio),
     CONSTRAINT ck_tarifa_terminales CHECK (terminal_origen_id <> terminal_destino_id),
-    CONSTRAINT ck_tarifa_precio CHECK (precio_base >= 0),
-    CONSTRAINT ck_tarifa_vigencia CHECK (vigencia_fin >= vigencia_inicio)
+    CONSTRAINT ck_tarifa_precio CHECK (precio_base > 0),
+    CONSTRAINT ck_tarifa_vigencia CHECK (vigencia_fin >= vigencia_inicio),
+    CONSTRAINT ex_tarifa_sin_traslape EXCLUDE USING gist (
+        terminal_origen_id WITH =,
+        terminal_destino_id WITH =,
+        marca_id WITH =,
+        daterange(vigencia_inicio, vigencia_fin, '[]') WITH &&
+    )
 );
 
 -- =====================================================================
@@ -373,7 +395,9 @@ CREATE TABLE cliente (
     correo          VARCHAR(100) NOT NULL,
     numero_celular  VARCHAR(15)  NOT NULL,
     CONSTRAINT pk_cliente PRIMARY KEY (cliente_id),
-    CONSTRAINT uq_cliente_correo UNIQUE (correo)
+    CONSTRAINT uq_cliente_correo UNIQUE (correo),
+    CONSTRAINT ck_cliente_correo CHECK (correo ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'),
+    CONSTRAINT ck_cliente_celular CHECK (numero_celular ~ '^[0-9]{10,15}$')
 );
 
 -- =====================================================================
@@ -394,7 +418,9 @@ CREATE TABLE cuenta (
     CONSTRAINT pk_cuenta PRIMARY KEY (cuenta_id),
     CONSTRAINT fk_cuenta_cliente FOREIGN KEY (cliente_id) REFERENCES cliente (cliente_id),
     CONSTRAINT uq_cuenta_cliente UNIQUE (cliente_id),   -- un cliente tiene 0 o 1 cuenta
-    CONSTRAINT ck_cuenta_genero CHECK (genero IS NULL OR genero IN ('femenino', 'masculino', 'no_binario', 'prefiero_no_decir'))
+    CONSTRAINT ck_cuenta_genero CHECK (genero IS NULL OR genero IN ('femenino', 'masculino', 'no_binario', 'prefiero_no_decir')),
+    CONSTRAINT ck_cuenta_fecha_nacimiento CHECK (fecha_nacimiento IS NULL OR fecha_nacimiento >= DATE '1900-01-01'),
+    CONSTRAINT ck_cuenta_codigo_postal CHECK (codigo_postal IS NULL OR codigo_postal ~ '^[0-9]{5}$')
 );
 
 -- =====================================================================
@@ -413,7 +439,8 @@ CREATE TABLE saldo_max (
     CONSTRAINT pk_saldo_max PRIMARY KEY (saldo_max_id),
     CONSTRAINT fk_saldo_max_cuenta FOREIGN KEY (cuenta_id) REFERENCES cuenta (cuenta_id),
     CONSTRAINT uq_saldo_max_cuenta UNIQUE (cuenta_id),   -- una cuenta tiene 0 o 1 monedero
-    CONSTRAINT ck_saldo_max_saldo CHECK (saldo >= 0)
+    CONSTRAINT ck_saldo_max_saldo CHECK (saldo >= 0),
+    CONSTRAINT ck_saldo_max_vigencia CHECK (fecha_vigencia >= fecha_creacion::date)
 );
 
 -- =====================================================================
@@ -435,7 +462,9 @@ CREATE TABLE carrito_reservacion (
     CONSTRAINT fk_carrito_reservacion_cliente FOREIGN KEY (cliente_id) REFERENCES cliente (cliente_id),
     CONSTRAINT uq_carrito_reservacion_clave UNIQUE (clave_reservacion),
     CONSTRAINT ck_carrito_reservacion_total CHECK (total >= 0),
-    CONSTRAINT ck_carrito_reservacion_expira CHECK (expira_en > fecha_creacion),
+    CONSTRAINT ck_carrito_reservacion_expira CHECK (
+        expira_en > fecha_creacion AND expira_en <= fecha_creacion + INTERVAL '2 hours'
+    ),
     CONSTRAINT ck_carrito_reservacion_estado CHECK (estado IN ('pendiente', 'pagado', 'expirado', 'cancelado')),
     CONSTRAINT ck_carrito_reservacion_canal CHECK (canal_venta IN ('taquilla', 'web', 'app'))
 );
@@ -498,7 +527,11 @@ CREATE TABLE pago (
     CONSTRAINT fk_pago_reservacion FOREIGN KEY (reservacion_id) REFERENCES carrito_reservacion (reservacion_id),
     CONSTRAINT ck_pago_monto CHECK (monto > 0),
     CONSTRAINT ck_pago_metodo CHECK (metodo_pago IN ('efectivo', 'tarjeta_credito', 'tarjeta_debito', 'saldo_max', 'transferencia')),
-    CONSTRAINT ck_pago_estado CHECK (estado IN ('pendiente', 'aprobado', 'rechazado', 'reembolsado'))
+    CONSTRAINT ck_pago_estado CHECK (estado IN ('pendiente', 'aprobado', 'rechazado', 'reembolsado')),
+    CONSTRAINT ck_pago_referencia_estado CHECK (
+        (estado = 'rechazado' AND referencia IS NULL) OR
+        (estado <> 'rechazado' AND referencia IS NOT NULL)
+    )
 );
 
 -- =====================================================================
@@ -519,7 +552,9 @@ CREATE TABLE contribuyente (
     CONSTRAINT pk_contribuyente PRIMARY KEY (contribuyente_id),
     CONSTRAINT fk_contribuyente_cuenta FOREIGN KEY (cuenta_id) REFERENCES cuenta (cuenta_id),
     CONSTRAINT uq_contribuyente_cuenta_rfc UNIQUE (cuenta_id, rfc),
-    CONSTRAINT ck_contribuyente_rfc CHECK (LENGTH(rfc) IN (12, 13))   -- 12 persona moral, 13 persona física
+    CONSTRAINT ck_contribuyente_rfc CHECK (rfc ~ '^[A-ZÑ&]{3,4}[0-9]{6}[A-Z0-9]{3}$'),   -- 12 persona moral, 13 persona física
+    CONSTRAINT ck_contribuyente_regimen CHECK (regimen_fiscal ~ '^[0-9]{3}$'),
+    CONSTRAINT ck_contribuyente_cp CHECK (codigo_postal ~ '^[0-9]{5}$')
 );
 
 -- =====================================================================
@@ -546,7 +581,13 @@ CREATE TABLE factura (
     CONSTRAINT fk_factura_contribuyente FOREIGN KEY (contribuyente_id) REFERENCES contribuyente (contribuyente_id),
     CONSTRAINT uq_factura_uuid UNIQUE (uuid_sat),
     CONSTRAINT ck_factura_importes CHECK (subtotal >= 0 AND impuestos >= 0 AND total = subtotal + impuestos),
-    CONSTRAINT ck_factura_estatus CHECK (estatus IN ('vigente', 'cancelada'))
+    CONSTRAINT ck_factura_estatus CHECK (estatus IN ('vigente', 'cancelada')),
+    CONSTRAINT ck_factura_rfc CHECK (rfc ~ '^[A-ZÑ&]{3,4}[0-9]{6}[A-Z0-9]{3}$'),
+    CONSTRAINT ck_factura_regimen CHECK (regimen_fiscal ~ '^[0-9]{3}$'),
+    CONSTRAINT ck_factura_cp CHECK (codigo_postal ~ '^[0-9]{5}$'),
+    CONSTRAINT ck_factura_total_positivo CHECK (total > 0),
+    -- Exige uuid_sat no nulo cuando estatus = 'vigente' (corrige la inversión booleana en redacción de R4 #12, donde "estatus <> 'cancelada' OR uuid_sat IS NOT NULL" habría permitido uuid_sat NULL en vigentes)
+    CONSTRAINT ck_factura_uuid_vigente CHECK (estatus = 'cancelada' OR uuid_sat IS NOT NULL)
 );
 
 -- =====================================================================
@@ -614,10 +655,18 @@ CREATE TABLE detalle_saldo_max (
     CONSTRAINT fk_detalle_saldo_max_pago FOREIGN KEY (pago_id) REFERENCES pago (pago_id),
     CONSTRAINT ck_detalle_saldo_max_monto CHECK (monto > 0),
     CONSTRAINT ck_detalle_saldo_max_tipo CHECK (
-        (tipo_movimiento = 'abono' AND cancelacion_id IS NOT NULL) OR
-        (tipo_movimiento = 'cargo' AND pago_id IS NOT NULL)
+        (tipo_movimiento = 'abono' AND cancelacion_id IS NOT NULL AND pago_id IS NULL) OR
+        (tipo_movimiento = 'cargo' AND pago_id IS NOT NULL AND cancelacion_id IS NULL)
     )
 );
+
+CREATE UNIQUE INDEX uq_detalle_saldo_max_cancelacion
+    ON detalle_saldo_max (cancelacion_id)
+    WHERE (cancelacion_id IS NOT NULL);
+
+CREATE UNIQUE INDEX uq_detalle_saldo_max_pago
+    ON detalle_saldo_max (pago_id)
+    WHERE (pago_id IS NOT NULL);
 
 COMMIT;
 
