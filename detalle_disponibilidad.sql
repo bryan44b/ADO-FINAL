@@ -188,7 +188,7 @@ BEGIN
     END LOOP;
 
     RAISE NOTICE 'Pasajeros con asiento asignado: %', v_total_ok;
-    RAISE NOTICE 'Pasajeros sin corrida/asiento disponible: % (revisar cobertura de corridas en 2026)', v_total_fail;
+    RAISE NOTICE 'Pasajeros sin corrida/asiento disponible: % (revisar que haya corridas en los 90 días siguientes a cada compra)', v_total_fail;
 END
 $$;
 

@@ -11,7 +11,11 @@
 --   * Carritos 1 a 100: son los que se facturan. El cliente es el dueño del contribuyente de la
 --     factura FAC-0000nn y la fecha de creación es 1 día (más unas horas) antes de la fecha de esa factura.
 --     Si no existen factura/contribuyente/cuenta, usan un cliente de relleno y una fecha calculada.
---   * Carritos 101 a 496: se reparten de enero a diciembre de 2026.
+--   * Carritos 101 a 496: se reparten del 11 de noviembre al 6 de diciembre de 2026, para que
+--     todos compren dentro de los 90 días previos a las corridas (14 dic 2026 - 28 feb 2027).
+--     Las facturas FAC-000001 a FAC-000100 (y con ellas los carritos 1 a 100) van del 12 de
+--     noviembre al 6 de diciembre por la misma razón. (La combinación origen-destino-marca con la
+--     primera corrida más tardía sale el 2027-02-08; 90 días antes es el 10 de noviembre.)
 --       - expirado (no se pagó a tiempo): los múltiplos de 12.
 --       - pagado: el resto.
 --   * Carritos 497 a 500: pendiente (se crearon minutos antes del corte y aún no expiran).
@@ -49,8 +53,8 @@ FROM (
                     THEN TIMESTAMP '2026-12-07 00:00:00' - ((501 - g.n) * INTERVAL '4 minutes')
                 WHEN fx.fecha IS NOT NULL
                     THEN fx.fecha - INTERVAL '1 day' - ((g.n % 6) * INTERVAL '1 hour')
-                ELSE TIMESTAMP '2026-01-02 06:00:00'
-                     + ((g.n - 1) * INTERVAL '975 minutes')
+                ELSE TIMESTAMP '2026-11-11 12:00:00'
+                     + ((g.n - 101) * INTERVAL '90 minutes')
                      + (((g.n * 37) % 47) * INTERVAL '1 minute')
             END                                                                    AS creacion,
             CASE

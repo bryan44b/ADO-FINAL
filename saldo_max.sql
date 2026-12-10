@@ -1,7 +1,7 @@
 -- =====================================================================
 -- BD ADO | Datos de ejemplo: SALDO_MAX (840 registros)
 -- Valores escritos directamente (sin random, arrays ni funciones).
--- Requisito: ya cargaste 02_datos_cuenta.sql (cuentas 1 a 1400) y saldo_max está vacía.
+-- Requisito: ya cargaste cuenta.sql (cuentas 1 a 1400) y saldo_max está vacía.
 -- 840 de las 1400 cuentas tienen monedero.
 -- fecha_vigencia = 1 año después de fecha_creacion (ajústalo si tu regla es otra).
 -- nip_hash: hash FICTICIO con forma de bcrypt.

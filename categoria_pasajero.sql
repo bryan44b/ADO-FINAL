@@ -1,5 +1,5 @@
 -- =====================================================================
--- BD ADO | Datos de catálogo: CATEGORIA_PASAJERO (7 registros)
+-- BD ADO | Datos de catálogo: CATEGORIA_PASAJERO (9 registros)
 -- Módulo 5: Tarifas y tipos de pasajero
 -- Depende de: ninguna.
 -- Tipos de pasajero y descuentos oficiales (Términos y Condiciones ADO, RN-32, RN-36).
