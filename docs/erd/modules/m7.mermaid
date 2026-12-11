@@ -1,0 +1,81 @@
+---
+title: 07 · Venta, boletos y ledger — ADO-FINAL
+---
+erDiagram
+  direction LR
+  %% carrito_reservacion — 2500 filas
+  carrito_reservacion {
+    integer reservacion_id PK
+    integer cliente_id FK
+    character_varying10 clave_reservacion
+    timestamp_without_time_zone fecha_creacion
+    timestamp_without_time_zone expira_en
+    numeric10,2 total
+    character_varying20 estado
+    character_varying20 canal_venta
+  }
+  %% detalle_carrito — 4316 filas
+  detalle_carrito {
+    integer detalle_id PK
+    integer reservacion_id FK
+    integer tarifa_id FK
+    integer tipo_tarifa_id FK
+    integer categoria_id FK
+    character_varying60 nombre_pasajero
+    character_varying100 apellidos_pasajero
+    numeric10,2 precio
+    boolean seguro
+    character_varying20 estado
+  }
+  %% detalle_disponibilidad — 5271 filas
+  detalle_disponibilidad {
+    integer detalle_id PK,FK
+    integer disponibilidad_id PK,FK
+  }
+  %% pago — 2621 filas
+  pago {
+    integer pago_id PK
+    integer reservacion_id FK
+    character_varying30 metodo_pago
+    numeric10,2 monto
+    character_varying50 referencia
+    timestamp_without_time_zone fecha_hora
+    character_varying20 estado
+  }
+  %% boleto — 4180 filas
+  boleto {
+    character_varying20 boleto_id PK
+    character_varying20 folio_factura FK
+    integer detalle_id FK
+    character_varying20 boleto_reemplazado_id FK
+    character_varying20 estado
+    timestamp_without_time_zone fecha_emision
+  }
+  %% cancelacion — 412 filas
+  cancelacion {
+    integer cancelacion_id PK
+    character_varying20 boleto_id FK
+    timestamp_without_time_zone fecha_cancelacion
+    text motivo
+    numeric10,2 monto_reembolso
+    character_varying20 estado_reembolso
+  }
+  %% detalle_saldo_max — 428 filas
+  detalle_saldo_max {
+    integer detalle_saldo_id PK
+    integer cancelacion_id FK
+    integer saldo_max_id FK
+    integer pago_id FK
+    character_varying20 tipo_movimiento
+    numeric10,2 monto
+    timestamp_without_time_zone fecha_hora
+    text descripcion
+  }
+  carrito_reservacion ||--o{ detalle_carrito : "reservacion_id"
+  detalle_carrito ||--o{ detalle_disponibilidad : "detalle_id"
+  carrito_reservacion ||--o{ pago : "reservacion_id"
+  detalle_carrito ||--o{ boleto : "detalle_id"
+  boleto ||--o{ boleto : "boleto_reemplazado_id"
+  boleto ||--o{ cancelacion : "boleto_id"
+  cancelacion ||--o{ detalle_saldo_max : "cancelacion_id"
+  pago ||--o{ detalle_saldo_max : "pago_id"

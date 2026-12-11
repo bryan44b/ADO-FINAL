@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="805" viewBox="0 0 420 805" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.28"/></filter></defs>
+<rect width="100%" height="100%" fill="#0b1220"/>
+<text x="60" y="44" fill="#e2e8f0" font-size="26" font-weight="700">04 · Tarifas y descuentos</text>
+<text x="60" y="68" fill="#7c8aa5" font-size="13">Base ado_final · PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) · 30 tablas · generado 2026-12-11T04:29:14</text>
+<text x="60" y="114" fill="#fbbf24" font-size="13" font-weight="700" letter-spacing=".4">04 · Tarifas y descuentos</text>
+<g filter="url(#sh)">
+<rect x="60" y="148" width="300" height="131" rx="8" fill="#111c31" stroke="#fbbf24" stroke-width="1.6"/>
+<path d="M60,182 h300" stroke="#fbbf24" stroke-opacity=".45"/>
+<rect x="60" y="148" width="300" height="34" rx="8" fill="#fbbf24" fill-opacity=".16"/>
+<text x="72" y="170" fill="#eaf2ff" font-size="14" font-weight="700">tipo_tarifa</text>
+<text x="348" y="170" fill="#fbbf24" font-size="10.5" text-anchor="end">6 filas</text>
+<text x="70" y="196" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="196" fill="#dbe6f5" font-size="11">tipo_tarifa_id</text>
+<text x="350" y="196" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="213" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="213" fill="#dbe6f5" font-size="11">nombre</text>
+<text x="350" y="213" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(50)</text>
+<text x="70" y="230" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="230" fill="#dbe6f5" font-size="11">porcentaje_descuento</text>
+<text x="350" y="230" fill="#7c8aa5" font-size="9.5" text-anchor="end">numeric(5,2)</text>
+<text x="70" y="247" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="247" fill="#dbe6f5" font-size="11">cancelable</text>
+<text x="350" y="247" fill="#7c8aa5" font-size="9.5" text-anchor="end">boolean</text>
+<text x="70" y="264" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="264" fill="#dbe6f5" font-size="11">min_limite_cambio</text>
+<text x="350" y="264" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+</g>
+<g filter="url(#sh)">
+<rect x="60" y="325" width="300" height="131" rx="8" fill="#111c31" stroke="#fbbf24" stroke-width="1.6"/>
+<path d="M60,359 h300" stroke="#fbbf24" stroke-opacity=".45"/>
+<rect x="60" y="325" width="300" height="34" rx="8" fill="#fbbf24" fill-opacity=".16"/>
+<text x="72" y="347" fill="#eaf2ff" font-size="14" font-weight="700">categoria_pasajero</text>
+<text x="348" y="347" fill="#fbbf24" font-size="10.5" text-anchor="end">9 filas</text>
+<text x="70" y="373" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="373" fill="#dbe6f5" font-size="11">categoria_id</text>
+<text x="350" y="373" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="390" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="390" fill="#dbe6f5" font-size="11">nombre</text>
+<text x="350" y="390" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(50)</text>
+<text x="70" y="407" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="407" fill="#dbe6f5" font-size="11">porcentaje_descuento</text>
+<text x="350" y="407" fill="#7c8aa5" font-size="9.5" text-anchor="end">numeric(5,2)</text>
+<text x="70" y="424" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="424" fill="#dbe6f5" font-size="11">cupo_por_corrida</text>
+<text x="350" y="424" fill="#7c8aa5" font-size="9.5" text-anchor="end">smallint</text>
+<text x="70" y="441" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="441" fill="#dbe6f5" font-size="11">ocupa_asiento</text>
+<text x="350" y="441" fill="#7c8aa5" font-size="9.5" text-anchor="end">boolean</text>
+</g>
+<g filter="url(#sh)">
+<rect x="60" y="502" width="300" height="165" rx="8" fill="#111c31" stroke="#fbbf24" stroke-width="1.6"/>
+<path d="M60,536 h300" stroke="#fbbf24" stroke-opacity=".45"/>
+<rect x="60" y="502" width="300" height="34" rx="8" fill="#fbbf24" fill-opacity=".16"/>
+<text x="72" y="524" fill="#eaf2ff" font-size="14" font-weight="700">tarifa</text>
+<text x="348" y="524" fill="#fbbf24" font-size="10.5" text-anchor="end">25200 filas</text>
+<text x="70" y="550" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="550" fill="#dbe6f5" font-size="11">tarifa_id</text>
+<text x="350" y="550" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="567" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="567" fill="#dbe6f5" font-size="11">terminal_origen_id</text>
+<text x="350" y="567" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="584" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="584" fill="#dbe6f5" font-size="11">terminal_destino_id</text>
+<text x="350" y="584" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="601" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="601" fill="#dbe6f5" font-size="11">marca_id</text>
+<text x="350" y="601" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="618" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="618" fill="#dbe6f5" font-size="11">precio_base</text>
+<text x="350" y="618" fill="#7c8aa5" font-size="9.5" text-anchor="end">numeric(10,2)</text>
+<text x="70" y="635" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="635" fill="#dbe6f5" font-size="11">vigencia_inicio</text>
+<text x="350" y="635" fill="#7c8aa5" font-size="9.5" text-anchor="end">date</text>
+<text x="70" y="652" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="652" fill="#dbe6f5" font-size="11">vigencia_fin</text>
+<text x="350" y="652" fill="#7c8aa5" font-size="9.5" text-anchor="end">date</text>
+</g>
+</svg>

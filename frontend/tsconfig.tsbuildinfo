@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/api.ts","./src/main.tsx","./src/components/DetailPanel.tsx","./src/components/Diagram.tsx","./src/components/Explorer.tsx","./src/components/Reports.tsx","./src/components/Sale.tsx","./src/components/SqlConsole.tsx","./src/components/TableNode.tsx"],"version":"5.9.3"}

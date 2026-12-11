@@ -1,0 +1,31 @@
+---
+title: 04 · Tarifas y descuentos — ADO-FINAL
+---
+erDiagram
+  direction LR
+  %% tipo_tarifa — 6 filas
+  tipo_tarifa {
+    integer tipo_tarifa_id PK
+    character_varying50 nombre
+    numeric5,2 porcentaje_descuento
+    boolean cancelable
+    integer min_limite_cambio
+  }
+  %% categoria_pasajero — 9 filas
+  categoria_pasajero {
+    integer categoria_id PK
+    character_varying50 nombre
+    numeric5,2 porcentaje_descuento
+    smallint cupo_por_corrida
+    boolean ocupa_asiento
+  }
+  %% tarifa — 25200 filas
+  tarifa {
+    integer tarifa_id PK
+    integer terminal_origen_id FK
+    integer terminal_destino_id FK
+    integer marca_id FK
+    numeric10,2 precio_base
+    date vigencia_inicio
+    date vigencia_fin
+  }

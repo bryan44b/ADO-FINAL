@@ -1,0 +1,299 @@
+---
+title: ADO-FINAL — 30 tablas / 7 módulos
+---
+erDiagram
+  direction LR
+  %% amenidad — 18 filas
+  amenidad {
+    integer amenidad_id PK
+    character_varying50 nombre
+  }
+  %% asiento — 3618441 filas
+  asiento {
+    integer asiento_id PK
+    integer corrida_id FK
+    character_varying4 numero_asiento
+  }
+  %% autobus — 8500 filas
+  autobus {
+    integer autobus_id PK
+    integer marca_id FK
+    character_varying10 matricula
+    character_varying50 modelo
+    smallint numero_asientos
+    character_varying20 estado_autobus
+  }
+  %% boleto — 4180 filas
+  boleto {
+    character_varying20 boleto_id PK
+    character_varying20 folio_factura FK
+    integer detalle_id FK
+    character_varying20 boleto_reemplazado_id FK
+    character_varying20 estado
+    timestamp_without_time_zone fecha_emision
+  }
+  %% cancelacion — 412 filas
+  cancelacion {
+    integer cancelacion_id PK
+    character_varying20 boleto_id FK
+    timestamp_without_time_zone fecha_cancelacion
+    text motivo
+    numeric10,2 monto_reembolso
+    character_varying20 estado_reembolso
+  }
+  %% carrito_reservacion — 2500 filas
+  carrito_reservacion {
+    integer reservacion_id PK
+    integer cliente_id FK
+    character_varying10 clave_reservacion
+    timestamp_without_time_zone fecha_creacion
+    timestamp_without_time_zone expira_en
+    numeric10,2 total
+    character_varying20 estado
+    character_varying20 canal_venta
+  }
+  %% categoria_pasajero — 9 filas
+  categoria_pasajero {
+    integer categoria_id PK
+    character_varying50 nombre
+    numeric5,2 porcentaje_descuento
+    smallint cupo_por_corrida
+    boolean ocupa_asiento
+  }
+  %% ciudad — 310 filas
+  ciudad {
+    integer ciudad_id PK
+    character_varying80 nombre
+    integer estado_id FK
+  }
+  %% cliente — 2000 filas
+  cliente {
+    integer cliente_id PK
+    character_varying100 correo
+    character_varying15 numero_celular
+  }
+  %% conductor — 6915 filas
+  conductor {
+    integer empleado_id PK,FK,FK
+    character_varying30 tipo_empleado FK
+    character_varying50 numero_licencia
+    date vencimiento_licencia
+    character_varying30 estado_actual
+  }
+  %% contribuyente — 50 filas
+  contribuyente {
+    integer contribuyente_id PK
+    integer cuenta_id FK
+    character_varying13 rfc
+    character_varying150 razon_social
+    character_varying5 regimen_fiscal
+    character_varying5 uso_cfdi
+    character_varying10 codigo_postal
+    character_varying100 correo
+  }
+  %% corrida — 93947 filas
+  corrida {
+    integer corrida_id PK
+    integer autobus_id FK
+    integer ruta_id FK
+    timestamp_without_time_zone fecha_hora_salida
+    character_varying20 tipo_corrida
+    character_varying20 estado
+    smallint anden
+    smallint puerta
+  }
+  %% corrida_conductor — 142135 filas
+  corrida_conductor {
+    integer corrida_id PK,FK
+    integer empleado_id PK,FK
+    character_varying20 rol
+  }
+  %% cuenta — 1400 filas
+  cuenta {
+    integer cuenta_id PK
+    integer cliente_id FK
+    character_varying60 nombre
+    character_varying100 apellidos
+    date fecha_nacimiento
+    character_varying20 genero
+    character_varying10 codigo_postal
+    text password_hash
+  }
+  %% detalle_carrito — 4316 filas
+  detalle_carrito {
+    integer detalle_id PK
+    integer reservacion_id FK
+    integer tarifa_id FK
+    integer tipo_tarifa_id FK
+    integer categoria_id FK
+    character_varying60 nombre_pasajero
+    character_varying100 apellidos_pasajero
+    numeric10,2 precio
+    boolean seguro
+    character_varying20 estado
+  }
+  %% detalle_disponibilidad — 5271 filas
+  detalle_disponibilidad {
+    integer detalle_id PK,FK
+    integer disponibilidad_id PK,FK
+  }
+  %% detalle_saldo_max — 428 filas
+  detalle_saldo_max {
+    integer detalle_saldo_id PK
+    integer cancelacion_id FK
+    integer saldo_max_id FK
+    integer pago_id FK
+    character_varying20 tipo_movimiento
+    numeric10,2 monto
+    timestamp_without_time_zone fecha_hora
+    text descripcion
+  }
+  %% disponibilidad — 3969413 filas
+  disponibilidad {
+    integer disponibilidad_id PK
+    integer asiento_id FK
+    integer tramo_id FK
+    character_varying20 estado
+    timestamp_without_time_zone bloqueo_expira
+  }
+  %% empleado — 11392 filas
+  empleado {
+    integer empleado_id PK
+    character_varying60 nombre
+    character_varying60 apellido_paterno
+    character_varying60 apellido_materno
+    character_varying30 tipo_empleado
+    integer terminal_id FK
+  }
+  %% estado — 16 filas
+  estado {
+    integer estado_id PK
+    character_varying32 nombre
+    character_varying4 codigo_estado
+  }
+  %% factura — 2000 filas
+  factura {
+    character_varying20 folio_factura PK
+    uuid uuid_sat
+    integer contribuyente_id FK
+    character_varying13 rfc
+    character_varying150 razon_social
+    character_varying5 regimen_fiscal
+    character_varying5 uso_cfdi
+    character_varying10 codigo_postal
+    numeric10,2 subtotal
+    numeric10,2 impuestos
+    numeric10,2 total
+    timestamp_without_time_zone fecha
+    character_varying30 estatus
+  }
+  %% marca — 4 filas
+  marca {
+    integer marca_id PK
+    character_varying50 nombre
+    character_varying30 clase_servicio
+  }
+  %% marca_amenidad — 33 filas
+  marca_amenidad {
+    integer marca_id PK,FK
+    integer amenidad_id PK,FK
+  }
+  %% pago — 2621 filas
+  pago {
+    integer pago_id PK
+    integer reservacion_id FK
+    character_varying30 metodo_pago
+    numeric10,2 monto
+    character_varying50 referencia
+    timestamp_without_time_zone fecha_hora
+    character_varying20 estado
+  }
+  %% ruta — 5516 filas
+  ruta {
+    integer ruta_id PK
+    character_varying100 nombre
+  }
+  %% saldo_max — 840 filas
+  saldo_max {
+    integer saldo_max_id PK
+    integer cuenta_id FK
+    numeric10,2 saldo
+    text nip_hash
+    timestamp_without_time_zone fecha_creacion
+    date fecha_vigencia
+  }
+  %% tarifa — 25200 filas
+  tarifa {
+    integer tarifa_id PK
+    integer terminal_origen_id FK
+    integer terminal_destino_id FK
+    integer marca_id FK
+    numeric10,2 precio_base
+    date vigencia_inicio
+    date vigencia_fin
+  }
+  %% terminal — 394 filas
+  terminal {
+    integer terminal_id PK
+    character_varying50 nombre
+    text direccion
+    integer ciudad_id FK
+  }
+  %% tipo_tarifa — 6 filas
+  tipo_tarifa {
+    integer tipo_tarifa_id PK
+    character_varying50 nombre
+    numeric5,2 porcentaje_descuento
+    boolean cancelable
+    integer min_limite_cambio
+  }
+  %% tramo — 5890 filas
+  tramo {
+    integer tramo_id PK
+    integer ruta_id FK
+    integer terminal_origen_id FK
+    integer terminal_destino_id FK
+    smallint secuencia
+    integer min_salida
+    integer min_llegada
+  }
+  corrida ||--o{ asiento : "corrida_id"
+  marca ||--o{ autobus : "marca_id"
+  factura ||--o{ boleto : "folio_factura"
+  detalle_carrito ||--o{ boleto : "detalle_id"
+  boleto ||--o{ boleto : "boleto_reemplazado_id"
+  boleto ||--o{ cancelacion : "boleto_id"
+  cliente ||--o{ carrito_reservacion : "cliente_id"
+  estado ||--o{ ciudad : "estado_id"
+  empleado ||--o{ conductor : "empleado_id"
+  empleado ||--o{ conductor : "tipo_empleado"
+  cuenta ||--o{ contribuyente : "cuenta_id"
+  autobus ||--o{ corrida : "autobus_id"
+  ruta ||--o{ corrida : "ruta_id"
+  corrida ||--o{ corrida_conductor : "corrida_id"
+  conductor ||--o{ corrida_conductor : "empleado_id"
+  cliente ||--o{ cuenta : "cliente_id"
+  carrito_reservacion ||--o{ detalle_carrito : "reservacion_id"
+  tarifa ||--o{ detalle_carrito : "tarifa_id"
+  tipo_tarifa ||--o{ detalle_carrito : "tipo_tarifa_id"
+  categoria_pasajero ||--o{ detalle_carrito : "categoria_id"
+  detalle_carrito ||--o{ detalle_disponibilidad : "detalle_id"
+  disponibilidad ||--o{ detalle_disponibilidad : "disponibilidad_id"
+  cancelacion ||--o{ detalle_saldo_max : "cancelacion_id"
+  saldo_max ||--o{ detalle_saldo_max : "saldo_max_id"
+  pago ||--o{ detalle_saldo_max : "pago_id"
+  asiento ||--o{ disponibilidad : "asiento_id"
+  tramo ||--o{ disponibilidad : "tramo_id"
+  terminal ||--o{ empleado : "terminal_id"
+  contribuyente ||--o{ factura : "contribuyente_id"
+  marca ||--o{ marca_amenidad : "marca_id"
+  amenidad ||--o{ marca_amenidad : "amenidad_id"
+  carrito_reservacion ||--o{ pago : "reservacion_id"
+  cuenta ||--o{ saldo_max : "cuenta_id"
+  terminal ||--o{ tarifa : "terminal_origen_id"
+  terminal ||--o{ tarifa : "terminal_destino_id"
+  marca ||--o{ tarifa : "marca_id"
+  ciudad ||--o{ terminal : "ciudad_id"
+  ruta ||--o{ tramo : "ruta_id"
+  terminal ||--o{ tramo : "terminal_origen_id"
+  terminal ||--o{ tramo : "terminal_destino_id"

@@ -1,0 +1,327 @@
+// ADO-FINAL — DBML generado desde pg_catalog
+// Base: ado_final · PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5)
+
+Table amenidad {
+  amenidad_id integer [pk, increment]
+  nombre character_varying(50) [not null]
+
+}
+
+Table asiento {
+  asiento_id integer [pk, increment]
+  corrida_id integer [not null]
+  numero_asiento character_varying(4) [not null]
+
+  Ref: asiento.corrida_id > corrida.corrida_id
+}
+
+Table autobus {
+  autobus_id integer [pk, increment]
+  marca_id integer [not null]
+  matricula character_varying(10) [not null]
+  modelo character_varying(50) [not null]
+  numero_asientos smallint [not null]
+  estado_autobus character_varying(20) [not null]
+
+  Ref: autobus.marca_id > marca.marca_id
+}
+
+Table boleto {
+  boleto_id character_varying(20) [pk]
+  folio_factura character_varying(20)
+  detalle_id integer [not null]
+  boleto_reemplazado_id character_varying(20)
+  estado character_varying(20) [not null]
+  fecha_emision timestamp_without_time_zone [not null]
+
+  Ref: boleto.folio_factura > factura.folio_factura
+  Ref: boleto.detalle_id > detalle_carrito.detalle_id
+  Ref: boleto.boleto_reemplazado_id > boleto.boleto_id
+}
+
+Table cancelacion {
+  cancelacion_id integer [pk, increment]
+  boleto_id character_varying(20) [not null]
+  fecha_cancelacion timestamp_without_time_zone [not null]
+  motivo text
+  monto_reembolso numeric(10,2) [not null]
+  estado_reembolso character_varying(20) [not null]
+
+  Ref: cancelacion.boleto_id > boleto.boleto_id
+}
+
+Table carrito_reservacion {
+  reservacion_id integer [pk, increment]
+  cliente_id integer [not null]
+  clave_reservacion character_varying(10) [not null]
+  fecha_creacion timestamp_without_time_zone [not null]
+  expira_en timestamp_without_time_zone [not null]
+  total numeric(10,2) [not null]
+  estado character_varying(20) [not null]
+  canal_venta character_varying(20) [not null]
+
+  Ref: carrito_reservacion.cliente_id > cliente.cliente_id
+}
+
+Table categoria_pasajero {
+  categoria_id integer [pk, increment]
+  nombre character_varying(50) [not null]
+  porcentaje_descuento numeric(5,2) [not null]
+  cupo_por_corrida smallint
+  ocupa_asiento boolean [not null]
+
+}
+
+Table ciudad {
+  ciudad_id integer [pk, increment]
+  nombre character_varying(80) [not null]
+  estado_id integer [not null]
+
+  Ref: ciudad.estado_id > estado.estado_id
+}
+
+Table cliente {
+  cliente_id integer [pk, increment]
+  correo character_varying(100) [not null]
+  numero_celular character_varying(15) [not null]
+
+}
+
+Table conductor {
+  empleado_id integer [pk]
+  tipo_empleado character_varying(30)
+  numero_licencia character_varying(50) [not null]
+  vencimiento_licencia date [not null]
+  estado_actual character_varying(30) [not null]
+
+  Ref: conductor.empleado_id > empleado.empleado_id
+  Ref: conductor.empleado_id > empleado.empleado_id
+  Ref: conductor.tipo_empleado > empleado.tipo_empleado
+}
+
+Table contribuyente {
+  contribuyente_id integer [pk, increment]
+  cuenta_id integer [not null]
+  rfc character_varying(13) [not null]
+  razon_social character_varying(150) [not null]
+  regimen_fiscal character_varying(5) [not null]
+  uso_cfdi character_varying(5) [not null]
+  codigo_postal character_varying(10) [not null]
+  correo character_varying(100) [not null]
+
+  Ref: contribuyente.cuenta_id > cuenta.cuenta_id
+}
+
+Table corrida {
+  corrida_id integer [pk, increment]
+  autobus_id integer [not null]
+  ruta_id integer [not null]
+  fecha_hora_salida timestamp_without_time_zone [not null]
+  tipo_corrida character_varying(20) [not null]
+  estado character_varying(20) [not null]
+  anden smallint [not null]
+  puerta smallint [not null]
+
+  Ref: corrida.autobus_id > autobus.autobus_id
+  Ref: corrida.ruta_id > ruta.ruta_id
+}
+
+Table corrida_conductor {
+  corrida_id integer [pk]
+  empleado_id integer [pk]
+  rol character_varying(20) [not null]
+
+  Ref: corrida_conductor.corrida_id > corrida.corrida_id
+  Ref: corrida_conductor.empleado_id > conductor.empleado_id
+}
+
+Table cuenta {
+  cuenta_id integer [pk, increment]
+  cliente_id integer [not null]
+  nombre character_varying(60) [not null]
+  apellidos character_varying(100) [not null]
+  fecha_nacimiento date
+  genero character_varying(20)
+  codigo_postal character_varying(10)
+  password_hash text [not null]
+
+  Ref: cuenta.cliente_id > cliente.cliente_id
+}
+
+Table detalle_carrito {
+  detalle_id integer [pk, increment]
+  reservacion_id integer [not null]
+  tarifa_id integer [not null]
+  tipo_tarifa_id integer [not null]
+  categoria_id integer [not null]
+  nombre_pasajero character_varying(60) [not null]
+  apellidos_pasajero character_varying(100) [not null]
+  precio numeric(10,2) [not null]
+  seguro boolean [not null]
+  estado character_varying(20) [not null]
+
+  Ref: detalle_carrito.reservacion_id > carrito_reservacion.reservacion_id
+  Ref: detalle_carrito.tarifa_id > tarifa.tarifa_id
+  Ref: detalle_carrito.tipo_tarifa_id > tipo_tarifa.tipo_tarifa_id
+  Ref: detalle_carrito.categoria_id > categoria_pasajero.categoria_id
+}
+
+Table detalle_disponibilidad {
+  detalle_id integer [pk]
+  disponibilidad_id integer [pk]
+
+  Ref: detalle_disponibilidad.detalle_id > detalle_carrito.detalle_id
+  Ref: detalle_disponibilidad.disponibilidad_id > disponibilidad.disponibilidad_id
+}
+
+Table detalle_saldo_max {
+  detalle_saldo_id integer [pk, increment]
+  cancelacion_id integer
+  saldo_max_id integer [not null]
+  pago_id integer
+  tipo_movimiento character_varying(20) [not null]
+  monto numeric(10,2) [not null]
+  fecha_hora timestamp_without_time_zone [not null]
+  descripcion text
+
+  Ref: detalle_saldo_max.cancelacion_id > cancelacion.cancelacion_id
+  Ref: detalle_saldo_max.saldo_max_id > saldo_max.saldo_max_id
+  Ref: detalle_saldo_max.pago_id > pago.pago_id
+}
+
+Table disponibilidad {
+  disponibilidad_id integer [pk, increment]
+  asiento_id integer [not null]
+  tramo_id integer [not null]
+  estado character_varying(20) [not null]
+  bloqueo_expira timestamp_without_time_zone
+
+  Ref: disponibilidad.asiento_id > asiento.asiento_id
+  Ref: disponibilidad.tramo_id > tramo.tramo_id
+}
+
+Table empleado {
+  empleado_id integer [pk, increment]
+  nombre character_varying(60) [not null]
+  apellido_paterno character_varying(60) [not null]
+  apellido_materno character_varying(60)
+  tipo_empleado character_varying(30) [not null]
+  terminal_id integer [not null]
+
+  Ref: empleado.terminal_id > terminal.terminal_id
+}
+
+Table estado {
+  estado_id integer [pk, increment]
+  nombre character_varying(32) [not null]
+  codigo_estado character_varying(4) [not null]
+
+}
+
+Table factura {
+  folio_factura character_varying(20) [pk]
+  uuid_sat uuid
+  contribuyente_id integer [not null]
+  rfc character_varying(13) [not null]
+  razon_social character_varying(150) [not null]
+  regimen_fiscal character_varying(5) [not null]
+  uso_cfdi character_varying(5) [not null]
+  codigo_postal character_varying(10) [not null]
+  subtotal numeric(10,2) [not null]
+  impuestos numeric(10,2) [not null]
+  total numeric(10,2) [not null]
+  fecha timestamp_without_time_zone [not null]
+  estatus character_varying(30) [not null]
+
+  Ref: factura.contribuyente_id > contribuyente.contribuyente_id
+}
+
+Table marca {
+  marca_id integer [pk, increment]
+  nombre character_varying(50) [not null]
+  clase_servicio character_varying(30) [not null]
+
+}
+
+Table marca_amenidad {
+  marca_id integer [pk]
+  amenidad_id integer [pk]
+
+  Ref: marca_amenidad.marca_id > marca.marca_id
+  Ref: marca_amenidad.amenidad_id > amenidad.amenidad_id
+}
+
+Table pago {
+  pago_id integer [pk, increment]
+  reservacion_id integer [not null]
+  metodo_pago character_varying(30) [not null]
+  monto numeric(10,2) [not null]
+  referencia character_varying(50)
+  fecha_hora timestamp_without_time_zone [not null]
+  estado character_varying(20) [not null]
+
+  Ref: pago.reservacion_id > carrito_reservacion.reservacion_id
+}
+
+Table ruta {
+  ruta_id integer [pk, increment]
+  nombre character_varying(100) [not null]
+
+}
+
+Table saldo_max {
+  saldo_max_id integer [pk, increment]
+  cuenta_id integer [not null]
+  saldo numeric(10,2) [not null]
+  nip_hash text [not null]
+  fecha_creacion timestamp_without_time_zone [not null]
+  fecha_vigencia date [not null]
+
+  Ref: saldo_max.cuenta_id > cuenta.cuenta_id
+}
+
+Table tarifa {
+  tarifa_id integer [pk, increment]
+  terminal_origen_id integer [not null]
+  terminal_destino_id integer [not null]
+  marca_id integer [not null]
+  precio_base numeric(10,2) [not null]
+  vigencia_inicio date [not null]
+  vigencia_fin date [not null]
+
+  Ref: tarifa.terminal_origen_id > terminal.terminal_id
+  Ref: tarifa.terminal_destino_id > terminal.terminal_id
+  Ref: tarifa.marca_id > marca.marca_id
+}
+
+Table terminal {
+  terminal_id integer [pk, increment]
+  nombre character_varying(50) [not null]
+  direccion text [not null]
+  ciudad_id integer [not null]
+
+  Ref: terminal.ciudad_id > ciudad.ciudad_id
+}
+
+Table tipo_tarifa {
+  tipo_tarifa_id integer [pk, increment]
+  nombre character_varying(50) [not null]
+  porcentaje_descuento numeric(5,2) [not null]
+  cancelable boolean [not null]
+  min_limite_cambio integer [not null]
+
+}
+
+Table tramo {
+  tramo_id integer [pk, increment]
+  ruta_id integer [not null]
+  terminal_origen_id integer [not null]
+  terminal_destino_id integer [not null]
+  secuencia smallint [not null]
+  min_salida integer [not null]
+  min_llegada integer [not null]
+
+  Ref: tramo.ruta_id > ruta.ruta_id
+  Ref: tramo.terminal_origen_id > terminal.terminal_id
+  Ref: tramo.terminal_destino_id > terminal.terminal_id
+}

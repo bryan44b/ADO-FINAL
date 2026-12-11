@@ -1,0 +1,110 @@
+site_name: ADO-FINAL · Documentación técnica
+site_description: Base de datos PostgreSQL 18 para autotransporte de pasajeros
+docs_dir: docs
+site_dir: site
+use_directory_urls: false
+
+theme:
+  name: material
+  language: es
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search
+
+nav:
+  - Inicio: README.md
+  - 🗺️ Índice general: DOCUMENTATION_INDEX.md
+  - Ejecutivo:
+      - Resumen: 00-executive/EXECUTIVE_SUMMARY.md
+  - Arquitectura:
+      - Sistema: 01-architecture/SYSTEM_ARCHITECTURE.md
+  - Base de datos:
+      - Arquitectura: 02-database/DATABASE_ARCHITECTURE.md
+      - Diccionario de datos: 02-database/DATA_DICTIONARY.md
+      - Restricciones: 02-database/DATABASE_CONSTRAINTS.md
+      - Entidad-relación: 02-database/ENTITY_RELATIONSHIP.md
+      - Orden de carga: 02-database/DATABASE_LOADING.md
+      - Secuencias: 02-database/SEQUENCE_MANAGEMENT.md
+      - Transacciones: 02-database/TRANSACTION_MANAGEMENT.md
+  - Módulos: 03-modules/MODULE_DOCUMENTATION.md
+  - Reglas de negocio: 04-business-rules/BUSINESS_RULES.md
+  - Diagramas: 05-diagrams/README.md
+  - Instalación:
+      - Arch Linux: 06-installation/INSTALL_ARCH_LINUX.md
+      - Docker: 06-installation/INSTALL_DOCKER.md
+      - Windows: 06-installation/INSTALL_WINDOWS.md
+  - Guías:
+      - DBeaver: 07-user-guides/DBEAVER_USER_GUIDE.md
+      - Consola web: 07-user-guides/USER_MANUAL.md
+  - Desarrollo:
+      - Guía: 08-developer-guides/DEVELOPER_GUIDE.md
+      - API: 08-developer-guides/API_DOCUMENTATION.md
+      - Contribuir: 08-developer-guides/CONTRIBUTING.md
+  - Pruebas:
+      - Estrategia: 09-testing/TEST_STRATEGY.md
+      - Casos: 09-testing/TEST_CASES.md
+      - Reporte: 09-testing/TEST_REPORT.md
+  - Seguridad:
+      - Arquitectura: 10-security/SECURITY_ARCHITECTURE.md
+      - Amenazas: 10-security/THREAT_MODEL.md
+      - Riesgos: 10-security/RISK_REGISTER.md
+  - Rendimiento: 11-performance/PERFORMANCE_REPORT.md
+  - Operación:
+      - Runbook: 12-operations/OPERATIONS_RUNBOOK.md
+      - Troubleshooting: 12-operations/TROUBLESHOOTING.md
+  - Respaldo: 13-backup-recovery/BACKUP_RECOVERY.md
+  - ADR:
+      - 001 Sin triggers: 14-adr/ADR-001-NATIVE-CONSTRAINTS-WITHOUT-TRIGGERS.md
+      - 002 PostgreSQL 18: 14-adr/ADR-002-POSTGRESQL-18.md
+      - 003 btree_gist: 14-adr/ADR-003-BTREE_GIST.md
+      - 004 Módulos: 14-adr/ADR-004-MODULAR-ARCHITECTURE.md
+      - 005 Orden de carga: 14-adr/ADR-005-LOAD-ORDER.md
+      - 006 IDs explícitos: 14-adr/ADR-006-EXPLICIT-IDS.md
+      - 007 Subtipos: 14-adr/ADR-007-COMPOSITE-SUBTYPES.md
+      - 008 Índices parciales: 14-adr/ADR-008-PARTIAL-UNIQUE-INDEXES.md
+      - 009 Traslape de tarifas: 14-adr/ADR-009-TARIFF-OVERLAP.md
+      - 010 Ledger: 14-adr/ADR-010-LEDGER-INTEGRITY.md
+      - 011 Pruebas ROLLBACK: 14-adr/ADR-011-ROLLBACK-TESTING.md
+      - 012 DBeaver: 14-adr/ADR-012-DBEAVER-LOCAL.md
+  - Trazabilidad: 15-traceability/TRACEABILITY_MATRIX.md
+  - Estado del proyecto: PROJECT_STATE.md
+  - Changelog: CHANGELOG.md
+  - Glosario: GLOSSARY.md
+  - Reporte final: 17-reports/FINAL_TECHNICAL_REPORT.md

@@ -1,0 +1,3530 @@
+{
+  "generatedAt": "2026-12-11T04:29:14.972248-06:00",
+  "database": "ado_final",
+  "serverVersion": "18.7 (Debian 18.7-1.pgdg13+5)",
+  "modules": [
+    {
+      "id": "m1",
+      "name": "01 · Geografía, rutas y terminales",
+      "color": "#2dd4bf",
+      "tables": [
+        "estado",
+        "ciudad",
+        "terminal",
+        "ruta",
+        "tramo"
+      ]
+    },
+    {
+      "id": "m2",
+      "name": "02 · Flota, corridas y asientos",
+      "color": "#60a5fa",
+      "tables": [
+        "marca",
+        "amenidad",
+        "marca_amenidad",
+        "autobus",
+        "corrida",
+        "asiento",
+        "disponibilidad"
+      ]
+    },
+    {
+      "id": "m3",
+      "name": "03 · Personal y conductores",
+      "color": "#a78bfa",
+      "tables": [
+        "empleado",
+        "conductor",
+        "corrida_conductor"
+      ]
+    },
+    {
+      "id": "m4",
+      "name": "04 · Tarifas y descuentos",
+      "color": "#fbbf24",
+      "tables": [
+        "tipo_tarifa",
+        "categoria_pasajero",
+        "tarifa"
+      ]
+    },
+    {
+      "id": "m5",
+      "name": "05 · Clientes y monedero",
+      "color": "#34d399",
+      "tables": [
+        "cliente",
+        "cuenta",
+        "saldo_max"
+      ]
+    },
+    {
+      "id": "m6",
+      "name": "06 · Facturación",
+      "color": "#f472b6",
+      "tables": [
+        "contribuyente",
+        "factura"
+      ]
+    },
+    {
+      "id": "m7",
+      "name": "07 · Venta, boletos y ledger",
+      "color": "#fb923c",
+      "tables": [
+        "carrito_reservacion",
+        "detalle_carrito",
+        "detalle_disponibilidad",
+        "pago",
+        "boleto",
+        "cancelacion",
+        "detalle_saldo_max"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "amenidad",
+      "type": "tableNode",
+      "position": {
+        "x": 340,
+        "y": 0
+      },
+      "data": {
+        "label": "amenidad",
+        "module": "02 · Flota, corridas y asientos",
+        "color": "#60a5fa",
+        "rows": 18,
+        "pk": [
+          "amenidad_id"
+        ],
+        "fkColumns": [],
+        "columns": [
+          {
+            "name": "amenidad_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "nombre",
+            "type": "character varying(50)",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [],
+        "checks": [],
+        "uniques": [
+          {
+            "name": "uq_amenidad_nombre",
+            "columns": [
+              "nombre"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_amenidad",
+            "definition": "CREATE UNIQUE INDEX pk_amenidad ON public.amenidad USING btree (amenidad_id)"
+          },
+          {
+            "name": "uq_amenidad_nombre",
+            "definition": "CREATE UNIQUE INDEX uq_amenidad_nombre ON public.amenidad USING btree (nombre)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "asiento",
+      "type": "tableNode",
+      "position": {
+        "x": 340,
+        "y": 116
+      },
+      "data": {
+        "label": "asiento",
+        "module": "02 · Flota, corridas y asientos",
+        "color": "#60a5fa",
+        "rows": 3618441,
+        "pk": [
+          "asiento_id"
+        ],
+        "fkColumns": [
+          "corrida_id"
+        ],
+        "columns": [
+          {
+            "name": "asiento_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "corrida_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "numero_asiento",
+            "type": "character varying(4)",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_asiento_corrida",
+            "column": "corrida_id",
+            "refTable": "corrida",
+            "refColumn": "corrida_id",
+            "onDelete": "CASCADE"
+          }
+        ],
+        "checks": [],
+        "uniques": [
+          {
+            "name": "uq_asiento_corrida_numero",
+            "columns": [
+              "corrida_id",
+              "numero_asiento"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_asiento",
+            "definition": "CREATE UNIQUE INDEX pk_asiento ON public.asiento USING btree (asiento_id)"
+          },
+          {
+            "name": "uq_asiento_corrida_numero",
+            "definition": "CREATE UNIQUE INDEX uq_asiento_corrida_numero ON public.asiento USING btree (corrida_id, numero_asiento)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "autobus",
+      "type": "tableNode",
+      "position": {
+        "x": 340,
+        "y": 251
+      },
+      "data": {
+        "label": "autobus",
+        "module": "02 · Flota, corridas y asientos",
+        "color": "#60a5fa",
+        "rows": 8500,
+        "pk": [
+          "autobus_id"
+        ],
+        "fkColumns": [
+          "marca_id"
+        ],
+        "columns": [
+          {
+            "name": "autobus_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "marca_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "matricula",
+            "type": "character varying(10)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "modelo",
+            "type": "character varying(50)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "numero_asientos",
+            "type": "smallint",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "estado_autobus",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": "'activo'::character varying"
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_autobus_marca",
+            "column": "marca_id",
+            "refTable": "marca",
+            "refColumn": "marca_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_autobus_asientos",
+            "definition": "CHECK (((numero_asientos >= 15) AND (numero_asientos <= 60)))"
+          },
+          {
+            "name": "ck_autobus_estado",
+            "definition": "CHECK (((estado_autobus)::text = ANY ((ARRAY['activo'::character varying, 'mantenimiento'::character varying, 'fuera_servicio'::character varying])::text[])))"
+          },
+          {
+            "name": "ck_autobus_matricula",
+            "definition": "CHECK (((matricula)::text ~ '^[A-Z0-9-]{6,10}$'::text))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_autobus_matricula",
+            "columns": [
+              "matricula"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_autobus",
+            "definition": "CREATE UNIQUE INDEX pk_autobus ON public.autobus USING btree (autobus_id)"
+          },
+          {
+            "name": "uq_autobus_matricula",
+            "definition": "CREATE UNIQUE INDEX uq_autobus_matricula ON public.autobus USING btree (matricula)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "boleto",
+      "type": "tableNode",
+      "position": {
+        "x": 2040,
+        "y": 0
+      },
+      "data": {
+        "label": "boleto",
+        "module": "07 · Venta, boletos y ledger",
+        "color": "#fb923c",
+        "rows": 4180,
+        "pk": [
+          "boleto_id"
+        ],
+        "fkColumns": [
+          "folio_factura",
+          "detalle_id",
+          "boleto_reemplazado_id"
+        ],
+        "columns": [
+          {
+            "name": "boleto_id",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "folio_factura",
+            "type": "character varying(20)",
+            "notNull": false,
+            "default": null
+          },
+          {
+            "name": "detalle_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "boleto_reemplazado_id",
+            "type": "character varying(20)",
+            "notNull": false,
+            "default": null
+          },
+          {
+            "name": "estado",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": "'vigente'::character varying"
+          },
+          {
+            "name": "fecha_emision",
+            "type": "timestamp without time zone",
+            "notNull": true,
+            "default": "CURRENT_TIMESTAMP"
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_boleto_factura",
+            "column": "folio_factura",
+            "refTable": "factura",
+            "refColumn": "folio_factura",
+            "onDelete": "NO ACTION"
+          },
+          {
+            "name": "fk_boleto_detalle",
+            "column": "detalle_id",
+            "refTable": "detalle_carrito",
+            "refColumn": "detalle_id",
+            "onDelete": "NO ACTION"
+          },
+          {
+            "name": "fk_boleto_reemplazado",
+            "column": "boleto_reemplazado_id",
+            "refTable": "boleto",
+            "refColumn": "boleto_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_boleto_estado",
+            "definition": "CHECK (((estado)::text = ANY ((ARRAY['vigente'::character varying, 'usado'::character varying, 'cancelado'::character varying, 'cambiado'::character varying])::text[])))"
+          },
+          {
+            "name": "ck_boleto_reemplazo",
+            "definition": "CHECK (((boleto_reemplazado_id IS NULL) OR ((boleto_reemplazado_id)::text <> (boleto_id)::text)))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_boleto_detalle",
+            "columns": [
+              "detalle_id"
+            ]
+          },
+          {
+            "name": "uq_boleto_reemplazado",
+            "columns": [
+              "boleto_reemplazado_id"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_boleto",
+            "definition": "CREATE UNIQUE INDEX pk_boleto ON public.boleto USING btree (boleto_id)"
+          },
+          {
+            "name": "uq_boleto_detalle",
+            "definition": "CREATE UNIQUE INDEX uq_boleto_detalle ON public.boleto USING btree (detalle_id)"
+          },
+          {
+            "name": "uq_boleto_reemplazado",
+            "definition": "CREATE UNIQUE INDEX uq_boleto_reemplazado ON public.boleto USING btree (boleto_reemplazado_id)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "cancelacion",
+      "type": "tableNode",
+      "position": {
+        "x": 2040,
+        "y": 192
+      },
+      "data": {
+        "label": "cancelacion",
+        "module": "07 · Venta, boletos y ledger",
+        "color": "#fb923c",
+        "rows": 412,
+        "pk": [
+          "cancelacion_id"
+        ],
+        "fkColumns": [
+          "boleto_id"
+        ],
+        "columns": [
+          {
+            "name": "cancelacion_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "boleto_id",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "fecha_cancelacion",
+            "type": "timestamp without time zone",
+            "notNull": true,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "motivo",
+            "type": "text",
+            "notNull": false,
+            "default": null
+          },
+          {
+            "name": "monto_reembolso",
+            "type": "numeric(10,2)",
+            "notNull": true,
+            "default": "0"
+          },
+          {
+            "name": "estado_reembolso",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": "'pendiente'::character varying"
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_cancelacion_boleto",
+            "column": "boleto_id",
+            "refTable": "boleto",
+            "refColumn": "boleto_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_cancelacion_estado",
+            "definition": "CHECK (((estado_reembolso)::text = ANY ((ARRAY['pendiente'::character varying, 'abonado'::character varying, 'reembolsado'::character varying, 'rechazado'::character varying])::text[])))"
+          },
+          {
+            "name": "ck_cancelacion_monto",
+            "definition": "CHECK ((monto_reembolso >= (0)::numeric))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_cancelacion_boleto",
+            "columns": [
+              "boleto_id"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_cancelacion",
+            "definition": "CREATE UNIQUE INDEX pk_cancelacion ON public.cancelacion USING btree (cancelacion_id)"
+          },
+          {
+            "name": "uq_cancelacion_boleto",
+            "definition": "CREATE UNIQUE INDEX uq_cancelacion_boleto ON public.cancelacion USING btree (boleto_id)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "carrito_reservacion",
+      "type": "tableNode",
+      "position": {
+        "x": 2040,
+        "y": 384
+      },
+      "data": {
+        "label": "carrito_reservacion",
+        "module": "07 · Venta, boletos y ledger",
+        "color": "#fb923c",
+        "rows": 2500,
+        "pk": [
+          "reservacion_id"
+        ],
+        "fkColumns": [
+          "cliente_id"
+        ],
+        "columns": [
+          {
+            "name": "reservacion_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "cliente_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "clave_reservacion",
+            "type": "character varying(10)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "fecha_creacion",
+            "type": "timestamp without time zone",
+            "notNull": true,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "expira_en",
+            "type": "timestamp without time zone",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "total",
+            "type": "numeric(10,2)",
+            "notNull": true,
+            "default": "0"
+          },
+          {
+            "name": "estado",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": "'pendiente'::character varying"
+          },
+          {
+            "name": "canal_venta",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_carrito_reservacion_cliente",
+            "column": "cliente_id",
+            "refTable": "cliente",
+            "refColumn": "cliente_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_carrito_reservacion_canal",
+            "definition": "CHECK (((canal_venta)::text = ANY ((ARRAY['taquilla'::character varying, 'web'::character varying, 'app'::character varying])::text[])))"
+          },
+          {
+            "name": "ck_carrito_reservacion_estado",
+            "definition": "CHECK (((estado)::text = ANY ((ARRAY['pendiente'::character varying, 'pagado'::character varying, 'expirado'::character varying, 'cancelado'::character varying])::text[])))"
+          },
+          {
+            "name": "ck_carrito_reservacion_expira",
+            "definition": "CHECK (((expira_en > fecha_creacion) AND (expira_en <= (fecha_creacion + '02:00:00'::interval))))"
+          },
+          {
+            "name": "ck_carrito_reservacion_total",
+            "definition": "CHECK ((total >= (0)::numeric))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_carrito_reservacion_clave",
+            "columns": [
+              "clave_reservacion"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_carrito_reservacion",
+            "definition": "CREATE UNIQUE INDEX pk_carrito_reservacion ON public.carrito_reservacion USING btree (reservacion_id)"
+          },
+          {
+            "name": "uq_carrito_reservacion_clave",
+            "definition": "CREATE UNIQUE INDEX uq_carrito_reservacion_clave ON public.carrito_reservacion USING btree (clave_reservacion)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "categoria_pasajero",
+      "type": "tableNode",
+      "position": {
+        "x": 1020,
+        "y": 0
+      },
+      "data": {
+        "label": "categoria_pasajero",
+        "module": "04 · Tarifas y descuentos",
+        "color": "#fbbf24",
+        "rows": 9,
+        "pk": [
+          "categoria_id"
+        ],
+        "fkColumns": [],
+        "columns": [
+          {
+            "name": "categoria_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "nombre",
+            "type": "character varying(50)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "porcentaje_descuento",
+            "type": "numeric(5,2)",
+            "notNull": true,
+            "default": "0"
+          },
+          {
+            "name": "cupo_por_corrida",
+            "type": "smallint",
+            "notNull": false,
+            "default": null
+          },
+          {
+            "name": "ocupa_asiento",
+            "type": "boolean",
+            "notNull": true,
+            "default": "true"
+          }
+        ],
+        "fks": [],
+        "checks": [
+          {
+            "name": "ck_categoria_pasajero_cupo",
+            "definition": "CHECK (((cupo_por_corrida IS NULL) OR (cupo_por_corrida > 0)))"
+          },
+          {
+            "name": "ck_categoria_pasajero_descuento",
+            "definition": "CHECK (((porcentaje_descuento >= (0)::numeric) AND (porcentaje_descuento <= (100)::numeric)))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_categoria_pasajero_nombre",
+            "columns": [
+              "nombre"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_categoria_pasajero",
+            "definition": "CREATE UNIQUE INDEX pk_categoria_pasajero ON public.categoria_pasajero USING btree (categoria_id)"
+          },
+          {
+            "name": "uq_categoria_pasajero_nombre",
+            "definition": "CREATE UNIQUE INDEX uq_categoria_pasajero_nombre ON public.categoria_pasajero USING btree (nombre)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "ciudad",
+      "type": "tableNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "label": "ciudad",
+        "module": "01 · Geografía, rutas y terminales",
+        "color": "#2dd4bf",
+        "rows": 310,
+        "pk": [
+          "ciudad_id"
+        ],
+        "fkColumns": [
+          "estado_id"
+        ],
+        "columns": [
+          {
+            "name": "ciudad_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "nombre",
+            "type": "character varying(80)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "estado_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_ciudad_estado",
+            "column": "estado_id",
+            "refTable": "estado",
+            "refColumn": "estado_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [],
+        "uniques": [
+          {
+            "name": "uq_ciudad_nombre_estado",
+            "columns": [
+              "nombre",
+              "estado_id"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_ciudad",
+            "definition": "CREATE UNIQUE INDEX pk_ciudad ON public.ciudad USING btree (ciudad_id)"
+          },
+          {
+            "name": "uq_ciudad_nombre_estado",
+            "definition": "CREATE UNIQUE INDEX uq_ciudad_nombre_estado ON public.ciudad USING btree (nombre, estado_id)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "cliente",
+      "type": "tableNode",
+      "position": {
+        "x": 1360,
+        "y": 0
+      },
+      "data": {
+        "label": "cliente",
+        "module": "05 · Clientes y monedero",
+        "color": "#34d399",
+        "rows": 2000,
+        "pk": [
+          "cliente_id"
+        ],
+        "fkColumns": [],
+        "columns": [
+          {
+            "name": "cliente_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "correo",
+            "type": "character varying(100)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "numero_celular",
+            "type": "character varying(15)",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [],
+        "checks": [
+          {
+            "name": "ck_cliente_celular",
+            "definition": "CHECK (((numero_celular)::text ~ '^[0-9]{10,15}$'::text))"
+          },
+          {
+            "name": "ck_cliente_correo",
+            "definition": "CHECK (((correo)::text ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$'::text))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_cliente_correo",
+            "columns": [
+              "correo"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_cliente",
+            "definition": "CREATE UNIQUE INDEX pk_cliente ON public.cliente USING btree (cliente_id)"
+          },
+          {
+            "name": "uq_cliente_correo",
+            "definition": "CREATE UNIQUE INDEX uq_cliente_correo ON public.cliente USING btree (correo)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "conductor",
+      "type": "tableNode",
+      "position": {
+        "x": 680,
+        "y": 0
+      },
+      "data": {
+        "label": "conductor",
+        "module": "03 · Personal y conductores",
+        "color": "#a78bfa",
+        "rows": 6915,
+        "pk": [
+          "empleado_id"
+        ],
+        "fkColumns": [
+          "empleado_id",
+          "empleado_id",
+          "tipo_empleado"
+        ],
+        "columns": [
+          {
+            "name": "empleado_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "tipo_empleado",
+            "type": "character varying(30)",
+            "notNull": false,
+            "default": "'conductor'::character varying"
+          },
+          {
+            "name": "numero_licencia",
+            "type": "character varying(50)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "vencimiento_licencia",
+            "type": "date",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "estado_actual",
+            "type": "character varying(30)",
+            "notNull": true,
+            "default": "'disponible'::character varying"
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_conductor_empleado",
+            "column": "empleado_id",
+            "refTable": "empleado",
+            "refColumn": "empleado_id",
+            "onDelete": "CASCADE"
+          },
+          {
+            "name": "fk_conductor_empleado_tipo",
+            "column": "empleado_id",
+            "refTable": "empleado",
+            "refColumn": "empleado_id",
+            "onDelete": "CASCADE"
+          },
+          {
+            "name": "fk_conductor_empleado_tipo",
+            "column": "tipo_empleado",
+            "refTable": "empleado",
+            "refColumn": "tipo_empleado",
+            "onDelete": "CASCADE"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_conductor_estado",
+            "definition": "CHECK (((estado_actual)::text = ANY ((ARRAY['disponible'::character varying, 'asignado'::character varying, 'en_ruta'::character varying, 'descanso'::character varying, 'inactivo'::character varying])::text[])))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_conductor_licencia",
+            "columns": [
+              "numero_licencia"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_conductor",
+            "definition": "CREATE UNIQUE INDEX pk_conductor ON public.conductor USING btree (empleado_id)"
+          },
+          {
+            "name": "uq_conductor_licencia",
+            "definition": "CREATE UNIQUE INDEX uq_conductor_licencia ON public.conductor USING btree (numero_licencia)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "contribuyente",
+      "type": "tableNode",
+      "position": {
+        "x": 1700,
+        "y": 0
+      },
+      "data": {
+        "label": "contribuyente",
+        "module": "06 · Facturación",
+        "color": "#f472b6",
+        "rows": 50,
+        "pk": [
+          "contribuyente_id"
+        ],
+        "fkColumns": [
+          "cuenta_id"
+        ],
+        "columns": [
+          {
+            "name": "contribuyente_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "cuenta_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "rfc",
+            "type": "character varying(13)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "razon_social",
+            "type": "character varying(150)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "regimen_fiscal",
+            "type": "character varying(5)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "uso_cfdi",
+            "type": "character varying(5)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "codigo_postal",
+            "type": "character varying(10)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "correo",
+            "type": "character varying(100)",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_contribuyente_cuenta",
+            "column": "cuenta_id",
+            "refTable": "cuenta",
+            "refColumn": "cuenta_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_contribuyente_cp",
+            "definition": "CHECK (((codigo_postal)::text ~ '^[0-9]{5}$'::text))"
+          },
+          {
+            "name": "ck_contribuyente_regimen",
+            "definition": "CHECK (((regimen_fiscal)::text ~ '^[0-9]{3}$'::text))"
+          },
+          {
+            "name": "ck_contribuyente_rfc",
+            "definition": "CHECK (((rfc)::text ~ '^[A-ZÑ&]{3,4}[0-9]{6}[A-Z0-9]{3}$'::text))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_contribuyente_cuenta_rfc",
+            "columns": [
+              "cuenta_id",
+              "rfc"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_contribuyente",
+            "definition": "CREATE UNIQUE INDEX pk_contribuyente ON public.contribuyente USING btree (contribuyente_id)"
+          },
+          {
+            "name": "uq_contribuyente_cuenta_rfc",
+            "definition": "CREATE UNIQUE INDEX uq_contribuyente_cuenta_rfc ON public.contribuyente USING btree (cuenta_id, rfc)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "corrida",
+      "type": "tableNode",
+      "position": {
+        "x": 340,
+        "y": 443
+      },
+      "data": {
+        "label": "corrida",
+        "module": "02 · Flota, corridas y asientos",
+        "color": "#60a5fa",
+        "rows": 93947,
+        "pk": [
+          "corrida_id"
+        ],
+        "fkColumns": [
+          "autobus_id",
+          "ruta_id"
+        ],
+        "columns": [
+          {
+            "name": "corrida_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "autobus_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "ruta_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "fecha_hora_salida",
+            "type": "timestamp without time zone",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "tipo_corrida",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "estado",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": "'programada'::character varying"
+          },
+          {
+            "name": "anden",
+            "type": "smallint",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "puerta",
+            "type": "smallint",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_corrida_autobus",
+            "column": "autobus_id",
+            "refTable": "autobus",
+            "refColumn": "autobus_id",
+            "onDelete": "NO ACTION"
+          },
+          {
+            "name": "fk_corrida_ruta",
+            "column": "ruta_id",
+            "refTable": "ruta",
+            "refColumn": "ruta_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_corrida_anden",
+            "definition": "CHECK ((anden > 0))"
+          },
+          {
+            "name": "ck_corrida_estado",
+            "definition": "CHECK (((estado)::text = ANY ((ARRAY['programada'::character varying, 'abordando'::character varying, 'en_ruta'::character varying, 'finalizada'::character varying, 'cancelada'::character varying])::text[])))"
+          },
+          {
+            "name": "ck_corrida_puerta",
+            "definition": "CHECK ((puerta > 0))"
+          },
+          {
+            "name": "ck_corrida_puerta_anden",
+            "definition": "CHECK ((puerta = ((anden + 3) / 4)))"
+          },
+          {
+            "name": "ck_corrida_tipo",
+            "definition": "CHECK (((tipo_corrida)::text = ANY ((ARRAY['directo'::character varying, 'de_paso'::character varying])::text[])))"
+          }
+        ],
+        "uniques": [],
+        "indexes": [
+          {
+            "name": "pk_corrida",
+            "definition": "CREATE UNIQUE INDEX pk_corrida ON public.corrida USING btree (corrida_id)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "corrida_conductor",
+      "type": "tableNode",
+      "position": {
+        "x": 680,
+        "y": 173
+      },
+      "data": {
+        "label": "corrida_conductor",
+        "module": "03 · Personal y conductores",
+        "color": "#a78bfa",
+        "rows": 142135,
+        "pk": [
+          "corrida_id",
+          "empleado_id"
+        ],
+        "fkColumns": [
+          "corrida_id",
+          "empleado_id"
+        ],
+        "columns": [
+          {
+            "name": "corrida_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "empleado_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "rol",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": "'titular'::character varying"
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_corrida_conductor_corrida",
+            "column": "corrida_id",
+            "refTable": "corrida",
+            "refColumn": "corrida_id",
+            "onDelete": "CASCADE"
+          },
+          {
+            "name": "fk_corrida_conductor_conductor",
+            "column": "empleado_id",
+            "refTable": "conductor",
+            "refColumn": "empleado_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_corrida_conductor_rol",
+            "definition": "CHECK (((rol)::text = ANY ((ARRAY['titular'::character varying, 'relevo'::character varying])::text[])))"
+          }
+        ],
+        "uniques": [],
+        "indexes": [
+          {
+            "name": "pk_corrida_conductor",
+            "definition": "CREATE UNIQUE INDEX pk_corrida_conductor ON public.corrida_conductor USING btree (corrida_id, empleado_id)"
+          },
+          {
+            "name": "uq_corrida_conductor_titular",
+            "definition": "CREATE UNIQUE INDEX uq_corrida_conductor_titular ON public.corrida_conductor USING btree (corrida_id) WHERE ((rol)::text = 'titular'::text)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "cuenta",
+      "type": "tableNode",
+      "position": {
+        "x": 1360,
+        "y": 135
+      },
+      "data": {
+        "label": "cuenta",
+        "module": "05 · Clientes y monedero",
+        "color": "#34d399",
+        "rows": 1400,
+        "pk": [
+          "cuenta_id"
+        ],
+        "fkColumns": [
+          "cliente_id"
+        ],
+        "columns": [
+          {
+            "name": "cuenta_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "cliente_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "nombre",
+            "type": "character varying(60)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "apellidos",
+            "type": "character varying(100)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "fecha_nacimiento",
+            "type": "date",
+            "notNull": false,
+            "default": null
+          },
+          {
+            "name": "genero",
+            "type": "character varying(20)",
+            "notNull": false,
+            "default": null
+          },
+          {
+            "name": "codigo_postal",
+            "type": "character varying(10)",
+            "notNull": false,
+            "default": null
+          },
+          {
+            "name": "password_hash",
+            "type": "text",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_cuenta_cliente",
+            "column": "cliente_id",
+            "refTable": "cliente",
+            "refColumn": "cliente_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_cuenta_codigo_postal",
+            "definition": "CHECK (((codigo_postal IS NULL) OR ((codigo_postal)::text ~ '^[0-9]{5}$'::text)))"
+          },
+          {
+            "name": "ck_cuenta_fecha_nacimiento",
+            "definition": "CHECK (((fecha_nacimiento IS NULL) OR (fecha_nacimiento >= '1900-01-01'::date)))"
+          },
+          {
+            "name": "ck_cuenta_genero",
+            "definition": "CHECK (((genero IS NULL) OR ((genero)::text = ANY ((ARRAY['femenino'::character varying, 'masculino'::character varying, 'no_binario'::character varying, 'prefiero_no_decir'::character varying])::text[]))))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_cuenta_cliente",
+            "columns": [
+              "cliente_id"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_cuenta",
+            "definition": "CREATE UNIQUE INDEX pk_cuenta ON public.cuenta USING btree (cuenta_id)"
+          },
+          {
+            "name": "uq_cuenta_cliente",
+            "definition": "CREATE UNIQUE INDEX uq_cuenta_cliente ON public.cuenta USING btree (cliente_id)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "detalle_carrito",
+      "type": "tableNode",
+      "position": {
+        "x": 2040,
+        "y": 614
+      },
+      "data": {
+        "label": "detalle_carrito",
+        "module": "07 · Venta, boletos y ledger",
+        "color": "#fb923c",
+        "rows": 4316,
+        "pk": [
+          "detalle_id"
+        ],
+        "fkColumns": [
+          "reservacion_id",
+          "tarifa_id",
+          "tipo_tarifa_id",
+          "categoria_id"
+        ],
+        "columns": [
+          {
+            "name": "detalle_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "reservacion_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "tarifa_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "tipo_tarifa_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "categoria_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "nombre_pasajero",
+            "type": "character varying(60)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "apellidos_pasajero",
+            "type": "character varying(100)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "precio",
+            "type": "numeric(10,2)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "seguro",
+            "type": "boolean",
+            "notNull": true,
+            "default": "false"
+          },
+          {
+            "name": "estado",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": "'pendiente'::character varying"
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_detalle_carrito_reservacion",
+            "column": "reservacion_id",
+            "refTable": "carrito_reservacion",
+            "refColumn": "reservacion_id",
+            "onDelete": "NO ACTION"
+          },
+          {
+            "name": "fk_detalle_carrito_tarifa",
+            "column": "tarifa_id",
+            "refTable": "tarifa",
+            "refColumn": "tarifa_id",
+            "onDelete": "NO ACTION"
+          },
+          {
+            "name": "fk_detalle_carrito_tipo_tarifa",
+            "column": "tipo_tarifa_id",
+            "refTable": "tipo_tarifa",
+            "refColumn": "tipo_tarifa_id",
+            "onDelete": "NO ACTION"
+          },
+          {
+            "name": "fk_detalle_carrito_categoria",
+            "column": "categoria_id",
+            "refTable": "categoria_pasajero",
+            "refColumn": "categoria_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_detalle_carrito_estado",
+            "definition": "CHECK (((estado)::text = ANY ((ARRAY['pendiente'::character varying, 'pagado'::character varying, 'cancelado'::character varying, 'cambiado'::character varying])::text[])))"
+          },
+          {
+            "name": "ck_detalle_carrito_precio",
+            "definition": "CHECK ((precio >= (0)::numeric))"
+          }
+        ],
+        "uniques": [],
+        "indexes": [
+          {
+            "name": "pk_detalle_carrito",
+            "definition": "CREATE UNIQUE INDEX pk_detalle_carrito ON public.detalle_carrito USING btree (detalle_id)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "detalle_disponibilidad",
+      "type": "tableNode",
+      "position": {
+        "x": 2040,
+        "y": 882
+      },
+      "data": {
+        "label": "detalle_disponibilidad",
+        "module": "07 · Venta, boletos y ledger",
+        "color": "#fb923c",
+        "rows": 5271,
+        "pk": [
+          "detalle_id",
+          "disponibilidad_id"
+        ],
+        "fkColumns": [
+          "detalle_id",
+          "disponibilidad_id"
+        ],
+        "columns": [
+          {
+            "name": "detalle_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "disponibilidad_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_detalle_disponibilidad_detalle",
+            "column": "detalle_id",
+            "refTable": "detalle_carrito",
+            "refColumn": "detalle_id",
+            "onDelete": "CASCADE"
+          },
+          {
+            "name": "fk_detalle_disponibilidad_disponibilidad",
+            "column": "disponibilidad_id",
+            "refTable": "disponibilidad",
+            "refColumn": "disponibilidad_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [],
+        "uniques": [],
+        "indexes": [
+          {
+            "name": "pk_detalle_disponibilidad",
+            "definition": "CREATE UNIQUE INDEX pk_detalle_disponibilidad ON public.detalle_disponibilidad USING btree (detalle_id, disponibilidad_id)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "detalle_saldo_max",
+      "type": "tableNode",
+      "position": {
+        "x": 2040,
+        "y": 998
+      },
+      "data": {
+        "label": "detalle_saldo_max",
+        "module": "07 · Venta, boletos y ledger",
+        "color": "#fb923c",
+        "rows": 428,
+        "pk": [
+          "detalle_saldo_id"
+        ],
+        "fkColumns": [
+          "cancelacion_id",
+          "saldo_max_id",
+          "pago_id"
+        ],
+        "columns": [
+          {
+            "name": "detalle_saldo_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "cancelacion_id",
+            "type": "integer",
+            "notNull": false,
+            "default": null
+          },
+          {
+            "name": "saldo_max_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "pago_id",
+            "type": "integer",
+            "notNull": false,
+            "default": null
+          },
+          {
+            "name": "tipo_movimiento",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "monto",
+            "type": "numeric(10,2)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "fecha_hora",
+            "type": "timestamp without time zone",
+            "notNull": true,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "descripcion",
+            "type": "text",
+            "notNull": false,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_detalle_saldo_max_cancelacion",
+            "column": "cancelacion_id",
+            "refTable": "cancelacion",
+            "refColumn": "cancelacion_id",
+            "onDelete": "NO ACTION"
+          },
+          {
+            "name": "fk_detalle_saldo_max_saldo",
+            "column": "saldo_max_id",
+            "refTable": "saldo_max",
+            "refColumn": "saldo_max_id",
+            "onDelete": "NO ACTION"
+          },
+          {
+            "name": "fk_detalle_saldo_max_pago",
+            "column": "pago_id",
+            "refTable": "pago",
+            "refColumn": "pago_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_detalle_saldo_max_monto",
+            "definition": "CHECK ((monto > (0)::numeric))"
+          },
+          {
+            "name": "ck_detalle_saldo_max_tipo",
+            "definition": "CHECK (((((tipo_movimiento)::text = 'abono'::text) AND (cancelacion_id IS NOT NULL) AND (pago_id IS NULL)) OR (((tipo_movimiento)::text = 'cargo'::text) AND (pago_id IS NOT NULL) AND (cancelacion_id IS NULL))))"
+          }
+        ],
+        "uniques": [],
+        "indexes": [
+          {
+            "name": "pk_detalle_saldo_max",
+            "definition": "CREATE UNIQUE INDEX pk_detalle_saldo_max ON public.detalle_saldo_max USING btree (detalle_saldo_id)"
+          },
+          {
+            "name": "uq_detalle_saldo_max_cancelacion",
+            "definition": "CREATE UNIQUE INDEX uq_detalle_saldo_max_cancelacion ON public.detalle_saldo_max USING btree (cancelacion_id) WHERE (cancelacion_id IS NOT NULL)"
+          },
+          {
+            "name": "uq_detalle_saldo_max_pago",
+            "definition": "CREATE UNIQUE INDEX uq_detalle_saldo_max_pago ON public.detalle_saldo_max USING btree (pago_id) WHERE (pago_id IS NOT NULL)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "disponibilidad",
+      "type": "tableNode",
+      "position": {
+        "x": 340,
+        "y": 673
+      },
+      "data": {
+        "label": "disponibilidad",
+        "module": "02 · Flota, corridas y asientos",
+        "color": "#60a5fa",
+        "rows": 3969413,
+        "pk": [
+          "disponibilidad_id"
+        ],
+        "fkColumns": [
+          "asiento_id",
+          "tramo_id"
+        ],
+        "columns": [
+          {
+            "name": "disponibilidad_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "asiento_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "tramo_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "estado",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": "'libre'::character varying"
+          },
+          {
+            "name": "bloqueo_expira",
+            "type": "timestamp without time zone",
+            "notNull": false,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_disponibilidad_asiento",
+            "column": "asiento_id",
+            "refTable": "asiento",
+            "refColumn": "asiento_id",
+            "onDelete": "CASCADE"
+          },
+          {
+            "name": "fk_disponibilidad_tramo",
+            "column": "tramo_id",
+            "refTable": "tramo",
+            "refColumn": "tramo_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_disponibilidad_bloqueo",
+            "definition": "CHECK (((((estado)::text = 'bloqueado'::text) AND (bloqueo_expira IS NOT NULL)) OR (((estado)::text <> 'bloqueado'::text) AND (bloqueo_expira IS NULL))))"
+          },
+          {
+            "name": "ck_disponibilidad_estado",
+            "definition": "CHECK (((estado)::text = ANY ((ARRAY['libre'::character varying, 'bloqueado'::character varying, 'vendido'::character varying])::text[])))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_disponibilidad_asiento_tramo",
+            "columns": [
+              "asiento_id",
+              "tramo_id"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_disponibilidad",
+            "definition": "CREATE UNIQUE INDEX pk_disponibilidad ON public.disponibilidad USING btree (disponibilidad_id)"
+          },
+          {
+            "name": "uq_disponibilidad_asiento_tramo",
+            "definition": "CREATE UNIQUE INDEX uq_disponibilidad_asiento_tramo ON public.disponibilidad USING btree (asiento_id, tramo_id)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "empleado",
+      "type": "tableNode",
+      "position": {
+        "x": 680,
+        "y": 308
+      },
+      "data": {
+        "label": "empleado",
+        "module": "03 · Personal y conductores",
+        "color": "#a78bfa",
+        "rows": 11392,
+        "pk": [
+          "empleado_id"
+        ],
+        "fkColumns": [
+          "terminal_id"
+        ],
+        "columns": [
+          {
+            "name": "empleado_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "nombre",
+            "type": "character varying(60)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "apellido_paterno",
+            "type": "character varying(60)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "apellido_materno",
+            "type": "character varying(60)",
+            "notNull": false,
+            "default": null
+          },
+          {
+            "name": "tipo_empleado",
+            "type": "character varying(30)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "terminal_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_empleado_terminal",
+            "column": "terminal_id",
+            "refTable": "terminal",
+            "refColumn": "terminal_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_empleado_tipo",
+            "definition": "CHECK (((tipo_empleado)::text = ANY ((ARRAY['conductor'::character varying, 'taquillero'::character varying, 'supervisor'::character varying, 'mecanico'::character varying, 'administrativo'::character varying])::text[])))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_empleado_id_tipo",
+            "columns": [
+              "empleado_id",
+              "tipo_empleado"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_empleado",
+            "definition": "CREATE UNIQUE INDEX pk_empleado ON public.empleado USING btree (empleado_id)"
+          },
+          {
+            "name": "uq_empleado_id_tipo",
+            "definition": "CREATE UNIQUE INDEX uq_empleado_id_tipo ON public.empleado USING btree (empleado_id, tipo_empleado)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "estado",
+      "type": "tableNode",
+      "position": {
+        "x": 0,
+        "y": 135
+      },
+      "data": {
+        "label": "estado",
+        "module": "01 · Geografía, rutas y terminales",
+        "color": "#2dd4bf",
+        "rows": 16,
+        "pk": [
+          "estado_id"
+        ],
+        "fkColumns": [],
+        "columns": [
+          {
+            "name": "estado_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "nombre",
+            "type": "character varying(32)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "codigo_estado",
+            "type": "character varying(4)",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [],
+        "checks": [],
+        "uniques": [
+          {
+            "name": "uq_estado_codigo",
+            "columns": [
+              "codigo_estado"
+            ]
+          },
+          {
+            "name": "uq_estado_nombre",
+            "columns": [
+              "nombre"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_estado",
+            "definition": "CREATE UNIQUE INDEX pk_estado ON public.estado USING btree (estado_id)"
+          },
+          {
+            "name": "uq_estado_nombre",
+            "definition": "CREATE UNIQUE INDEX uq_estado_nombre ON public.estado USING btree (nombre)"
+          },
+          {
+            "name": "uq_estado_codigo",
+            "definition": "CREATE UNIQUE INDEX uq_estado_codigo ON public.estado USING btree (codigo_estado)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "factura",
+      "type": "tableNode",
+      "position": {
+        "x": 1700,
+        "y": 230
+      },
+      "data": {
+        "label": "factura",
+        "module": "06 · Facturación",
+        "color": "#f472b6",
+        "rows": 2000,
+        "pk": [
+          "folio_factura"
+        ],
+        "fkColumns": [
+          "contribuyente_id"
+        ],
+        "columns": [
+          {
+            "name": "folio_factura",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "uuid_sat",
+            "type": "uuid",
+            "notNull": false,
+            "default": null
+          },
+          {
+            "name": "contribuyente_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "rfc",
+            "type": "character varying(13)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "razon_social",
+            "type": "character varying(150)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "regimen_fiscal",
+            "type": "character varying(5)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "uso_cfdi",
+            "type": "character varying(5)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "codigo_postal",
+            "type": "character varying(10)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "subtotal",
+            "type": "numeric(10,2)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "impuestos",
+            "type": "numeric(10,2)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "total",
+            "type": "numeric(10,2)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "fecha",
+            "type": "timestamp without time zone",
+            "notNull": true,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "estatus",
+            "type": "character varying(30)",
+            "notNull": true,
+            "default": "'vigente'::character varying"
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_factura_contribuyente",
+            "column": "contribuyente_id",
+            "refTable": "contribuyente",
+            "refColumn": "contribuyente_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_factura_cp",
+            "definition": "CHECK (((codigo_postal)::text ~ '^[0-9]{5}$'::text))"
+          },
+          {
+            "name": "ck_factura_estatus",
+            "definition": "CHECK (((estatus)::text = ANY ((ARRAY['vigente'::character varying, 'cancelada'::character varying])::text[])))"
+          },
+          {
+            "name": "ck_factura_importes",
+            "definition": "CHECK (((subtotal >= (0)::numeric) AND (impuestos >= (0)::numeric) AND (total = (subtotal + impuestos))))"
+          },
+          {
+            "name": "ck_factura_regimen",
+            "definition": "CHECK (((regimen_fiscal)::text ~ '^[0-9]{3}$'::text))"
+          },
+          {
+            "name": "ck_factura_rfc",
+            "definition": "CHECK (((rfc)::text ~ '^[A-ZÑ&]{3,4}[0-9]{6}[A-Z0-9]{3}$'::text))"
+          },
+          {
+            "name": "ck_factura_total_positivo",
+            "definition": "CHECK ((total > (0)::numeric))"
+          },
+          {
+            "name": "ck_factura_uuid_vigente",
+            "definition": "CHECK ((((estatus)::text = 'cancelada'::text) OR (uuid_sat IS NOT NULL)))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_factura_uuid",
+            "columns": [
+              "uuid_sat"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_factura",
+            "definition": "CREATE UNIQUE INDEX pk_factura ON public.factura USING btree (folio_factura)"
+          },
+          {
+            "name": "uq_factura_uuid",
+            "definition": "CREATE UNIQUE INDEX uq_factura_uuid ON public.factura USING btree (uuid_sat)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "marca",
+      "type": "tableNode",
+      "position": {
+        "x": 340,
+        "y": 846
+      },
+      "data": {
+        "label": "marca",
+        "module": "02 · Flota, corridas y asientos",
+        "color": "#60a5fa",
+        "rows": 4,
+        "pk": [
+          "marca_id"
+        ],
+        "fkColumns": [],
+        "columns": [
+          {
+            "name": "marca_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "nombre",
+            "type": "character varying(50)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "clase_servicio",
+            "type": "character varying(30)",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [],
+        "checks": [
+          {
+            "name": "ck_marca_clase",
+            "definition": "CHECK (((clase_servicio)::text = ANY ((ARRAY['Lujo'::character varying, 'Ejecutivo'::character varying, 'Primera'::character varying, 'Económico'::character varying])::text[])))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_marca_nombre",
+            "columns": [
+              "nombre"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_marca",
+            "definition": "CREATE UNIQUE INDEX pk_marca ON public.marca USING btree (marca_id)"
+          },
+          {
+            "name": "uq_marca_nombre",
+            "definition": "CREATE UNIQUE INDEX uq_marca_nombre ON public.marca USING btree (nombre)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "marca_amenidad",
+      "type": "tableNode",
+      "position": {
+        "x": 340,
+        "y": 981
+      },
+      "data": {
+        "label": "marca_amenidad",
+        "module": "02 · Flota, corridas y asientos",
+        "color": "#60a5fa",
+        "rows": 33,
+        "pk": [
+          "marca_id",
+          "amenidad_id"
+        ],
+        "fkColumns": [
+          "marca_id",
+          "amenidad_id"
+        ],
+        "columns": [
+          {
+            "name": "marca_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "amenidad_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_marca_amenidad_marca",
+            "column": "marca_id",
+            "refTable": "marca",
+            "refColumn": "marca_id",
+            "onDelete": "CASCADE"
+          },
+          {
+            "name": "fk_marca_amenidad_amenidad",
+            "column": "amenidad_id",
+            "refTable": "amenidad",
+            "refColumn": "amenidad_id",
+            "onDelete": "CASCADE"
+          }
+        ],
+        "checks": [],
+        "uniques": [],
+        "indexes": [
+          {
+            "name": "pk_marca_amenidad",
+            "definition": "CREATE UNIQUE INDEX pk_marca_amenidad ON public.marca_amenidad USING btree (marca_id, amenidad_id)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "pago",
+      "type": "tableNode",
+      "position": {
+        "x": 2040,
+        "y": 1228
+      },
+      "data": {
+        "label": "pago",
+        "module": "07 · Venta, boletos y ledger",
+        "color": "#fb923c",
+        "rows": 2621,
+        "pk": [
+          "pago_id"
+        ],
+        "fkColumns": [
+          "reservacion_id"
+        ],
+        "columns": [
+          {
+            "name": "pago_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "reservacion_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "metodo_pago",
+            "type": "character varying(30)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "monto",
+            "type": "numeric(10,2)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "referencia",
+            "type": "character varying(50)",
+            "notNull": false,
+            "default": null
+          },
+          {
+            "name": "fecha_hora",
+            "type": "timestamp without time zone",
+            "notNull": true,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "estado",
+            "type": "character varying(20)",
+            "notNull": true,
+            "default": "'pendiente'::character varying"
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_pago_reservacion",
+            "column": "reservacion_id",
+            "refTable": "carrito_reservacion",
+            "refColumn": "reservacion_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_pago_estado",
+            "definition": "CHECK (((estado)::text = ANY ((ARRAY['pendiente'::character varying, 'aprobado'::character varying, 'rechazado'::character varying, 'reembolsado'::character varying])::text[])))"
+          },
+          {
+            "name": "ck_pago_metodo",
+            "definition": "CHECK (((metodo_pago)::text = ANY ((ARRAY['efectivo'::character varying, 'tarjeta_credito'::character varying, 'tarjeta_debito'::character varying, 'saldo_max'::character varying, 'transferencia'::character varying])::text[])))"
+          },
+          {
+            "name": "ck_pago_monto",
+            "definition": "CHECK ((monto > (0)::numeric))"
+          },
+          {
+            "name": "ck_pago_referencia_estado",
+            "definition": "CHECK (((((estado)::text = 'rechazado'::text) AND (referencia IS NULL)) OR (((estado)::text <> 'rechazado'::text) AND (referencia IS NOT NULL))))"
+          }
+        ],
+        "uniques": [],
+        "indexes": [
+          {
+            "name": "pk_pago",
+            "definition": "CREATE UNIQUE INDEX pk_pago ON public.pago USING btree (pago_id)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "ruta",
+      "type": "tableNode",
+      "position": {
+        "x": 0,
+        "y": 270
+      },
+      "data": {
+        "label": "ruta",
+        "module": "01 · Geografía, rutas y terminales",
+        "color": "#2dd4bf",
+        "rows": 5516,
+        "pk": [
+          "ruta_id"
+        ],
+        "fkColumns": [],
+        "columns": [
+          {
+            "name": "ruta_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "nombre",
+            "type": "character varying(100)",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [],
+        "checks": [],
+        "uniques": [],
+        "indexes": [
+          {
+            "name": "pk_ruta",
+            "definition": "CREATE UNIQUE INDEX pk_ruta ON public.ruta USING btree (ruta_id)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "saldo_max",
+      "type": "tableNode",
+      "position": {
+        "x": 1360,
+        "y": 365
+      },
+      "data": {
+        "label": "saldo_max",
+        "module": "05 · Clientes y monedero",
+        "color": "#34d399",
+        "rows": 840,
+        "pk": [
+          "saldo_max_id"
+        ],
+        "fkColumns": [
+          "cuenta_id"
+        ],
+        "columns": [
+          {
+            "name": "saldo_max_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "cuenta_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "saldo",
+            "type": "numeric(10,2)",
+            "notNull": true,
+            "default": "0"
+          },
+          {
+            "name": "nip_hash",
+            "type": "text",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "fecha_creacion",
+            "type": "timestamp without time zone",
+            "notNull": true,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "fecha_vigencia",
+            "type": "date",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_saldo_max_cuenta",
+            "column": "cuenta_id",
+            "refTable": "cuenta",
+            "refColumn": "cuenta_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_saldo_max_saldo",
+            "definition": "CHECK ((saldo >= (0)::numeric))"
+          },
+          {
+            "name": "ck_saldo_max_vigencia",
+            "definition": "CHECK ((fecha_vigencia >= (fecha_creacion)::date))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_saldo_max_cuenta",
+            "columns": [
+              "cuenta_id"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_saldo_max",
+            "definition": "CREATE UNIQUE INDEX pk_saldo_max ON public.saldo_max USING btree (saldo_max_id)"
+          },
+          {
+            "name": "uq_saldo_max_cuenta",
+            "definition": "CREATE UNIQUE INDEX uq_saldo_max_cuenta ON public.saldo_max USING btree (cuenta_id)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "tarifa",
+      "type": "tableNode",
+      "position": {
+        "x": 1020,
+        "y": 173
+      },
+      "data": {
+        "label": "tarifa",
+        "module": "04 · Tarifas y descuentos",
+        "color": "#fbbf24",
+        "rows": 25200,
+        "pk": [
+          "tarifa_id"
+        ],
+        "fkColumns": [
+          "terminal_origen_id",
+          "terminal_destino_id",
+          "marca_id"
+        ],
+        "columns": [
+          {
+            "name": "tarifa_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "terminal_origen_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "terminal_destino_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "marca_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "precio_base",
+            "type": "numeric(10,2)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "vigencia_inicio",
+            "type": "date",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "vigencia_fin",
+            "type": "date",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_tarifa_origen",
+            "column": "terminal_origen_id",
+            "refTable": "terminal",
+            "refColumn": "terminal_id",
+            "onDelete": "NO ACTION"
+          },
+          {
+            "name": "fk_tarifa_destino",
+            "column": "terminal_destino_id",
+            "refTable": "terminal",
+            "refColumn": "terminal_id",
+            "onDelete": "NO ACTION"
+          },
+          {
+            "name": "fk_tarifa_marca",
+            "column": "marca_id",
+            "refTable": "marca",
+            "refColumn": "marca_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_tarifa_precio",
+            "definition": "CHECK ((precio_base > (0)::numeric))"
+          },
+          {
+            "name": "ck_tarifa_terminales",
+            "definition": "CHECK ((terminal_origen_id <> terminal_destino_id))"
+          },
+          {
+            "name": "ck_tarifa_vigencia",
+            "definition": "CHECK ((vigencia_fin >= vigencia_inicio))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_tarifa_tramo_vigencia",
+            "columns": [
+              "terminal_origen_id",
+              "terminal_destino_id",
+              "marca_id",
+              "vigencia_inicio"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_tarifa",
+            "definition": "CREATE UNIQUE INDEX pk_tarifa ON public.tarifa USING btree (tarifa_id)"
+          },
+          {
+            "name": "uq_tarifa_tramo_vigencia",
+            "definition": "CREATE UNIQUE INDEX uq_tarifa_tramo_vigencia ON public.tarifa USING btree (terminal_origen_id, terminal_destino_id, marca_id, vigencia_inicio)"
+          },
+          {
+            "name": "ex_tarifa_sin_traslape",
+            "definition": "CREATE INDEX ex_tarifa_sin_traslape ON public.tarifa USING gist (terminal_origen_id, terminal_destino_id, marca_id, daterange(vigencia_inicio, vigencia_fin, '[]'::text))"
+          }
+        ],
+        "excludes": [
+          {
+            "name": "ex_tarifa_sin_traslape",
+            "definition": "EXCLUDE USING gist (terminal_origen_id WITH =, terminal_destino_id WITH =, marca_id WITH =, daterange(vigencia_inicio, vigencia_fin, '[]'::text) WITH &&)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "terminal",
+      "type": "tableNode",
+      "position": {
+        "x": 0,
+        "y": 386
+      },
+      "data": {
+        "label": "terminal",
+        "module": "01 · Geografía, rutas y terminales",
+        "color": "#2dd4bf",
+        "rows": 394,
+        "pk": [
+          "terminal_id"
+        ],
+        "fkColumns": [
+          "ciudad_id"
+        ],
+        "columns": [
+          {
+            "name": "terminal_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "nombre",
+            "type": "character varying(50)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "direccion",
+            "type": "text",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "ciudad_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_terminal_ciudad",
+            "column": "ciudad_id",
+            "refTable": "ciudad",
+            "refColumn": "ciudad_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [],
+        "uniques": [
+          {
+            "name": "uq_terminal_nombre",
+            "columns": [
+              "nombre"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_terminal",
+            "definition": "CREATE UNIQUE INDEX pk_terminal ON public.terminal USING btree (terminal_id)"
+          },
+          {
+            "name": "uq_terminal_nombre",
+            "definition": "CREATE UNIQUE INDEX uq_terminal_nombre ON public.terminal USING btree (nombre)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "tipo_tarifa",
+      "type": "tableNode",
+      "position": {
+        "x": 1020,
+        "y": 384
+      },
+      "data": {
+        "label": "tipo_tarifa",
+        "module": "04 · Tarifas y descuentos",
+        "color": "#fbbf24",
+        "rows": 6,
+        "pk": [
+          "tipo_tarifa_id"
+        ],
+        "fkColumns": [],
+        "columns": [
+          {
+            "name": "tipo_tarifa_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "nombre",
+            "type": "character varying(50)",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "porcentaje_descuento",
+            "type": "numeric(5,2)",
+            "notNull": true,
+            "default": "0"
+          },
+          {
+            "name": "cancelable",
+            "type": "boolean",
+            "notNull": true,
+            "default": "true"
+          },
+          {
+            "name": "min_limite_cambio",
+            "type": "integer",
+            "notNull": true,
+            "default": "0"
+          }
+        ],
+        "fks": [],
+        "checks": [
+          {
+            "name": "ck_tipo_tarifa_descuento",
+            "definition": "CHECK (((porcentaje_descuento >= (0)::numeric) AND (porcentaje_descuento <= (100)::numeric)))"
+          },
+          {
+            "name": "ck_tipo_tarifa_limite",
+            "definition": "CHECK ((min_limite_cambio >= 0))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_tipo_tarifa_nombre",
+            "columns": [
+              "nombre"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_tipo_tarifa",
+            "definition": "CREATE UNIQUE INDEX pk_tipo_tarifa ON public.tipo_tarifa USING btree (tipo_tarifa_id)"
+          },
+          {
+            "name": "uq_tipo_tarifa_nombre",
+            "definition": "CREATE UNIQUE INDEX uq_tipo_tarifa_nombre ON public.tipo_tarifa USING btree (nombre)"
+          }
+        ],
+        "excludes": []
+      }
+    },
+    {
+      "id": "tramo",
+      "type": "tableNode",
+      "position": {
+        "x": 0,
+        "y": 540
+      },
+      "data": {
+        "label": "tramo",
+        "module": "01 · Geografía, rutas y terminales",
+        "color": "#2dd4bf",
+        "rows": 5890,
+        "pk": [
+          "tramo_id"
+        ],
+        "fkColumns": [
+          "ruta_id",
+          "terminal_origen_id",
+          "terminal_destino_id"
+        ],
+        "columns": [
+          {
+            "name": "tramo_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "ruta_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "terminal_origen_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "terminal_destino_id",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "secuencia",
+            "type": "smallint",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "min_salida",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          },
+          {
+            "name": "min_llegada",
+            "type": "integer",
+            "notNull": true,
+            "default": null
+          }
+        ],
+        "fks": [
+          {
+            "name": "fk_tramo_ruta",
+            "column": "ruta_id",
+            "refTable": "ruta",
+            "refColumn": "ruta_id",
+            "onDelete": "NO ACTION"
+          },
+          {
+            "name": "fk_tramo_terminal_origen",
+            "column": "terminal_origen_id",
+            "refTable": "terminal",
+            "refColumn": "terminal_id",
+            "onDelete": "NO ACTION"
+          },
+          {
+            "name": "fk_tramo_terminal_destino",
+            "column": "terminal_destino_id",
+            "refTable": "terminal",
+            "refColumn": "terminal_id",
+            "onDelete": "NO ACTION"
+          }
+        ],
+        "checks": [
+          {
+            "name": "ck_tramo_minutos",
+            "definition": "CHECK (((min_salida >= 0) AND (min_llegada > min_salida)))"
+          },
+          {
+            "name": "ck_tramo_secuencia",
+            "definition": "CHECK ((secuencia > 0))"
+          },
+          {
+            "name": "ck_tramo_terminales",
+            "definition": "CHECK ((terminal_origen_id <> terminal_destino_id))"
+          }
+        ],
+        "uniques": [
+          {
+            "name": "uq_tramo_destino",
+            "columns": [
+              "ruta_id",
+              "terminal_destino_id"
+            ]
+          },
+          {
+            "name": "uq_tramo_origen",
+            "columns": [
+              "ruta_id",
+              "terminal_origen_id"
+            ]
+          },
+          {
+            "name": "uq_tramo_secuencia",
+            "columns": [
+              "ruta_id",
+              "secuencia"
+            ]
+          }
+        ],
+        "indexes": [
+          {
+            "name": "pk_tramo",
+            "definition": "CREATE UNIQUE INDEX pk_tramo ON public.tramo USING btree (tramo_id)"
+          },
+          {
+            "name": "uq_tramo_secuencia",
+            "definition": "CREATE UNIQUE INDEX uq_tramo_secuencia ON public.tramo USING btree (ruta_id, secuencia)"
+          },
+          {
+            "name": "uq_tramo_origen",
+            "definition": "CREATE UNIQUE INDEX uq_tramo_origen ON public.tramo USING btree (ruta_id, terminal_origen_id)"
+          },
+          {
+            "name": "uq_tramo_destino",
+            "definition": "CREATE UNIQUE INDEX uq_tramo_destino ON public.tramo USING btree (ruta_id, terminal_destino_id)"
+          }
+        ],
+        "excludes": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "asiento.corrida_id->corrida",
+      "source": "asiento",
+      "target": "corrida",
+      "animated": false,
+      "style": {
+        "stroke": "#60a5fa",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "corrida_id → corrida_id",
+      "data": {
+        "column": "corrida_id"
+      }
+    },
+    {
+      "id": "autobus.marca_id->marca",
+      "source": "autobus",
+      "target": "marca",
+      "animated": false,
+      "style": {
+        "stroke": "#60a5fa",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "marca_id → marca_id",
+      "data": {
+        "column": "marca_id"
+      }
+    },
+    {
+      "id": "boleto.folio_factura->factura",
+      "source": "boleto",
+      "target": "factura",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "folio_factura → folio_factura",
+      "data": {
+        "column": "folio_factura"
+      }
+    },
+    {
+      "id": "boleto.detalle_id->detalle_carrito",
+      "source": "boleto",
+      "target": "detalle_carrito",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "detalle_id → detalle_id",
+      "data": {
+        "column": "detalle_id"
+      }
+    },
+    {
+      "id": "boleto.boleto_reemplazado_id->boleto",
+      "source": "boleto",
+      "target": "boleto",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "boleto_reemplazado_id → boleto_id",
+      "data": {
+        "column": "boleto_reemplazado_id"
+      }
+    },
+    {
+      "id": "cancelacion.boleto_id->boleto",
+      "source": "cancelacion",
+      "target": "boleto",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "boleto_id → boleto_id",
+      "data": {
+        "column": "boleto_id"
+      }
+    },
+    {
+      "id": "carrito_reservacion.cliente_id->cliente",
+      "source": "carrito_reservacion",
+      "target": "cliente",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "cliente_id → cliente_id",
+      "data": {
+        "column": "cliente_id"
+      }
+    },
+    {
+      "id": "ciudad.estado_id->estado",
+      "source": "ciudad",
+      "target": "estado",
+      "animated": false,
+      "style": {
+        "stroke": "#2dd4bf",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "estado_id → estado_id",
+      "data": {
+        "column": "estado_id"
+      }
+    },
+    {
+      "id": "conductor.empleado_id->empleado",
+      "source": "conductor",
+      "target": "empleado",
+      "animated": false,
+      "style": {
+        "stroke": "#a78bfa",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "empleado_id → empleado_id",
+      "data": {
+        "column": "empleado_id"
+      }
+    },
+    {
+      "id": "conductor.empleado_id->empleado",
+      "source": "conductor",
+      "target": "empleado",
+      "animated": false,
+      "style": {
+        "stroke": "#a78bfa",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "empleado_id → empleado_id",
+      "data": {
+        "column": "empleado_id"
+      }
+    },
+    {
+      "id": "conductor.tipo_empleado->empleado",
+      "source": "conductor",
+      "target": "empleado",
+      "animated": false,
+      "style": {
+        "stroke": "#a78bfa",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "tipo_empleado → tipo_empleado",
+      "data": {
+        "column": "tipo_empleado"
+      }
+    },
+    {
+      "id": "contribuyente.cuenta_id->cuenta",
+      "source": "contribuyente",
+      "target": "cuenta",
+      "animated": false,
+      "style": {
+        "stroke": "#f472b6",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "cuenta_id → cuenta_id",
+      "data": {
+        "column": "cuenta_id"
+      }
+    },
+    {
+      "id": "corrida.autobus_id->autobus",
+      "source": "corrida",
+      "target": "autobus",
+      "animated": false,
+      "style": {
+        "stroke": "#60a5fa",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "autobus_id → autobus_id",
+      "data": {
+        "column": "autobus_id"
+      }
+    },
+    {
+      "id": "corrida.ruta_id->ruta",
+      "source": "corrida",
+      "target": "ruta",
+      "animated": false,
+      "style": {
+        "stroke": "#60a5fa",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "ruta_id → ruta_id",
+      "data": {
+        "column": "ruta_id"
+      }
+    },
+    {
+      "id": "corrida_conductor.corrida_id->corrida",
+      "source": "corrida_conductor",
+      "target": "corrida",
+      "animated": false,
+      "style": {
+        "stroke": "#a78bfa",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "corrida_id → corrida_id",
+      "data": {
+        "column": "corrida_id"
+      }
+    },
+    {
+      "id": "corrida_conductor.empleado_id->conductor",
+      "source": "corrida_conductor",
+      "target": "conductor",
+      "animated": false,
+      "style": {
+        "stroke": "#a78bfa",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "empleado_id → empleado_id",
+      "data": {
+        "column": "empleado_id"
+      }
+    },
+    {
+      "id": "cuenta.cliente_id->cliente",
+      "source": "cuenta",
+      "target": "cliente",
+      "animated": false,
+      "style": {
+        "stroke": "#34d399",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "cliente_id → cliente_id",
+      "data": {
+        "column": "cliente_id"
+      }
+    },
+    {
+      "id": "detalle_carrito.reservacion_id->carrito_reservacion",
+      "source": "detalle_carrito",
+      "target": "carrito_reservacion",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "reservacion_id → reservacion_id",
+      "data": {
+        "column": "reservacion_id"
+      }
+    },
+    {
+      "id": "detalle_carrito.tarifa_id->tarifa",
+      "source": "detalle_carrito",
+      "target": "tarifa",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "tarifa_id → tarifa_id",
+      "data": {
+        "column": "tarifa_id"
+      }
+    },
+    {
+      "id": "detalle_carrito.tipo_tarifa_id->tipo_tarifa",
+      "source": "detalle_carrito",
+      "target": "tipo_tarifa",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "tipo_tarifa_id → tipo_tarifa_id",
+      "data": {
+        "column": "tipo_tarifa_id"
+      }
+    },
+    {
+      "id": "detalle_carrito.categoria_id->categoria_pasajero",
+      "source": "detalle_carrito",
+      "target": "categoria_pasajero",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "categoria_id → categoria_id",
+      "data": {
+        "column": "categoria_id"
+      }
+    },
+    {
+      "id": "detalle_disponibilidad.detalle_id->detalle_carrito",
+      "source": "detalle_disponibilidad",
+      "target": "detalle_carrito",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "detalle_id → detalle_id",
+      "data": {
+        "column": "detalle_id"
+      }
+    },
+    {
+      "id": "detalle_disponibilidad.disponibilidad_id->disponibilidad",
+      "source": "detalle_disponibilidad",
+      "target": "disponibilidad",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "disponibilidad_id → disponibilidad_id",
+      "data": {
+        "column": "disponibilidad_id"
+      }
+    },
+    {
+      "id": "detalle_saldo_max.cancelacion_id->cancelacion",
+      "source": "detalle_saldo_max",
+      "target": "cancelacion",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "cancelacion_id → cancelacion_id",
+      "data": {
+        "column": "cancelacion_id"
+      }
+    },
+    {
+      "id": "detalle_saldo_max.saldo_max_id->saldo_max",
+      "source": "detalle_saldo_max",
+      "target": "saldo_max",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "saldo_max_id → saldo_max_id",
+      "data": {
+        "column": "saldo_max_id"
+      }
+    },
+    {
+      "id": "detalle_saldo_max.pago_id->pago",
+      "source": "detalle_saldo_max",
+      "target": "pago",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "pago_id → pago_id",
+      "data": {
+        "column": "pago_id"
+      }
+    },
+    {
+      "id": "disponibilidad.asiento_id->asiento",
+      "source": "disponibilidad",
+      "target": "asiento",
+      "animated": false,
+      "style": {
+        "stroke": "#60a5fa",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "asiento_id → asiento_id",
+      "data": {
+        "column": "asiento_id"
+      }
+    },
+    {
+      "id": "disponibilidad.tramo_id->tramo",
+      "source": "disponibilidad",
+      "target": "tramo",
+      "animated": false,
+      "style": {
+        "stroke": "#60a5fa",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "tramo_id → tramo_id",
+      "data": {
+        "column": "tramo_id"
+      }
+    },
+    {
+      "id": "empleado.terminal_id->terminal",
+      "source": "empleado",
+      "target": "terminal",
+      "animated": false,
+      "style": {
+        "stroke": "#a78bfa",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "terminal_id → terminal_id",
+      "data": {
+        "column": "terminal_id"
+      }
+    },
+    {
+      "id": "factura.contribuyente_id->contribuyente",
+      "source": "factura",
+      "target": "contribuyente",
+      "animated": false,
+      "style": {
+        "stroke": "#f472b6",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "contribuyente_id → contribuyente_id",
+      "data": {
+        "column": "contribuyente_id"
+      }
+    },
+    {
+      "id": "marca_amenidad.marca_id->marca",
+      "source": "marca_amenidad",
+      "target": "marca",
+      "animated": false,
+      "style": {
+        "stroke": "#60a5fa",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "marca_id → marca_id",
+      "data": {
+        "column": "marca_id"
+      }
+    },
+    {
+      "id": "marca_amenidad.amenidad_id->amenidad",
+      "source": "marca_amenidad",
+      "target": "amenidad",
+      "animated": false,
+      "style": {
+        "stroke": "#60a5fa",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "amenidad_id → amenidad_id",
+      "data": {
+        "column": "amenidad_id"
+      }
+    },
+    {
+      "id": "pago.reservacion_id->carrito_reservacion",
+      "source": "pago",
+      "target": "carrito_reservacion",
+      "animated": false,
+      "style": {
+        "stroke": "#fb923c",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "reservacion_id → reservacion_id",
+      "data": {
+        "column": "reservacion_id"
+      }
+    },
+    {
+      "id": "saldo_max.cuenta_id->cuenta",
+      "source": "saldo_max",
+      "target": "cuenta",
+      "animated": false,
+      "style": {
+        "stroke": "#34d399",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "cuenta_id → cuenta_id",
+      "data": {
+        "column": "cuenta_id"
+      }
+    },
+    {
+      "id": "tarifa.terminal_origen_id->terminal",
+      "source": "tarifa",
+      "target": "terminal",
+      "animated": false,
+      "style": {
+        "stroke": "#fbbf24",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "terminal_origen_id → terminal_id",
+      "data": {
+        "column": "terminal_origen_id"
+      }
+    },
+    {
+      "id": "tarifa.terminal_destino_id->terminal",
+      "source": "tarifa",
+      "target": "terminal",
+      "animated": false,
+      "style": {
+        "stroke": "#fbbf24",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "terminal_destino_id → terminal_id",
+      "data": {
+        "column": "terminal_destino_id"
+      }
+    },
+    {
+      "id": "tarifa.marca_id->marca",
+      "source": "tarifa",
+      "target": "marca",
+      "animated": false,
+      "style": {
+        "stroke": "#fbbf24",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "marca_id → marca_id",
+      "data": {
+        "column": "marca_id"
+      }
+    },
+    {
+      "id": "terminal.ciudad_id->ciudad",
+      "source": "terminal",
+      "target": "ciudad",
+      "animated": false,
+      "style": {
+        "stroke": "#2dd4bf",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "ciudad_id → ciudad_id",
+      "data": {
+        "column": "ciudad_id"
+      }
+    },
+    {
+      "id": "tramo.ruta_id->ruta",
+      "source": "tramo",
+      "target": "ruta",
+      "animated": false,
+      "style": {
+        "stroke": "#2dd4bf",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "ruta_id → ruta_id",
+      "data": {
+        "column": "ruta_id"
+      }
+    },
+    {
+      "id": "tramo.terminal_origen_id->terminal",
+      "source": "tramo",
+      "target": "terminal",
+      "animated": false,
+      "style": {
+        "stroke": "#2dd4bf",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "terminal_origen_id → terminal_id",
+      "data": {
+        "column": "terminal_origen_id"
+      }
+    },
+    {
+      "id": "tramo.terminal_destino_id->terminal",
+      "source": "tramo",
+      "target": "terminal",
+      "animated": false,
+      "style": {
+        "stroke": "#2dd4bf",
+        "strokeWidth": 1.6,
+        "opacity": 0.65
+      },
+      "label": "terminal_destino_id → terminal_id",
+      "data": {
+        "column": "terminal_destino_id"
+      }
+    }
+  ]
+}
