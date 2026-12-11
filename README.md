@@ -14,11 +14,14 @@ API REST, consola web con diagrama entidad-relación interactivo y administraci�
 |---|---|---|
 | 1 | [Estado del proyecto](#estado-del-proyecto) | Qué está verificado y qué queda fuera de alcance |
 | 2 | [Inicio rápido](#inicio-rápido) | Comandos para levantar la base, la API y las pruebas |
-| 3 | [Arquitectura](#arquitectura) | Diagrama de componentes y stack técnico |
-| 4 | [Los 7 módulos](#los-7-módulos) | Tablas por dominio funcional |
-| 5 | [API REST (resumen)](#api-rest-resumen) | Endpoints principales |
-| 6 | [Documentación](#documentación) | Índice completo de la documentación |
-| 7 | [Nota sobre el alcance](#nota-sobre-el-alcance) | Limitaciones y avisos |
+| 3 | [Docker: cómo usarlo](#docker-cómo-usarlo) | Comandos del contenedor, volumen y límites |
+| 4 | [Despliegue](#despliegue) | Local, otro equipo y checklist de producción |
+| 5 | [Credenciales](#credenciales) | Usuarios y contraseñas del entorno local |
+| 6 | [Arquitectura](#arquitectura) | Diagrama de componentes y stack técnico |
+| 7 | [Los 7 módulos](#los-7-módulos) | Tablas por dominio funcional |
+| 8 | [API REST (resumen)](#api-rest-resumen) | Endpoints principales |
+| 9 | [Documentación](#documentación) | Índice completo de la documentación |
+| 10 | [Nota sobre el alcance](#nota-sobre-el-alcance) | Limitaciones y avisos |
 
 **Enlaces directos:** [Consola web](http://127.0.0.1:8090/app/) ·
 [Swagger](http://127.0.0.1:8090/docs) · [Portal de documentación](http://127.0.0.1:8095/) ·
@@ -73,7 +76,179 @@ Abrir la administración gráfica:
 ./scripts/open-dbeaver.sh      # conexión "ADO-FINAL LOCAL" ya registrada
 ```
 
-Credenciales en `~/.config/ado/ado.env` (permisos `600`, fuera del repositorio).
+Credenciales locales: ver [Credenciales](#credenciales).
+
+---
+
+## Docker: cómo usarlo
+
+El contenedor se define en `docker-compose.yml` (imagen oficial `postgres:18`, puerto
+`127.0.0.1:5435`, volumen `ado_pgdata`, healthcheck con `pg_isready`).
+
+### Ciclo de vida
+
+```bash
+# Levantar (crea red, volumen y contenedor)
+docker compose --env-file ~/.config/ado/ado.env up -d
+
+# Estado y salud
+docker compose ps
+docker inspect -f '{{.State.Health.Status}}' ado-postgres
+
+# Logs en vivo
+docker compose logs -f postgres
+
+# Entrar a psql dentro del contenedor
+docker compose exec postgres psql -U ado_admin -d ado_final
+
+# Detener conservando los datos
+docker compose stop
+
+# Apagar y eliminar contenedor + red (el volumen se conserva)
+docker compose down
+```
+
+> **Destructivo:** `docker compose down -v` elimina el volumen `ado_pgdata` y con él **todos los
+datos**. Úsalo solo después de un respaldo verificado (`./scripts/backup-database.sh`).
+
+### Qué configura el compose
+
+| Aspecto | Valor |
+|---|---|
+| Imagen | `postgres:18` (versión fija) |
+| Contenedor | `ado-postgres` |
+| Puerto | `127.0.0.1:5435 → 5432` (solo loopback) |
+| Volumen | `ado_pgdata → /var/lib/postgresql` (PG18 usa `PGDATA=/var/lib/postgresql/18/docker`) |
+| Bases | `ado_final` y `ado_final_test` (creadas por `database/init/`) |
+| Extensiones | `btree_gist`, `pg_stat_statements` |
+| Zona horaria | `America/Mexico_City` |
+| Memoria | `shared_buffers=256MB`, `work_mem=16MB`, `shm_size=256mb` |
+
+### Cambiar el puerto
+
+El puerto 5433 puede estar ocupado por otro proyecto. Edita `~/.config/ado/ado.env`:
+
+```bash
+ADO_DB_PORT=5436
+```
+
+y vuelve a levantar: `./scripts/start-database.sh`.
+
+### Recrear el entorno desde cero
+
+```bash
+./scripts/backup-database.sh          # 1. respaldo
+./scripts/stop-database.sh            # 2. detener
+docker volume rm ado_pgdata           # 3. borrar datos (irreversible)
+./scripts/setup-local.sh              # 4. contenedor limpio
+./scripts/load_database.sh ado_final  # 5. esquema + datos (≈2 min)
+./scripts/migrate.sh
+```
+
+---
+
+## Despliegue
+
+### 1. En este equipo (local)
+
+Ya está desplegado. Para reproducirlo desde cero: [Inicio rápido](#inicio-rápido).
+Servicios activos:
+
+| Servicio | URL |
+|---|---|
+| PostgreSQL | `127.0.0.1:5435` |
+| API + consola | `http://127.0.0.1:8090/app/` |
+| Swagger | `http://127.0.0.1:8090/docs` |
+| Portal de documentación | `http://127.0.0.1:8095/` |
+
+### 2. En otro equipo Linux
+
+```bash
+git clone https://github.com/bryan44b/ADO-FINAL.git
+cd ADO-FINAL
+./scripts/setup-local.sh          # genera ~/.config/ado/ado.env y levanta PostgreSQL
+./scripts/load_database.sh ado_final
+./scripts/migrate.sh
+./scripts/setup-security.sh
+
+cd backend && npm ci && npm run build
+cd ../frontend && npm ci && npm run build    # genera backend/web
+cd ../backend && npm start                    # API en 127.0.0.1:8090
+```
+
+Para dejarlo como servicio del sistema (`~/.config/systemd/user/ado-api.service`):
+
+```ini
+[Unit]
+Description=ADO-FINAL API
+After=network.target docker.service
+
+[Service]
+WorkingDirectory=%h/Projects/ADO-FINAL/backend
+EnvironmentFile=%h/.config/ado/ado.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node dist/server.js
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now ado-api
+```
+
+### 3. Checklist antes de exponerlo fuera de `127.0.0.1`
+
+1. **Contraseñas nuevas** por entorno (nunca las de este README).
+2. `ssl=on` en PostgreSQL y `hostssl` en `pg_hba.conf`.
+3. Superusuario deshabilitado; la API usa un rol con `LOGIN` y solo DML.
+4. Reverse proxy con TLS para la API (Caddy/Nginx) y `ADO_API_KEY` o JWT.
+5. Respaldos cifrados y fuera del host; probar la restauración.
+6. Monitoreo de `pg_stat_activity`, bloqueos y espacio.
+
+Detalle en [`docs/06-installation/PRODUCTION_SECRETS.md`](docs/06-installation/PRODUCTION_SECRETS.md)
+y [`docs/10-security/SECURITY_ARCHITECTURE.md`](docs/10-security/SECURITY_ARCHITECTURE.md).
+**No existe un entorno de producción en este proyecto**; estas credenciales son solo locales.
+
+---
+
+## Credenciales
+
+> 🔐 **Las contraseñas no se versionan.** Se generan al ejecutar `./scripts/setup-local.sh` y
+> viven en `~/.config/ado/ado.env` (permisos `600`, fuera de Git). Cada instalación tiene las
+> suyas. La base escucha únicamente en `127.0.0.1:5435` con datos sintéticos.
+
+| Conexión DBeaver | Usuario | Contraseña | Permisos |
+|---|---|---|---|
+| **ADO-FINAL LOCAL** | `ado_admin` | `••••••••` (no versionada) | Administración (DDL y DML) |
+| **ADO-FINAL READONLY** | `ado_readonly` | `••••••••` (no versionada) | Solo `SELECT` |
+
+**Parámetros de conexión (ambas):**
+
+| Campo | Valor |
+|---|---|
+| Host | `127.0.0.1` |
+| Puerto | `5435` |
+| Base de datos | `ado_final` |
+| Esquema | `public` |
+| SSL | desactivado (loopback) |
+| URL JDBC | `jdbc:postgresql://127.0.0.1:5435/ado_final` |
+
+### Cómo obtenerlas y rotarlas
+
+```bash
+# Ver las contraseñas de esta instalación
+grep -E 'POSTGRES_PASSWORD|ADO_READONLY_PASSWORD' ~/.config/ado/ado.env
+
+# Rotar el rol de lectura: cambia el rol y luego el archivo de entorno
+psql -h 127.0.0.1 -p 5435 -U ado_admin -d ado_final \
+  -c "ALTER ROLE ado_readonly PASSWORD 'nueva_contraseña';"
+# edita ADO_READONLY_PASSWORD en ~/.config/ado/ado.env con el mismo valor
+```
+
+DBeaver pedirá la contraseña una vez; si marcas *Save Password* la guarda cifrada en su workspace.
 
 ---
 
