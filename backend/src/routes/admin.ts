@@ -1,12 +1,15 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
 import { readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { query, one } from "../db.js";
 import { HttpError } from "../errors.js";
 import { config } from "../config.js";
 
 const int = z.coerce.number().int().positive();
+// src/routes y dist/routes quedan a la misma profundidad: ../../public
+const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "public");
 
 export default async function adminRoutes(app: FastifyInstance) {
   app.get("/api/meta", async () => {
@@ -38,7 +41,7 @@ export default async function adminRoutes(app: FastifyInstance) {
   });
 
   app.get("/api/meta/schema", async (_req, reply) => {
-    const file = join(process.cwd(), "public", "erd.json");
+    const file = join(PUBLIC_DIR, "erd.json");
     if (!existsSync(file)) throw new HttpError(503, "ERD_NO_GENERADO", "Ejecuta database/scripts/generate_erd.mjs");
     reply.type("application/json");
     return readFileSync(file, "utf8");

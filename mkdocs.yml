@@ -105,6 +105,7 @@ nav:
       - 011 Pruebas ROLLBACK: 14-adr/ADR-011-ROLLBACK-TESTING.md
       - 012 DBeaver: 14-adr/ADR-012-DBEAVER-LOCAL.md
   - Trazabilidad: 15-traceability/TRACEABILITY_MATRIX.md
+  - Evidencia: 16-evidence/README.md
   - Estado del proyecto: PROJECT_STATE.md
   - Changelog: CHANGELOG.md
   - Glosario: GLOSSARY.md

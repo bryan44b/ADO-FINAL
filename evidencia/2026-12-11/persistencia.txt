@@ -1,0 +1,13 @@
+# Evidencia · reinicio del servicio
+2026-12-11T04:43:42-06:00
+
+## Antes del reinicio
+boletos=4181
+clientes=2000
+
+## docker restart ado-postgres
+health=healthy
+
+## Después del reinicio
+boletos=4181
+clientes=2000

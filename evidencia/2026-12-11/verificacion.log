@@ -1,0 +1,69 @@
+psql:/home/tramas/Projects/ADO-FINAL/99_verificacion.sql:12: NOTICE:  schema "pg_temp" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE VIEW
+CREATE VIEW
+INSERT 0 53
+=== 99_verificacion.sql: reglas entre tablas (deben ser 0) ===
+ #  |                                        Regla                                        | Violaciones | Resultado 
+----+-------------------------------------------------------------------------------------+-------------+-----------
+  1 | corrida: salida fuera de 2026-12-14..2027-02-28                                     |           0 | OK
+  2 | corrida: programada con salida anterior al corte                                    |           0 | OK
+  3 | corrida: finalizada/en_ruta con salida posterior al corte                           |           0 | OK
+  4 | corrida: abordando fuera de la ventana de abordaje (corte -30 min .. corte +30 min) |           0 | OK
+  5 | corrida: finalizada cuya llegada es posterior al corte                              |           0 | OK
+  6 | corrida: en_ruta cuya llegada ya ocurrio al corte                                   |           0 | OK
+  7 | autobus: corridas activas traslapadas (duracion segun tramo)                        |           0 | OK
+  8 | corrida iniciada/finalizada sin conductor titular                                   |           0 | OK
+  9 | conductor: licencia vencida en la fecha de la corrida                               |           0 | OK
+ 10 | conductor: asignado a corridas activas traslapadas                                  |           0 | OK
+ 11 | categoria_pasajero: cupo_por_corrida excedido                                       |           0 | OK
+ 12 | tarifa: sub-tramo mas caro que la ruta completa                                     |           0 | OK
+ 13 | tarifa: asimetria ida/vuelta mayor a 1.5x                                           |           0 | OK
+ 14 | carrito: fecha_creacion fuera de la ventana de 90 dias previa al corte              |           0 | OK
+ 15 | carrito: expirado con detalles en pendiente                                         |           0 | OK
+ 16 | carrito: pendiente que ya habia expirado al corte                                   |           0 | OK
+ 17 | carrito: total <> suma de detalles vigentes (excluye cambiados)                     |           0 | OK
+ 18 | carrito pagado: pagos aprobados/reembolsados <> total                               |           0 | OK
+ 19 | pago: fecha fuera de la vigencia del carrito                                        |           0 | OK
+ 20 | boleto: emitido en carrito no pagado y no cancelado por completo                    |           0 | OK
+ 21 | boleto vigente/usado sin disponibilidad vendida                                     |           0 | OK
+ 22 | disponibilidad vendida sin boleto vigente/usado                                     |           0 | OK
+ 23 | asiento-tramo vendido a mas de un boleto activo                                     |           0 | OK
+ 24 | boleto usado en corrida no iniciada                                                 |           0 | OK
+ 25 | boleto vigente en corrida finalizada                                                |           0 | OK
+ 26 | boleto vigente/usado en corrida cancelada                                           |           0 | OK
+ 27 | boleto: reemplazado por cambio sin estado cambiado                                  |           0 | OK
+ 28 | carrito creado despues de la salida de su corrida                                   |           0 | OK
+ 29 | detalle con seguro = TRUE sin costo                                                 |           0 | OK
+ 30 | boleto cancelado sin registro de cancelacion                                        |           0 | OK
+ 31 | cancelacion de boleto que no esta cancelado                                         |           0 | OK
+ 32 | cancelacion posterior al corte                                                      |           0 | OK
+ 33 | cancelacion: reembolso mayor al precio pagado                                       |           0 | OK
+ 34 | factura: folios distintos de FAC-000001..FAC-002000                                 |           0 | OK
+ 35 | factura huerfana (sin boletos)                                                      |           0 | OK
+ 36 | factura cancelada con boletos vigentes/usados                                       |           0 | OK
+ 37 | factura vigente sin uuid_sat                                                        |           0 | OK
+ 38 | factura: RFC distinto al del contribuyente                                          |           0 | OK
+ 39 | factura: boletos de un cliente distinto al del contribuyente                        |           0 | OK
+ 40 | factura: total <> suma de precios de sus boletos                                    |           0 | OK
+ 41 | factura emitida antes del primer pago                                               |           0 | OK
+ 42 | cancelacion abonada sin movimiento abono por el mismo monto                         |           0 | OK
+ 43 | abono ligado a cancelacion no abonada                                               |           0 | OK
+ 44 | pago saldo_max aprobado sin cargo por el mismo monto                                |           0 | OK
+ 45 | cargo ligado a pago que no es saldo_max                                             |           0 | OK
+ 46 | cargo/abono en monedero de otro cliente                                             |           0 | OK
+ 47 | saldo_max: saldo inicial implicito negativo (saldo - abonos + cargos < 0)           |           0 | OK
+ 48 | saldo_max: monedero vencido al corte                                                |           0 | OK
+ 49 | terminal con rutas sin personal asignado                                            |           0 | OK
+ 50 | no existen empleados mecanicos                                                      |           0 | OK
+ 51 | empleado conductor sin registro en conductor                                        |           0 | OK
+ 52 | contribuyente principal con correo distinto al del cliente                          |           0 | OK
+ 53 | triggers definidos por el usuario en public                                         |           0 | OK
+(53 rows)
+
+psql:/home/tramas/Projects/ADO-FINAL/99_verificacion.sql:239: NOTICE:  99_verificacion.sql: 53 de 53 reglas OK (0 violaciones)
+DO
+DROP VIEW
+DROP VIEW
+DROP TABLE

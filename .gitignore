@@ -14,6 +14,8 @@ node_modules/
 dist/
 build/
 *.log
+# La evidencia versionada sí incluye sus logs
+!evidencia/*/*.log
 coverage/
 
 # Editores / SO

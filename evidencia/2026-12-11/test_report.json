@@ -1,0 +1,5213 @@
+{
+  "generated_at": "2026-12-11T11:52:05.401Z",
+  "base_url": "http://127.0.0.1:8091",
+  "resumen": {
+    "total": 23,
+    "pass": 23,
+    "fail": 0,
+    "blocked": 0,
+    "tasa": "100%"
+  },
+  "resultados": [
+    {
+      "id": "TC-001",
+      "module": "API",
+      "scenario": "Healthcheck responde 200 y base arriba",
+      "input": "GET /api/health",
+      "expected": "200 + validación",
+      "obtained": {
+        "status": 200,
+        "body": {
+          "status": "ok",
+          "db": "up",
+          "postgres": "18.7 (Debian 18.7-1.pgdg13+5)",
+          "timestamp": "2026-12-11T11:52:01.128Z"
+        }
+      },
+      "sqlstate": null,
+      "ms": 37.01,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-002",
+      "module": "Catálogo",
+      "scenario": "Listado de terminales con jerarquía estado/ciudad",
+      "input": "GET /api/terminales",
+      "expected": "200 + validación",
+      "obtained": {
+        "status": 200,
+        "body": {
+          "total": 394,
+          "data": [
+            {
+              "terminal_id": 181,
+              "nombre": "Calkiní",
+              "direccion": "Terminal ADO Calkiní, Zona Centro, Calkiní, Campeche.",
+              "ciudad_id": 1,
+              "ciudad": "Calkiní",
+              "estado_id": 1,
+              "estado": "Campeche",
+              "codigo_estado": "CAMP"
+            },
+            {
+              "terminal_id": 22,
+              "nombre": "Campeche",
+              "direccion": "Av. Patricio Trueba de Regil No. 237, Col. Tepeyac, C.P. 24097, Campeche, Camp.",
+              "ciudad_id": 2,
+              "ciudad": "Campeche",
+              "estado_id": 1,
+              "estado": "Campeche",
+              "codigo_estado": "CAMP"
+            },
+            {
+              "terminal_id": 23,
+              "nombre": "Campeche Alterna Galerías",
+              "direccion": "Av. Pedro Sáinz de Baranda No. 139, Área Ah Kim Pech, C.P. 24014, Campeche, Camp.",
+              "ciudad_id": 2,
+              "ciudad": "Campeche",
+              "estado_id": 1,
+              "estado": "Campeche",
+              "codigo_estado": "CAMP"
+            },
+            {
+              "terminal_id": 182,
+              "nombre": "Champotón",
+              "direccion": "Terminal ADO Champotón, Zona Centro, Champotón, Campeche.",
+              "ciudad_id": 3,
+              "ciudad": "Champotón",
+              "estado_id": 1,
+              "estado": "Campeche",
+              "codigo_estado": "CAMP"
+            },
+            {
+              "terminal_id": 24,
+              "nombre": "Ciudad del Carmen",
+              "direccion": "Calle Francisco I. Madero, C.P. 24190, Ciudad del Carmen, Camp.",
+              "ciudad_id": 4,
+              "ciudad": "Ciudad del Carmen",
+              "estado_id": 1,
+              "estado": "Campeche",
+              "codigo_estado": "CAMP"
+            },
+            {
+              "terminal_id": 25,
+              "nombre": "Plaza Isla de Tris",
+              "direccion": "Carretera Carmen-Puerto Real No. 15 A, Isla de Tris, C.P. 24155, Ciudad del Carmen, Camp.",
+              "ciudad_id": 4,
+              "ciudad": "Ciudad del Carmen",
+              "estado_id": 1,
+              "estado": "Campeche",
+              "codigo_estado": "CAMP"
+            },
+            {
+              "terminal_id": 26,
+              "nombre": "Puente Puntilla, Camp.",
+              "direccion": "Av. 10 de Julio, Col. Puntilla entre Calle 15 y 28, C.P. 24139, Ciudad del Carmen, Camp.",
+              "ciudad_id": 4,
+              "ciudad": "Ciudad del Carmen",
+              "estado_id": 1,
+              "estado": "Campeche",
+              "codigo_estado": "CAMP"
+            },
+            {
+              "terminal_id": 27,
+              "nombre": "Escárcega",
+              "direccion": "Av. Justo Sierra Méndez s/n, Col. Centro, C.P. 24350, Escárcega, Camp.",
+              "ciudad_id": 5,
+              "ciudad": "Escárcega",
+              "estado_id": 1,
+              "estado": "Campeche",
+              "codigo_estado": "CAMP"
+            },
+            {
+              "terminal_id": 28,
+              "nombre": "Escárcega Intermedio",
+              "direccion": "Carretera Costera del Golfo esq. Av. Héctor Pérez Martínez, Escárcega, Camp.",
+              "ciudad_id": 5,
+              "ciudad": "Escárcega",
+              "estado_id": 1,
+              "estado": "Campeche",
+              "codigo_estado": "CAMP"
+            },
+            {
+              "terminal_id": 183,
+              "nombre": "Hecelchakán",
+              "direccion": "Terminal ADO Hecelchakán, Zona Centro, Hecelchakán, Campeche.",
+              "ciudad_id": 6,
+              "ciudad": "Hecelchakán",
+              "estado_id": 1,
+              "estado": "Campeche",
+              "codigo_estado": "CAMP"
+            },
+            {
+              "terminal_id": 184,
+              "nombre": "Sabancuy",
+              "direccion": "Terminal ADO Sabancuy, Zona Centro, Sabancuy, Campeche.",
+              "ciudad_id": 7,
+              "ciudad": "Sabancuy",
+              "estado_id": 1,
+              "estado": "Campeche",
+              "codigo_estado": "CAMP"
+            },
+            {
+              "terminal_id": 185,
+              "nombre": "Xpujil",
+              "direccion": "Terminal ADO Xpujil, Zona Centro, Xpujil, Campeche.",
+              "ciudad_id": 8,
+              "ciudad": "Xpujil",
+              "estado_id": 1,
+              "estado": "Campeche",
+              "codigo_estado": "CAMP"
+            },
+            {
+              "terminal_id": 186,
+              "nombre": "Arriaga",
+              "direccion": "Terminal ADO Arriaga, Zona Centro, Arriaga, Chiapas.",
+              "ciudad_id": 9,
+              "ciudad": "Arriaga",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 34,
+              "nombre": "Aeropuerto Ángel Albino Corzo",
+              "direccion": "Carretera Vergel-Aeropuerto Km 12.48, Chiapa de Corzo, Chis.",
+              "ciudad_id": 10,
+              "ciudad": "Chiapa de Corzo",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 33,
+              "nombre": "Chiapa de Corzo",
+              "direccion": "Calle Coronel Urbina s/n, Centro, Chiapa de Corzo, Chis.",
+              "ciudad_id": 10,
+              "ciudad": "Chiapa de Corzo",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 187,
+              "nombre": "Cintalapa",
+              "direccion": "Terminal ADO Cintalapa, Zona Centro, Cintalapa, Chiapas.",
+              "ciudad_id": 11,
+              "ciudad": "Cintalapa",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 188,
+              "nombre": "Ciudad Cuauhtémoc",
+              "direccion": "Terminal ADO Ciudad Cuauhtémoc, Zona Centro, Ciudad Cuauhtémoc, Chiapas.",
+              "ciudad_id": 12,
+              "ciudad": "Ciudad Cuauhtémoc",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 189,
+              "nombre": "Comitán de Domínguez",
+              "direccion": "Terminal ADO Comitán de Domínguez, Zona Centro, Comitán de Domínguez, Chiapas.",
+              "ciudad_id": 13,
+              "ciudad": "Comitán de Domínguez",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 190,
+              "nombre": "Escuintla",
+              "direccion": "Terminal ADO Escuintla, Zona Centro, Escuintla, Chiapas.",
+              "ciudad_id": 14,
+              "ciudad": "Escuintla",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 41,
+              "nombre": "Frontera Comalapa",
+              "direccion": "Av. Central Norte s/n, Centro, Frontera Comalapa, Chis.",
+              "ciudad_id": 15,
+              "ciudad": "Frontera Comalapa",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 191,
+              "nombre": "Huixtla",
+              "direccion": "Terminal ADO Huixtla, Zona Centro, Huixtla, Chiapas.",
+              "ciudad_id": 16,
+              "ciudad": "Huixtla",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 192,
+              "nombre": "La Herradura",
+              "direccion": "Terminal ADO La Herradura, Zona Centro, La Herradura, Chiapas.",
+              "ciudad_id": 17,
+              "ciudad": "La Herradura",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 193,
+              "nombre": "Mapastepec",
+              "direccion": "Terminal ADO Mapastepec, Zona Centro, Mapastepec, Chiapas.",
+              "ciudad_id": 18,
+              "ciudad": "Mapastepec",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 194,
+              "nombre": "Motozintla",
+              "direccion": "Terminal ADO Motozintla, Zona Centro, Motozintla, Chiapas.",
+              "ciudad_id": 19,
+              "ciudad": "Motozintla",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 195,
+              "nombre": "Ocosingo",
+              "direccion": "Terminal ADO Ocosingo, Zona Centro, Ocosingo, Chiapas.",
+              "ciudad_id": 20,
+              "ciudad": "Ocosingo",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 39,
+              "nombre": "Palenque",
+              "direccion": "Carretera Catazajá-Rancho Nuevo, Zona Centro, C.P. 29960, Palenque, Chis.",
+              "ciudad_id": 21,
+              "ciudad": "Palenque",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 40,
+              "nombre": "Palenque Centro",
+              "direccion": "Av. Benito Juárez esq. 5 de Mayo, Col. Centro, C.P. 29960, Palenque, Chis.",
+              "ciudad_id": 21,
+              "ciudad": "Palenque",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 196,
+              "nombre": "Pichucalco",
+              "direccion": "Terminal ADO Pichucalco, Zona Centro, Pichucalco, Chiapas.",
+              "ciudad_id": 22,
+              "ciudad": "Pichucalco",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 197,
+              "nombre": "Pijijiapan",
+              "direccion": "Terminal ADO Pijijiapan, Zona Centro, Pijijiapan, Chiapas.",
+              "ciudad_id": 23,
+              "ciudad": "Pijijiapan",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 198,
+              "nombre": "Raudales Malpaso",
+              "direccion": "Terminal ADO Raudales Malpaso, Zona Centro, Raudales Malpaso, Chiapas.",
+              "ciudad_id": 24,
+              "ciudad": "Raudales Malpaso",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 35,
+              "nombre": "San Cristóbal de las Casas",
+              "direccion": "Av. Insurgentes No. 66, Barrio Santa Lucía, C.P. 29250, San Cristóbal de las Casas, Chis.",
+              "ciudad_id": 25,
+              "ciudad": "San Cristóbal de las Casas",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 36,
+              "nombre": "Tapachula ADO",
+              "direccion": "Calle Los Naranjos No. 45, Col. Centro, C.P. 30830, Tapachula de Córdova y Ordóñez, Chis.",
+              "ciudad_id": 26,
+              "ciudad": "Tapachula de Córdova y Ordóñez",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 37,
+              "nombre": "Tapachula Cristóbal Colón",
+              "direccion": "Los Naranjos, Col. Centro, C.P. 30830, Tapachula de Córdova y Ordóñez, Chis.",
+              "ciudad_id": 26,
+              "ciudad": "Tapachula de Córdova y Ordóñez",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 38,
+              "nombre": "Tapachula Rápidos del Sur",
+              "direccion": "Calle Poniente 63, Los Naranjos, Col. Centro, C.P. 30830, Tapachula, Chis.",
+              "ciudad_id": 26,
+              "ciudad": "Tapachula de Córdova y Ordóñez",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 199,
+              "nombre": "Teopisca",
+              "direccion": "Terminal ADO Teopisca, Zona Centro, Teopisca, Chiapas.",
+              "ciudad_id": 27,
+              "ciudad": "Teopisca",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 200,
+              "nombre": "Tonalá",
+              "direccion": "Terminal ADO Tonalá, Zona Centro, Tonalá, Chiapas.",
+              "ciudad_id": 28,
+              "ciudad": "Tonalá",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 32,
+              "nombre": "CRIT Tuxtla",
+              "direccion": "Blvd. Juan Pablo II No. 444, El Retiro, C.P. 29040, Tuxtla Gutiérrez, Chis.",
+              "ciudad_id": 29,
+              "ciudad": "Tuxtla Gutiérrez",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 31,
+              "nombre": "Tuxtla Central del Sur",
+              "direccion": "14 Oriente esq. 12 Sur No. 1268, Col. Maldonado, Tuxtla Gutiérrez, Chis.",
+              "ciudad_id": 29,
+              "ciudad": "Tuxtla Gutiérrez",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 29,
+              "nombre": "Tuxtla Gutiérrez",
+              "direccion": "Av. 5a Norte Poniente esq. Blvd. Antonio Pariente Algarín No. 551, Col. Los Cafetales, Tuxtla Gutiérrez, Chis.",
+              "ciudad_id": 29,
+              "ciudad": "Tuxtla Gutiérrez",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 30,
+              "nombre": "Tuxtla Gutiérrez Cristóbal Colón",
+              "direccion": "9a Sur esquina 4a Poniente Núm. 514, Barrio Los Milagros, Tuxtla Gutiérrez, Chis.",
+              "ciudad_id": 29,
+              "ciudad": "Tuxtla Gutiérrez",
+              "estado_id": 2,
+              "estado": "Chiapas",
+              "codigo_estado": "CHIS"
+            },
+            {
+              "terminal_id": 201,
+              "nombre": "Caseta de Tlalpan",
+              "direccion": "Terminal ADO Caseta de Tlalpan, Zona Centro, Caseta de Tlalpan, Ciudad de México.",
+              "ciudad_id": 30,
+              "ciudad": "Caseta de Tlalpan",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 5,
+              "nombre": "Aeropuerto AICM T1, CDMX",
+              "direccion": "Av. Capitán Carlos León, Terminal 1, Venustiano Carranza, C.P. 15620, Ciudad de México.",
+              "ciudad_id": 31,
+              "ciudad": "Ciudad de México",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 6,
+              "nombre": "Aeropuerto AICM T2, CDMX",
+              "direccion": "Av. Capitán Carlos León, Terminal 2, Venustiano Carranza, C.P. 15620, Ciudad de México.",
+              "ciudad_id": 31,
+              "ciudad": "Ciudad de México",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 7,
+              "nombre": "Aeropuerto Llegadas Int",
+              "direccion": "Av. Capitán Carlos León s/n, Peñón de los Baños, Venustiano Carranza, C.P. 15620, CDMX.",
+              "ciudad_id": 31,
+              "ciudad": "Ciudad de México",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 8,
+              "nombre": "Aeropuerto Llegadas Nal",
+              "direccion": "Fundidora de Monterrey No. 97, C.P. 15520, Venustiano Carranza, Ciudad de México.",
+              "ciudad_id": 31,
+              "ciudad": "Ciudad de México",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 9,
+              "nombre": "Balbuena",
+              "direccion": "Calzada Ignacio Zaragoza No. 205 Local A, Col. Jardín Balbuena, Venustiano Carranza, C.P. 15900, CDMX.",
+              "ciudad_id": 31,
+              "ciudad": "Ciudad de México",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 16,
+              "nombre": "Caseta Vieja CDMX",
+              "direccion": "Calzada Ignacio Zaragoza esq. Guelatao, Iztapalapa, Ciudad de México.",
+              "ciudad_id": 31,
+              "ciudad": "Ciudad de México",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 10,
+              "nombre": "Central México Norte",
+              "direccion": "Eje Central Lázaro Cárdenas No. 271, Col. Magdalena de las Salinas, Gustavo A. Madero, CDMX.",
+              "ciudad_id": 31,
+              "ciudad": "Ciudad de México",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 11,
+              "nombre": "Ejecutiva del Sur",
+              "direccion": "Cerro de Jesús No. 199, Coyoacán, C.P. 04200, Ciudad de México.",
+              "ciudad_id": 31,
+              "ciudad": "Ciudad de México",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 12,
+              "nombre": "México Taxqueña",
+              "direccion": "Av. Taxqueña No. 1320, Col. Campestre Churubusco, Coyoacán, C.P. 04200, CDMX.",
+              "ciudad_id": 31,
+              "ciudad": "Ciudad de México",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 13,
+              "nombre": "Politécnico",
+              "direccion": "Av. Politécnico Nacional No. 4903, Col. Capultitlán, Gustavo A. Madero, C.P. 07370, CDMX.",
+              "ciudad_id": 31,
+              "ciudad": "Ciudad de México",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 14,
+              "nombre": "Reforma Dos Veintidós",
+              "direccion": "Paseo de la Reforma 222, Col. Juárez, Cuauhtémoc, C.P. 06600, Ciudad de México.",
+              "ciudad_id": 31,
+              "ciudad": "Ciudad de México",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 15,
+              "nombre": "Santa Martha Acatitla",
+              "direccion": "Calzada Ignacio Zaragoza No. 2929, C.P. 09510, Iztapalapa, Ciudad de México.",
+              "ciudad_id": 31,
+              "ciudad": "Ciudad de México",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 17,
+              "nombre": "Terrapuerto El Ángel",
+              "direccion": "Calle Río Tíber No. 98, Col. Cuauhtémoc, Cuauhtémoc, C.P. 06500, Ciudad de México.",
+              "ciudad_id": 31,
+              "ciudad": "Ciudad de México",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 202,
+              "nombre": "Cuicuilco",
+              "direccion": "Terminal ADO Cuicuilco, Zona Centro, Cuicuilco, Ciudad de México.",
+              "ciudad_id": 32,
+              "ciudad": "Cuicuilco",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 203,
+              "nombre": "Cárcel de Mujeres",
+              "direccion": "Terminal ADO Cárcel de Mujeres, Zona Centro, Cárcel de Mujeres, Ciudad de México.",
+              "ciudad_id": 33,
+              "ciudad": "Cárcel de Mujeres",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 204,
+              "nombre": "Hotel Antas",
+              "direccion": "Terminal ADO Hotel Antas, Zona Centro, Hotel Antas, Ciudad de México.",
+              "ciudad_id": 34,
+              "ciudad": "Hotel Antas",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 205,
+              "nombre": "Indios Verdes",
+              "direccion": "Terminal ADO Indios Verdes, Zona Centro, Indios Verdes, Ciudad de México.",
+              "ciudad_id": 35,
+              "ciudad": "Indios Verdes",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 206,
+              "nombre": "Marina Nacional",
+              "direccion": "Terminal ADO Marina Nacional, Zona Centro, Marina Nacional, Ciudad de México.",
+              "ciudad_id": 36,
+              "ciudad": "Marina Nacional",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 207,
+              "nombre": "Moctezuma",
+              "direccion": "Terminal ADO Moctezuma, Zona Centro, Moctezuma, Ciudad de México.",
+              "ciudad_id": 37,
+              "ciudad": "Moctezuma",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 1,
+              "nombre": "México TAPO",
+              "direccion": "Calzada Ignacio Zaragoza No. 200, Col. 10 de Mayo, C.P. 15390, Venustiano Carranza, CDMX.",
+              "ciudad_id": 38,
+              "ciudad": "México TAPO",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 2,
+              "nombre": "México TAPO Colón",
+              "direccion": "Calzada Ignacio Zaragoza No. 200, Col. 10 de Mayo, C.P. 15390, Venustiano Carranza, CDMX.",
+              "ciudad_id": 38,
+              "ciudad": "México TAPO",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 3,
+              "nombre": "México TAPO Lujo",
+              "direccion": "Calzada Ignacio Zaragoza No. 200, Col. 10 de Mayo, C.P. 15390, Venustiano Carranza, CDMX.",
+              "ciudad_id": 38,
+              "ciudad": "México TAPO",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 4,
+              "nombre": "México TAPO Texcoco",
+              "direccion": "Calzada Ignacio Zaragoza No. 200, C.P. 15390, Venustiano Carranza, CDMX.",
+              "ciudad_id": 38,
+              "ciudad": "México TAPO",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 208,
+              "nombre": "Patio Santa Fe",
+              "direccion": "Terminal ADO Patio Santa Fe, Zona Centro, Patio Santa Fe, Ciudad de México.",
+              "ciudad_id": 39,
+              "ciudad": "Patio Santa Fe",
+              "estado_id": 3,
+              "estado": "Ciudad de México",
+              "codigo_estado": "CDMX"
+            },
+            {
+              "terminal_id": 228,
+              "nombre": "Chalco de Díaz Covarrubias",
+              "direccion": "Terminal ADO Chalco de Díaz Covarrubias, Zona Centro, Chalco de Díaz Covarrubias, Estado de México.",
+              "ciudad_id": 67,
+              "ciudad": "Chalco de Díaz Covarrubias",
+              "estado_id": 6,
+              "estado": "Estado de México",
+              "codigo_estado": "MEX"
+            },
+            {
+              "terminal_id": 229,
+              "nombre": "Chiconcuac",
+              "direccion": "Terminal ADO Chiconcuac, Zona Centro, Chiconcuac, Estado de México.",
+              "ciudad_id": 68,
+              "ciudad": "Chiconcuac",
+              "estado_id": 6,
+              "estado": "Estado de México",
+              "codigo_estado": "MEX"
+            },
+            {
+              "terminal_id": 230,
+              "nombre": "El Triángulo",
+              "direccion": "Terminal ADO El Triángulo, Zona Centro, El Triángulo, Estado de México.",
+              "ciudad_id": 69,
+              "ciudad": "El Triángulo",
+              "estado_id": 6,
+              "estado": "Estado de México",
+              "codigo_estado": "MEX"
+            },
+            {
+              "terminal_id": 231,
+              "nombre": "Estado de México",
+              "direccion": "Terminal ADO Estado de México, Zona Centro, Estado de México, Estado de México.",
+              "ciudad_id": 70,
+              "ciudad": "Estado de México",
+              "estado_id": 6,
+              "estado": "Estado de México",
+              "codigo_estado": "MEX"
+            },
+            {
+              "terminal_id": 21,
+              "nombre": "Terminal Ixtapaluca",
+              "direccion": "Carretera Federal México-Puebla Km 30, Centro, Ixtapaluca, Estado de México.",
+              "ciudad_id": 71,
+              "ciudad": "Ixtapaluca",
+              "estado_id": 6,
+              "estado": "Estado de México",
+              "codigo_estado": "MEX"
+            },
+            {
+              "terminal_id": 20,
+              "nombre": "Aeropuerto AIFA",
+              "direccion": "Circuito Mexiquense Km 33, Santa Lucía, Zumpango, Estado de México.",
+              "ciudad_id": 72,
+              "ciudad": "Santa Lucía",
+              "estado_id": 6,
+              "estado": "Estado de México",
+              "codigo_estado": "MEX"
+            },
+            {
+              "terminal_id": 19,
+              "nombre": "Texcoco",
+              "direccion": "Av. Benito Juárez Norte No. 237, Col. Centro, C.P. 56100, Texcoco de Mora, Méx.",
+              "ciudad_id": 73,
+              "ciudad": "Texcoco de Mora",
+              "estado_id": 6,
+              "estado": "Estado de México",
+              "codigo_estado": "MEX"
+            },
+            {
+              "terminal_id": 18,
+              "nombre": "Tlalnepantla",
+              "direccion": "Calle Emilio Cárdenas 168, Centro Industrial Tlalnepantla, C.P. 54030, Tlalnepantla, Méx.",
+              "ciudad_id": 74,
+              "ciudad": "Tlalnepantla",
+              "estado_id": 6,
+              "estado": "Estado de México",
+              "codigo_estado": "MEX"
+            },
+            {
+              "terminal_id": 42,
+              "nombre": "Acapulco Costera",
+              "direccion": "Av. Cuauhtémoc No. 1490 esq. Wilfrido Massieu, Fracc. Magallanes, Acapulco de Juárez, Gro.",
+              "ciudad_id": 40,
+              "ciudad": "Acapulco de Juárez",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 45,
+              "nombre": "Acapulco Las Cruces",
+              "direccion": "Blvd. Vicente Guerrero s/n, Col. Las Cruces, Acapulco de Juárez, Gro.",
+              "ciudad_id": 40,
+              "ciudad": "Acapulco de Juárez",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 43,
+              "nombre": "Acapulco Renacimiento",
+              "direccion": "Blvd. Vicente Guerrero No. 675, Col. Ciudad Renacimiento, C.P. 39715, Acapulco de Juárez, Gro.",
+              "ciudad_id": 40,
+              "ciudad": "Acapulco de Juárez",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 44,
+              "nombre": "Acapulco Riviera Diamante",
+              "direccion": "Blvd. de las Naciones No. 34, Fracc. Granjas del Marqués, Acapulco de Juárez, Gro.",
+              "ciudad_id": 40,
+              "ciudad": "Acapulco de Juárez",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 209,
+              "nombre": "Alpoyeca",
+              "direccion": "Terminal ADO Alpoyeca, Zona Centro, Alpoyeca, Guerrero.",
+              "ciudad_id": 41,
+              "ciudad": "Alpoyeca",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 210,
+              "nombre": "Arcelia",
+              "direccion": "Terminal ADO Arcelia, Zona Centro, Arcelia, Guerrero.",
+              "ciudad_id": 42,
+              "ciudad": "Arcelia",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 211,
+              "nombre": "Atoyac de Álvarez",
+              "direccion": "Terminal ADO Atoyac de Álvarez, Zona Centro, Atoyac de Álvarez, Guerrero.",
+              "ciudad_id": 43,
+              "ciudad": "Atoyac de Álvarez",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 46,
+              "nombre": "Chilpancingo",
+              "direccion": "Av. Benito Juárez No. 16 esq. Calle 21 de Marzo, Col. Benito Juárez, C.P. 39010, Chilpancingo, Gro.",
+              "ciudad_id": 44,
+              "ciudad": "Chilpancingo de los Bravo",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 50,
+              "nombre": "Ciudad Altamirano",
+              "direccion": "Av. Lázaro Cárdenas Oriente No. 502, Centro, Ciudad Altamirano, Gro.",
+              "ciudad_id": 45,
+              "ciudad": "Ciudad Altamirano",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 212,
+              "nombre": "Coyuca de Benítez",
+              "direccion": "Terminal ADO Coyuca de Benítez, Zona Centro, Coyuca de Benítez, Guerrero.",
+              "ciudad_id": 46,
+              "ciudad": "Coyuca de Benítez",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 213,
+              "nombre": "Ejido Nuevo",
+              "direccion": "Terminal ADO Ejido Nuevo, Zona Centro, Ejido Nuevo, Guerrero.",
+              "ciudad_id": 47,
+              "ciudad": "Ejido Nuevo",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 47,
+              "nombre": "Iguala",
+              "direccion": "Calle Salazar No. 1, Col. Centro, C.P. 40000, Iguala de la Independencia, Gro.",
+              "ciudad_id": 48,
+              "ciudad": "Iguala de la Independencia",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 52,
+              "nombre": "Paso Morelos",
+              "direccion": "Autopista del Sol Km 178, Caseta Paso Morelos, Huitzuco, Gro.",
+              "ciudad_id": 49,
+              "ciudad": "Paso Morelos",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 214,
+              "nombre": "Petatlán",
+              "direccion": "Terminal ADO Petatlán, Zona Centro, Petatlán, Guerrero.",
+              "ciudad_id": 50,
+              "ciudad": "Petatlán",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 51,
+              "nombre": "San Jerónimo de Juárez",
+              "direccion": "Carretera Acapulco-Zihuatanejo Crucero, San Jerónimo de Juárez, Gro.",
+              "ciudad_id": 51,
+              "ciudad": "San Jerónimo de Juárez",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 215,
+              "nombre": "San Luis San Pedro",
+              "direccion": "Terminal ADO San Luis San Pedro, Zona Centro, San Luis San Pedro, Guerrero.",
+              "ciudad_id": 52,
+              "ciudad": "San Luis San Pedro",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 48,
+              "nombre": "Taxco",
+              "direccion": "Av. de los Plateros No. 126, Barrio La Garita, C.P. 40230, Taxco de Alarcón, Gro.",
+              "ciudad_id": 53,
+              "ciudad": "Taxco de Alarcón",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 49,
+              "nombre": "Taxco Posada Misión",
+              "direccion": "Cerro de la Misión No. 32, Centro, C.P. 40230, Taxco de Alarcón, Gro.",
+              "ciudad_id": 53,
+              "ciudad": "Taxco de Alarcón",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 216,
+              "nombre": "Tecpán de Galeana",
+              "direccion": "Terminal ADO Tecpán de Galeana, Zona Centro, Tecpán de Galeana, Guerrero.",
+              "ciudad_id": 54,
+              "ciudad": "Tecpán de Galeana",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 217,
+              "nombre": "Teloloapan",
+              "direccion": "Terminal ADO Teloloapan, Zona Centro, Teloloapan, Guerrero.",
+              "ciudad_id": 55,
+              "ciudad": "Teloloapan",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 218,
+              "nombre": "Tierra Colorada",
+              "direccion": "Terminal ADO Tierra Colorada, Zona Centro, Tierra Colorada, Guerrero.",
+              "ciudad_id": 56,
+              "ciudad": "Tierra Colorada",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 219,
+              "nombre": "Tlapa de Comonfort",
+              "direccion": "Terminal ADO Tlapa de Comonfort, Zona Centro, Tlapa de Comonfort, Guerrero.",
+              "ciudad_id": 57,
+              "ciudad": "Tlapa de Comonfort",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 220,
+              "nombre": "Tlapehuala",
+              "direccion": "Terminal ADO Tlapehuala, Zona Centro, Tlapehuala, Guerrero.",
+              "ciudad_id": 58,
+              "ciudad": "Tlapehuala",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 221,
+              "nombre": "Zihuatanejo",
+              "direccion": "Terminal ADO Zihuatanejo, Zona Centro, Zihuatanejo, Guerrero.",
+              "ciudad_id": 59,
+              "ciudad": "Zihuatanejo",
+              "estado_id": 4,
+              "estado": "Guerrero",
+              "codigo_estado": "GRO"
+            },
+            {
+              "terminal_id": 222,
+              "nombre": "Apan",
+              "direccion": "Terminal ADO Apan, Zona Centro, Apan, Hidalgo.",
+              "ciudad_id": 60,
+              "ciudad": "Apan",
+              "estado_id": 5,
+              "estado": "Hidalgo",
+              "codigo_estado": "HGO"
+            },
+            {
+              "terminal_id": 223,
+              "nombre": "Ciudad Sahagún",
+              "direccion": "Terminal ADO Ciudad Sahagún, Zona Centro, Ciudad Sahagún, Hidalgo.",
+              "ciudad_id": 61,
+              "ciudad": "Ciudad Sahagún",
+              "estado_id": 5,
+              "estado": "Hidalgo",
+              "codigo_estado": "HGO"
+            },
+            {
+              "terminal_id": 224,
+              "nombre": "Emiliano Zapata",
+              "direccion": "Terminal ADO Emiliano Zapata, Zona Centro, Emiliano Zapata, Hidalgo.",
+              "ciudad_id": 62,
+              "ciudad": "Emiliano Zapata",
+              "estado_id": 5,
+              "estado": "Hidalgo",
+              "codigo_estado": "HGO"
+            },
+            {
+              "terminal_id": 225,
+              "nombre": "Huejutla de Reyes",
+              "direccion": "Terminal ADO Huejutla de Reyes, Zona Centro, Huejutla de Reyes, Hidalgo.",
+              "ciudad_id": 63,
+              "ciudad": "Huejutla de Reyes",
+              "estado_id": 5,
+              "estado": "Hidalgo",
+              "codigo_estado": "HGO"
+            },
+            {
+              "terminal_id": 54,
+              "nombre": "Pachuca Alterna IMSS",
+              "direccion": "Carretera Pachuca-Tulancingo Km 4, Abundio Martínez, Mineral de la Reforma, C.P. 42184, Hgo.",
+              "ciudad_id": 64,
+              "ciudad": "Pachuca de Soto",
+              "estado_id": 5,
+              "estado": "Hidalgo",
+              "codigo_estado": "HGO"
+            },
+            {
+              "terminal_id": 53,
+              "nombre": "Pachuca de Soto",
+              "direccion": "Blvd. Javier Rojo Gómez, Ex Hacienda de Coscotitlán, C.P. 42086, Pachuca, Hgo.",
+              "ciudad_id": 64,
+              "ciudad": "Pachuca de Soto",
+              "estado_id": 5,
+              "estado": "Hidalgo",
+              "codigo_estado": "HGO"
+            },
+            {
+              "terminal_id": 55,
+              "nombre": "Tulipanes Gran Sur",
+              "direccion": "Calle China y Blvd. Nuevo Hidalgo No. 99, Geo Villas, C.P. 42083, Pachuca, Hgo.",
+              "ciudad_id": 64,
+              "ciudad": "Pachuca de Soto",
+              "estado_id": 5,
+              "estado": "Hidalgo",
+              "codigo_estado": "HGO"
+            },
+            {
+              "terminal_id": 56,
+              "nombre": "Villas de Pachuca",
+              "direccion": "Carretera México-Pachuca Km 84, Fracc. La Herradura, C.P. 42082, Pachuca, Hgo.",
+              "ciudad_id": 64,
+              "ciudad": "Pachuca de Soto",
+              "estado_id": 5,
+              "estado": "Hidalgo",
+              "codigo_estado": "HGO"
+            },
+            {
+              "terminal_id": 226,
+              "nombre": "Tulancingo",
+              "direccion": "Terminal ADO Tulancingo, Zona Centro, Tulancingo, Hidalgo.",
+              "ciudad_id": 65,
+              "ciudad": "Tulancingo",
+              "estado_id": 5,
+              "estado": "Hidalgo",
+              "codigo_estado": "HGO"
+            },
+            {
+              "terminal_id": 227,
+              "nombre": "Zacualtipán",
+              "direccion": "Terminal ADO Zacualtipán, Zona Centro, Zacualtipán, Hidalgo.",
+              "ciudad_id": 66,
+              "ciudad": "Zacualtipán",
+              "estado_id": 5,
+              "estado": "Hidalgo",
+              "codigo_estado": "HGO"
+            },
+            {
+              "terminal_id": 57,
+              "nombre": "Lázaro Cárdenas",
+              "direccion": "Calle Corregidora No. 318 esq. Rector Hidalgo, Col. Centro, Lázaro Cárdenas, Mich.",
+              "ciudad_id": 75,
+              "ciudad": "Lázaro Cárdenas",
+              "estado_id": 7,
+              "estado": "Michoacán",
+              "codigo_estado": "MICH"
+            },
+            {
+              "terminal_id": 232,
+              "nombre": "Axochiapan",
+              "direccion": "Terminal ADO Axochiapan, Zona Centro, Axochiapan, Morelos.",
+              "ciudad_id": 76,
+              "ciudad": "Axochiapan",
+              "estado_id": 8,
+              "estado": "Morelos",
+              "codigo_estado": "MOR"
+            },
+            {
+              "terminal_id": 60,
+              "nombre": "Cuautla",
+              "direccion": "Av. Reforma No. 200, Col. Emiliano Zapata, C.P. 62744, Cuautla, Mor.",
+              "ciudad_id": 77,
+              "ciudad": "Cuautla",
+              "estado_id": 8,
+              "estado": "Morelos",
+              "codigo_estado": "MOR"
+            },
+            {
+              "terminal_id": 61,
+              "nombre": "Cuautlixco",
+              "direccion": "Av. Insurgentes No. 412, Col. Cuautlixco, Cuautla, Mor.",
+              "ciudad_id": 77,
+              "ciudad": "Cuautla",
+              "estado_id": 8,
+              "estado": "Morelos",
+              "codigo_estado": "MOR"
+            },
+            {
+              "terminal_id": 58,
+              "nombre": "Cuernavaca",
+              "direccion": "Av. Morelos Sur No. 812, Col. Las Palmas, Cuernavaca, Mor.",
+              "ciudad_id": 78,
+              "ciudad": "Cuernavaca",
+              "estado_id": 8,
+              "estado": "Morelos",
+              "codigo_estado": "MOR"
+            },
+            {
+              "terminal_id": 59,
+              "nombre": "Cuernavaca López Mateos",
+              "direccion": "Blvd. Adolfo López Mateos s/n, Centro, Cuernavaca, Mor.",
+              "ciudad_id": 78,
+              "ciudad": "Cuernavaca",
+              "estado_id": 8,
+              "estado": "Morelos",
+              "codigo_estado": "MOR"
+            },
+            {
+              "terminal_id": 233,
+              "nombre": "Jonacatepec",
+              "direccion": "Terminal ADO Jonacatepec, Zona Centro, Jonacatepec, Morelos.",
+              "ciudad_id": 79,
+              "ciudad": "Jonacatepec",
+              "estado_id": 8,
+              "estado": "Morelos",
+              "codigo_estado": "MOR"
+            },
+            {
+              "terminal_id": 234,
+              "nombre": "Oaxtepec",
+              "direccion": "Terminal ADO Oaxtepec, Zona Centro, Oaxtepec, Morelos.",
+              "ciudad_id": 80,
+              "ciudad": "Oaxtepec",
+              "estado_id": 8,
+              "estado": "Morelos",
+              "codigo_estado": "MOR"
+            },
+            {
+              "terminal_id": 235,
+              "nombre": "Tepoztlán",
+              "direccion": "Terminal ADO Tepoztlán, Zona Centro, Tepoztlán, Morelos.",
+              "ciudad_id": 81,
+              "ciudad": "Tepoztlán",
+              "estado_id": 8,
+              "estado": "Morelos",
+              "codigo_estado": "MOR"
+            },
+            {
+              "terminal_id": 236,
+              "nombre": "Yautepec de Zaragoza",
+              "direccion": "Terminal ADO Yautepec de Zaragoza, Zona Centro, Yautepec de Zaragoza, Morelos.",
+              "ciudad_id": 82,
+              "ciudad": "Yautepec de Zaragoza",
+              "estado_id": 8,
+              "estado": "Morelos",
+              "codigo_estado": "MOR"
+            },
+            {
+              "terminal_id": 237,
+              "nombre": "Yecapixtla",
+              "direccion": "Terminal ADO Yecapixtla, Zona Centro, Yecapixtla, Morelos.",
+              "ciudad_id": 83,
+              "ciudad": "Yecapixtla",
+              "estado_id": 8,
+              "estado": "Morelos",
+              "codigo_estado": "MOR"
+            },
+            {
+              "terminal_id": 73,
+              "nombre": "Ixtaltepec",
+              "direccion": "Av. 16 de Septiembre s/n, Centro, Asunción Ixtaltepec, Oax.",
+              "ciudad_id": 84,
+              "ciudad": "Asunción Ixtaltepec",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 238,
+              "nombre": "Cerro Machín",
+              "direccion": "Terminal ADO Cerro Machín, Zona Centro, Cerro Machín, Oaxaca.",
+              "ciudad_id": 85,
+              "ciudad": "Cerro Machín",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 239,
+              "nombre": "Chahuites",
+              "direccion": "Terminal ADO Chahuites, Zona Centro, Chahuites, Oaxaca.",
+              "ciudad_id": 86,
+              "ciudad": "Chahuites",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 240,
+              "nombre": "Ciudad Ixtepec",
+              "direccion": "Terminal ADO Ciudad Ixtepec, Zona Centro, Ciudad Ixtepec, Oaxaca.",
+              "ciudad_id": 87,
+              "ciudad": "Ciudad Ixtepec",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 241,
+              "nombre": "Cuicatlán",
+              "direccion": "Terminal ADO Cuicatlán, Zona Centro, Cuicatlán, Oaxaca.",
+              "ciudad_id": 88,
+              "ciudad": "Cuicatlán",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 242,
+              "nombre": "El Camarón",
+              "direccion": "Terminal ADO El Camarón, Zona Centro, El Camarón, Oaxaca.",
+              "ciudad_id": 89,
+              "ciudad": "El Camarón",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 71,
+              "nombre": "Tlaxiaco",
+              "direccion": "Calle Fray Lucano s/n, Centro, Heroica Ciudad de Tlaxiaco, Oax.",
+              "ciudad_id": 90,
+              "ciudad": "Heroica Ciudad de Tlaxiaco",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 243,
+              "nombre": "Huajuapan de León",
+              "direccion": "Terminal ADO Huajuapan de León, Zona Centro, Huajuapan de León, Oaxaca.",
+              "ciudad_id": 91,
+              "ciudad": "Huajuapan de León",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 244,
+              "nombre": "Huautla de Jiménez",
+              "direccion": "Terminal ADO Huautla de Jiménez, Zona Centro, Huautla de Jiménez, Oaxaca.",
+              "ciudad_id": 92,
+              "ciudad": "Huautla de Jiménez",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 245,
+              "nombre": "Ixtlán de Juárez",
+              "direccion": "Terminal ADO Ixtlán de Juárez, Zona Centro, Ixtlán de Juárez, Oaxaca.",
+              "ciudad_id": 93,
+              "ciudad": "Ixtlán de Juárez",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 246,
+              "nombre": "Juchitán de Zaragoza",
+              "direccion": "Terminal ADO Juchitán de Zaragoza, Zona Centro, Juchitán de Zaragoza, Oaxaca.",
+              "ciudad_id": 94,
+              "ciudad": "Juchitán de Zaragoza",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 247,
+              "nombre": "Juxtlahuaca",
+              "direccion": "Terminal ADO Juxtlahuaca, Zona Centro, Juxtlahuaca, Oaxaca.",
+              "ciudad_id": 95,
+              "ciudad": "Juxtlahuaca",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 82,
+              "nombre": "Lagunas",
+              "direccion": "Av. Cruz Azul s/n, Centro, Lagunas, El Barrio de la Soledad, Oax.",
+              "ciudad_id": 96,
+              "ciudad": "Lagunas",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 83,
+              "nombre": "Restaurante Paraíso 2",
+              "direccion": "Carretera Transístmica, Lagunas / Matías Romero, Oax.",
+              "ciudad_id": 96,
+              "ciudad": "Lagunas",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 248,
+              "nombre": "Loma Bonita",
+              "direccion": "Terminal ADO Loma Bonita, Zona Centro, Loma Bonita, Oaxaca.",
+              "ciudad_id": 97,
+              "ciudad": "Loma Bonita",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 249,
+              "nombre": "María Lombardo de Caso",
+              "direccion": "Terminal ADO María Lombardo de Caso, Zona Centro, María Lombardo de Caso, Oaxaca.",
+              "ciudad_id": 98,
+              "ciudad": "María Lombardo de Caso",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 250,
+              "nombre": "Matías Romero",
+              "direccion": "Terminal ADO Matías Romero, Zona Centro, Matías Romero, Oaxaca.",
+              "ciudad_id": 99,
+              "ciudad": "Matías Romero",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 66,
+              "nombre": "Nochixtlán",
+              "direccion": "Calle Porfirio Díaz No. 128, Col. Chocano, C.P. 69600, Asunción Nochixtlán, Oax.",
+              "ciudad_id": 100,
+              "ciudad": "Nochixtlán",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 62,
+              "nombre": "Oaxaca",
+              "direccion": "Calle 5 de Mayo No. 900, Barrio de Jalatlaco, C.P. 68080, Oaxaca de Juárez, Oax.",
+              "ciudad_id": 101,
+              "ciudad": "Oaxaca de Juárez",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 64,
+              "nombre": "Oaxaca AU Santa Rosa",
+              "direccion": "Prolongación de Calzada Madero No. 1104, Col. Santa Rosa Panzacola, Oaxaca de Juárez, Oax.",
+              "ciudad_id": 101,
+              "ciudad": "Oaxaca de Juárez",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 63,
+              "nombre": "Oaxaca Cristóbal Colón",
+              "direccion": "Periférico No. 111, Col. Postal, C.P. 68080, Oaxaca de Juárez, Oax.",
+              "ciudad_id": 101,
+              "ciudad": "Oaxaca de Juárez",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 65,
+              "nombre": "Oaxaca Periférico",
+              "direccion": "Periférico No. 606, Col. Libertad, C.P. 68090, Oaxaca de Juárez, Oax.",
+              "ciudad_id": 101,
+              "ciudad": "Oaxaca de Juárez",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 251,
+              "nombre": "Pinotepa Nacional",
+              "direccion": "Terminal ADO Pinotepa Nacional, Zona Centro, Pinotepa Nacional, Oaxaca.",
+              "ciudad_id": 102,
+              "ciudad": "Pinotepa Nacional",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 252,
+              "nombre": "Puerto Escondido",
+              "direccion": "Terminal ADO Puerto Escondido, Zona Centro, Puerto Escondido, Oaxaca.",
+              "ciudad_id": 103,
+              "ciudad": "Puerto Escondido",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 72,
+              "nombre": "Putla",
+              "direccion": "Carretera Lázaro Cárdenas s/n, Putla Villa de Guerrero, Oax.",
+              "ciudad_id": 104,
+              "ciudad": "Putla Villa de Guerrero",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 253,
+              "nombre": "Reforma de Pineda",
+              "direccion": "Terminal ADO Reforma de Pineda, Zona Centro, Reforma de Pineda, Oaxaca.",
+              "ciudad_id": 105,
+              "ciudad": "Reforma de Pineda",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 69,
+              "nombre": "Salina Cruz",
+              "direccion": "Carretera Transístmica Km 3, Col. Granadillo, C.P. 70620, Salina Cruz, Oax.",
+              "ciudad_id": 106,
+              "ciudad": "Salina Cruz",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 70,
+              "nombre": "Salina Cruz Intermedio",
+              "direccion": "Av. 5 de Mayo esq. Tampico, Centro, Salina Cruz, Oax.",
+              "ciudad_id": 106,
+              "ciudad": "Salina Cruz",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 254,
+              "nombre": "San Felipe",
+              "direccion": "Terminal ADO San Felipe, Zona Centro, San Felipe, Oaxaca.",
+              "ciudad_id": 108,
+              "ciudad": "San Felipe",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 74,
+              "nombre": "Jalapa de Díaz",
+              "direccion": "Av. Juárez s/n, Centro, San Felipe Jalapa de Díaz, Oax.",
+              "ciudad_id": 107,
+              "ciudad": "San Felipe Jalapa de Díaz",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 255,
+              "nombre": "San Francisco Ixhuatán",
+              "direccion": "Terminal ADO San Francisco Ixhuatán, Zona Centro, San Francisco Ixhuatán, Oaxaca.",
+              "ciudad_id": 109,
+              "ciudad": "San Francisco Ixhuatán",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 256,
+              "nombre": "San Francisco Telixtlahuaca",
+              "direccion": "Terminal ADO San Francisco Telixtlahuaca, Zona Centro, San Francisco Telixtlahuaca, Oaxaca.",
+              "ciudad_id": 110,
+              "ciudad": "San Francisco Telixtlahuaca",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 257,
+              "nombre": "San Jerónimo Tecóatl",
+              "direccion": "Terminal ADO San Jerónimo Tecóatl, Zona Centro, San Jerónimo Tecóatl, Oaxaca.",
+              "ciudad_id": 111,
+              "ciudad": "San Jerónimo Tecóatl",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 76,
+              "nombre": "San Juan Cacahuatepec",
+              "direccion": "Calle Independencia s/n, Centro, San Juan Cacahuatepec, Oax.",
+              "ciudad_id": 112,
+              "ciudad": "San Juan Cacahuatepec",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 77,
+              "nombre": "San Juan Teposcolula",
+              "direccion": "Carretera Cristóbal Colón s/n, San Juan Teposcolula, Oax.",
+              "ciudad_id": 113,
+              "ciudad": "San Juan Teposcolula",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 258,
+              "nombre": "San Lucas Ojitlán",
+              "direccion": "Terminal ADO San Lucas Ojitlán, Zona Centro, San Lucas Ojitlán, Oaxaca.",
+              "ciudad_id": 114,
+              "ciudad": "San Lucas Ojitlán",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 259,
+              "nombre": "San Pedro Amuzgos",
+              "direccion": "Terminal ADO San Pedro Amuzgos, Zona Centro, San Pedro Amuzgos, Oaxaca.",
+              "ciudad_id": 115,
+              "ciudad": "San Pedro Amuzgos",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 68,
+              "nombre": "Pochutla",
+              "direccion": "Av. Lázaro Cárdenas No. 89, Centro, C.P. 70900, San Pedro Pochutla, Oax.",
+              "ciudad_id": 116,
+              "ciudad": "San Pedro Pochutla",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 67,
+              "nombre": "Huatulco",
+              "direccion": "Blvd. Chahué esq. Ocotlán, Sector M, C.P. 70987, Santa María Huatulco, Oax.",
+              "ciudad_id": 117,
+              "ciudad": "Santa María Huatulco",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 75,
+              "nombre": "Jalapa del Marqués",
+              "direccion": "Carretera Panamericana s/n, Santa María Jalapa del Marqués, Oax.",
+              "ciudad_id": 118,
+              "ciudad": "Santa María Jalapa del Marqués",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 78,
+              "nombre": "Santa María Tecomavaca",
+              "direccion": "Carretera Federal Tehuacán-Oaxaca s/n, Santa María Tecomavaca, Oax.",
+              "ciudad_id": 119,
+              "ciudad": "Santa María Tecomavaca",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 260,
+              "nombre": "Santa María Zacatepec",
+              "direccion": "Terminal ADO Santa María Zacatepec, Zona Centro, Santa María Zacatepec, Oaxaca.",
+              "ciudad_id": 120,
+              "ciudad": "Santa María Zacatepec",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 261,
+              "nombre": "Santa María Zoquitlán",
+              "direccion": "Terminal ADO Santa María Zoquitlán, Zona Centro, Santa María Zoquitlán, Oaxaca.",
+              "ciudad_id": 121,
+              "ciudad": "Santa María Zoquitlán",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 262,
+              "nombre": "Santiago Astata",
+              "direccion": "Terminal ADO Santiago Astata, Zona Centro, Santiago Astata, Oaxaca.",
+              "ciudad_id": 122,
+              "ciudad": "Santiago Astata",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 263,
+              "nombre": "Santiago Chazumba",
+              "direccion": "Terminal ADO Santiago Chazumba, Zona Centro, Santiago Chazumba, Oaxaca.",
+              "ciudad_id": 123,
+              "ciudad": "Santiago Chazumba",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 264,
+              "nombre": "Santiago Nacaltepec",
+              "direccion": "Terminal ADO Santiago Nacaltepec, Zona Centro, Santiago Nacaltepec, Oaxaca.",
+              "ciudad_id": 124,
+              "ciudad": "Santiago Nacaltepec",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 265,
+              "nombre": "Santiago Niltepec",
+              "direccion": "Terminal ADO Santiago Niltepec, Zona Centro, Santiago Niltepec, Oaxaca.",
+              "ciudad_id": 125,
+              "ciudad": "Santiago Niltepec",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 266,
+              "nombre": "Santiago Quiotepec",
+              "direccion": "Terminal ADO Santiago Quiotepec, Zona Centro, Santiago Quiotepec, Oaxaca.",
+              "ciudad_id": 126,
+              "ciudad": "Santiago Quiotepec",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 267,
+              "nombre": "Santo Domingo Ingenio",
+              "direccion": "Terminal ADO Santo Domingo Ingenio, Zona Centro, Santo Domingo Ingenio, Oaxaca.",
+              "ciudad_id": 127,
+              "ciudad": "Santo Domingo Ingenio",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 268,
+              "nombre": "Santo Domingo Tonalá",
+              "direccion": "Terminal ADO Santo Domingo Tonalá, Zona Centro, Santo Domingo Tonalá, Oaxaca.",
+              "ciudad_id": 128,
+              "ciudad": "Santo Domingo Tonalá",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 80,
+              "nombre": "Santo Domingo Zanatepec",
+              "direccion": "Carretera Panamericana Km 68, Santo Domingo Zanatepec, Oax.",
+              "ciudad_id": 129,
+              "ciudad": "Santo Domingo Zanatepec",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 81,
+              "nombre": "Tapanatepec",
+              "direccion": "Carretera Panamericana s/n, San Pedro Tapanatepec, Oax.",
+              "ciudad_id": 130,
+              "ciudad": "Tapanatepec",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 269,
+              "nombre": "Tehuantepec",
+              "direccion": "Terminal ADO Tehuantepec, Zona Centro, Tehuantepec, Oaxaca.",
+              "ciudad_id": 131,
+              "ciudad": "Tehuantepec",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 270,
+              "nombre": "Temascal",
+              "direccion": "Terminal ADO Temascal, Zona Centro, Temascal, Oaxaca.",
+              "ciudad_id": 132,
+              "ciudad": "Temascal",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 79,
+              "nombre": "Teotitlán de Flores Magón",
+              "direccion": "Av. Hidalgo s/n, Centro, Teotitlán de Flores Magón, Oax.",
+              "ciudad_id": 133,
+              "ciudad": "Teotitlán de Flores Magón",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 271,
+              "nombre": "Tezoatlán de Segura y Luna",
+              "direccion": "Terminal ADO Tezoatlán de Segura y Luna, Zona Centro, Tezoatlán de Segura y Luna, Oaxaca.",
+              "ciudad_id": 134,
+              "ciudad": "Tezoatlán de Segura y Luna",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 272,
+              "nombre": "Tlacolula de Matamoros",
+              "direccion": "Terminal ADO Tlacolula de Matamoros, Zona Centro, Tlacolula de Matamoros, Oaxaca.",
+              "ciudad_id": 135,
+              "ciudad": "Tlacolula de Matamoros",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 273,
+              "nombre": "Trinidad de Viguera",
+              "direccion": "Terminal ADO Trinidad de Viguera, Zona Centro, Trinidad de Viguera, Oaxaca.",
+              "ciudad_id": 136,
+              "ciudad": "Trinidad de Viguera",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 274,
+              "nombre": "Tuxtepec",
+              "direccion": "Terminal ADO Tuxtepec, Zona Centro, Tuxtepec, Oaxaca.",
+              "ciudad_id": 137,
+              "ciudad": "Tuxtepec",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 275,
+              "nombre": "Unión Hidalgo",
+              "direccion": "Terminal ADO Unión Hidalgo, Zona Centro, Unión Hidalgo, Oaxaca.",
+              "ciudad_id": 138,
+              "ciudad": "Unión Hidalgo",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 276,
+              "nombre": "Valle Nacional",
+              "direccion": "Terminal ADO Valle Nacional, Zona Centro, Valle Nacional, Oaxaca.",
+              "ciudad_id": 139,
+              "ciudad": "Valle Nacional",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 277,
+              "nombre": "Villa Tejúpam de la Unión",
+              "direccion": "Terminal ADO Villa Tejúpam de la Unión, Zona Centro, Villa Tejúpam de la Unión, Oaxaca.",
+              "ciudad_id": 140,
+              "ciudad": "Villa Tejúpam de la Unión",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 278,
+              "nombre": "Yolomécatl",
+              "direccion": "Terminal ADO Yolomécatl, Zona Centro, Yolomécatl, Oaxaca.",
+              "ciudad_id": 141,
+              "ciudad": "Yolomécatl",
+              "estado_id": 9,
+              "estado": "Oaxaca",
+              "codigo_estado": "OAX"
+            },
+            {
+              "terminal_id": 279,
+              "nombre": "Acatlán de Osorio",
+              "direccion": "Terminal ADO Acatlán de Osorio, Zona Centro, Acatlán de Osorio, Puebla.",
+              "ciudad_id": 142,
+              "ciudad": "Acatlán de Osorio",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 280,
+              "nombre": "Acatzingo de Hidalgo",
+              "direccion": "Terminal ADO Acatzingo de Hidalgo, Zona Centro, Acatzingo de Hidalgo, Puebla.",
+              "ciudad_id": 143,
+              "ciudad": "Acatzingo de Hidalgo",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 281,
+              "nombre": "Alchichica",
+              "direccion": "Terminal ADO Alchichica, Zona Centro, Alchichica, Puebla.",
+              "ciudad_id": 144,
+              "ciudad": "Alchichica",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 282,
+              "nombre": "Aljojuca",
+              "direccion": "Terminal ADO Aljojuca, Zona Centro, Aljojuca, Puebla.",
+              "ciudad_id": 145,
+              "ciudad": "Aljojuca",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 283,
+              "nombre": "Atempan",
+              "direccion": "Terminal ADO Atempan, Zona Centro, Atempan, Puebla.",
+              "ciudad_id": 146,
+              "ciudad": "Atempan",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 284,
+              "nombre": "Chichiquila",
+              "direccion": "Terminal ADO Chichiquila, Zona Centro, Chichiquila, Puebla.",
+              "ciudad_id": 147,
+              "ciudad": "Chichiquila",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 285,
+              "nombre": "Cholula",
+              "direccion": "Terminal ADO Cholula, Zona Centro, Cholula, Puebla.",
+              "ciudad_id": 148,
+              "ciudad": "Cholula",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 286,
+              "nombre": "Ciudad Serdán",
+              "direccion": "Terminal ADO Ciudad Serdán, Zona Centro, Ciudad Serdán, Puebla.",
+              "ciudad_id": 149,
+              "ciudad": "Ciudad Serdán",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 91,
+              "nombre": "Cuetzalan",
+              "direccion": "Calle Miguel Alvarado s/n, Centro, Ciudad de Cuetzalan, Pue.",
+              "ciudad_id": 150,
+              "ciudad": "Ciudad de Cuetzalan",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 92,
+              "nombre": "Tlatlauquitepec",
+              "direccion": "Av. Reforma No. 45, Centro, Ciudad de Tlatlauquitepec, Pue.",
+              "ciudad_id": 151,
+              "ciudad": "Ciudad de Tlatlauquitepec",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 287,
+              "nombre": "González Ortega",
+              "direccion": "Terminal ADO González Ortega, Zona Centro, González Ortega, Puebla.",
+              "ciudad_id": 152,
+              "ciudad": "González Ortega",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 288,
+              "nombre": "Grajales",
+              "direccion": "Terminal ADO Grajales, Zona Centro, Grajales, Puebla.",
+              "ciudad_id": 153,
+              "ciudad": "Grajales",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 289,
+              "nombre": "Huauchinango",
+              "direccion": "Terminal ADO Huauchinango, Zona Centro, Huauchinango, Puebla.",
+              "ciudad_id": 154,
+              "ciudad": "Huauchinango",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 290,
+              "nombre": "Huehuetlán",
+              "direccion": "Terminal ADO Huehuetlán, Zona Centro, Huehuetlán, Puebla.",
+              "ciudad_id": 155,
+              "ciudad": "Huehuetlán",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 99,
+              "nombre": "San Miguel Huejotzingo",
+              "direccion": "Carretera Federal México-Puebla, Huejotzingo, Pue.",
+              "ciudad_id": 156,
+              "ciudad": "Huejotzingo",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 291,
+              "nombre": "La Magdalena Tetela Morelos",
+              "direccion": "Terminal ADO La Magdalena Tetela Morelos, Zona Centro, La Magdalena Tetela Morelos, Puebla.",
+              "ciudad_id": 157,
+              "ciudad": "La Magdalena Tetela Morelos",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 292,
+              "nombre": "La Trinidad",
+              "direccion": "Terminal ADO La Trinidad, Zona Centro, La Trinidad, Puebla.",
+              "ciudad_id": 158,
+              "ciudad": "La Trinidad",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 93,
+              "nombre": "Libres",
+              "direccion": "Av. 5 de Mayo No. 210, Centro, Libres, Pue.",
+              "ciudad_id": 159,
+              "ciudad": "Libres UNO",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 293,
+              "nombre": "Nuevo Vicencio",
+              "direccion": "Terminal ADO Nuevo Vicencio, Zona Centro, Nuevo Vicencio, Puebla.",
+              "ciudad_id": 160,
+              "ciudad": "Nuevo Vicencio",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 294,
+              "nombre": "Oriental",
+              "direccion": "Terminal ADO Oriental, Zona Centro, Oriental, Puebla.",
+              "ciudad_id": 161,
+              "ciudad": "Oriental",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 295,
+              "nombre": "Palmas Plaza",
+              "direccion": "Terminal ADO Palmas Plaza, Zona Centro, Palmas Plaza, Puebla.",
+              "ciudad_id": 162,
+              "ciudad": "Palmas Plaza",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 296,
+              "nombre": "Progreso",
+              "direccion": "Terminal ADO Progreso, Zona Centro, Progreso, Puebla.",
+              "ciudad_id": 163,
+              "ciudad": "Progreso",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 85,
+              "nombre": "CAPU Sur Puebla",
+              "direccion": "Av. 119 Poniente, INFONAVIT Agua Santa, C.P. 72490, Heroica Puebla de Zaragoza, Pue.",
+              "ciudad_id": 164,
+              "ciudad": "Puebla",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 87,
+              "nombre": "Ciudad Universitaria BUAP",
+              "direccion": "Av. San Claudio esq. 18 Sur, Ciudad Universitaria, Puebla, Pue.",
+              "ciudad_id": 164,
+              "ciudad": "Puebla",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 86,
+              "nombre": "Paseo Destino",
+              "direccion": "Av. Las Torres No. 1923, Reserva Territorial Atlixcáyotl, C.P. 72450, Puebla, Pue.",
+              "ciudad_id": 164,
+              "ciudad": "Puebla",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 84,
+              "nombre": "Puebla CAPU",
+              "direccion": "Blvd. Carmen Serdán No. 4222, Col. Las Cuartillas, C.P. 72010, Puebla, Pue.",
+              "ciudad_id": 164,
+              "ciudad": "Puebla",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 97,
+              "nombre": "Quecholac Santa Cruz",
+              "direccion": "Carretera Tecamachalco-Cañada, Quecholac, Pue.",
+              "ciudad_id": 165,
+              "ciudad": "Quechulac",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 297,
+              "nombre": "Quimixtlán",
+              "direccion": "Terminal ADO Quimixtlán, Zona Centro, Quimixtlán, Puebla.",
+              "ciudad_id": 166,
+              "ciudad": "Quimixtlán",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 298,
+              "nombre": "Restaurante 24hrs",
+              "direccion": "Terminal ADO Restaurante 24hrs, Zona Centro, Restaurante 24hrs, Puebla.",
+              "ciudad_id": 167,
+              "ciudad": "Restaurante 24hrs",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 299,
+              "nombre": "San Juan Atenco",
+              "direccion": "Terminal ADO San Juan Atenco, Zona Centro, San Juan Atenco, Puebla.",
+              "ciudad_id": 168,
+              "ciudad": "San Juan Atenco",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 95,
+              "nombre": "San Martín Texmelucan",
+              "direccion": "Blvd. Xicoténcatl No. 12, San Martín Texmelucan, Pue.",
+              "ciudad_id": 169,
+              "ciudad": "San Martín Texmelucan de Labastida",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 94,
+              "nombre": "San Salvador el Seco",
+              "direccion": "Carretera Federal Perote-Zacatepec s/n, San Salvador el Seco, Pue.",
+              "ciudad_id": 170,
+              "ciudad": "San Salvador el Seco",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 300,
+              "nombre": "Santa María Coatepec",
+              "direccion": "Terminal ADO Santa María Coatepec, Zona Centro, Santa María Coatepec, Puebla.",
+              "ciudad_id": 171,
+              "ciudad": "Santa María Coatepec",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 301,
+              "nombre": "Sección del Domingo",
+              "direccion": "Terminal ADO Sección del Domingo, Zona Centro, Sección del Domingo, Puebla.",
+              "ciudad_id": 172,
+              "ciudad": "Sección del Domingo",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 302,
+              "nombre": "Tecamachalco",
+              "direccion": "Terminal ADO Tecamachalco, Zona Centro, Tecamachalco, Puebla.",
+              "ciudad_id": 173,
+              "ciudad": "Tecamachalco",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 90,
+              "nombre": "Tehuacán",
+              "direccion": "Av. Independencia Poniente No. 137, Col. Centro, C.P. 75700, Tehuacán, Pue.",
+              "ciudad_id": 174,
+              "ciudad": "Tehuacán",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 303,
+              "nombre": "Tehuitzingo",
+              "direccion": "Terminal ADO Tehuitzingo, Zona Centro, Tehuitzingo, Puebla.",
+              "ciudad_id": 175,
+              "ciudad": "Tehuitzingo",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 304,
+              "nombre": "Tepatlaxco",
+              "direccion": "Terminal ADO Tepatlaxco, Zona Centro, Tepatlaxco, Puebla.",
+              "ciudad_id": 176,
+              "ciudad": "Tepatlaxco",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 305,
+              "nombre": "Tepeaca",
+              "direccion": "Terminal ADO Tepeaca, Zona Centro, Tepeaca, Puebla.",
+              "ciudad_id": 177,
+              "ciudad": "Tepeaca",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 306,
+              "nombre": "Teteles",
+              "direccion": "Terminal ADO Teteles, Zona Centro, Teteles, Puebla.",
+              "ciudad_id": 180,
+              "ciudad": "Teteles",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 89,
+              "nombre": "La Minera Puebla",
+              "direccion": "Carretera Xoloateno-Chignautla s/n, Teziutlán, Pue.",
+              "ciudad_id": 178,
+              "ciudad": "Teziutlán",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 88,
+              "nombre": "Teziutlán",
+              "direccion": "Av. Hidalgo esq. Mina, Col. Centro, C.P. 73800, Teziutlán, Pue.",
+              "ciudad_id": 178,
+              "ciudad": "Teziutlán",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 96,
+              "nombre": "Tlacotepec",
+              "direccion": "Av. Juárez Norte No. 18, Tlacotepec de Benito Juárez, Pue.",
+              "ciudad_id": 179,
+              "ciudad": "Tlacotepec de Benito Juárez",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 98,
+              "nombre": "Villa Lázaro Cárdenas La Uno",
+              "direccion": "Carretera México-Tuxpan s/n, Villa Lázaro Cárdenas, Venustiano Carranza, Pue.",
+              "ciudad_id": 181,
+              "ciudad": "Villa Lázaro Cárdenas",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 307,
+              "nombre": "Xicotepec",
+              "direccion": "Terminal ADO Xicotepec, Zona Centro, Xicotepec, Puebla.",
+              "ciudad_id": 182,
+              "ciudad": "Xicotepec",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 308,
+              "nombre": "Zacapoaxtla",
+              "direccion": "Terminal ADO Zacapoaxtla, Zona Centro, Zacapoaxtla, Puebla.",
+              "ciudad_id": 183,
+              "ciudad": "Zacapoaxtla",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 309,
+              "nombre": "Zaragoza",
+              "direccion": "Terminal ADO Zaragoza, Zona Centro, Zaragoza, Puebla.",
+              "ciudad_id": 184,
+              "ciudad": "Zaragoza",
+              "estado_id": 10,
+              "estado": "Puebla",
+              "codigo_estado": "PUE"
+            },
+            {
+              "terminal_id": 119,
+              "nombre": "Bacalar",
+              "direccion": "Calle 19 Libramiento (Carretera Federal 307), Mza. 64 Lote 5, Col. Benito Juárez, C.P. 77935, Bacalar, Q.R.",
+              "ciudad_id": 185,
+              "ciudad": "Bacalar",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 101,
+              "nombre": "Aeropuerto Cancún T2",
+              "direccion": "Carretera Cancún-Chetumal Km 22, Terminal 2, C.P. 77565, Cancún, Q.R.",
+              "ciudad_id": 186,
+              "ciudad": "Cancún",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 102,
+              "nombre": "Aeropuerto Cancún T3",
+              "direccion": "Carretera Cancún-Chetumal Km 22, Terminal 3, C.P. 77565, Cancún, Q.R.",
+              "ciudad_id": 186,
+              "ciudad": "Cancún",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 103,
+              "nombre": "Aeropuerto Cancún T4",
+              "direccion": "Carretera Cancún-Chetumal Km 22, Terminal 4, C.P. 77565, Cancún, Q.R.",
+              "ciudad_id": 186,
+              "ciudad": "Cancún",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 100,
+              "nombre": "Cancún",
+              "direccion": "Calle Pino, Supermanzana 23, Mza. 56, Lote 1 y 2, C.P. 77500, Cancún, Q.R.",
+              "ciudad_id": 186,
+              "ciudad": "Cancún",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 104,
+              "nombre": "Cancún Arco Norte",
+              "direccion": "Av. Arco Norte Isla 20, Col. Vista Real SM 255, Cancún, Q.R.",
+              "ciudad_id": 186,
+              "ciudad": "Cancún",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 106,
+              "nombre": "Estación Tren Maya Cancún",
+              "direccion": "Cancún Country Club, Aeropuerto, Cancún, Q.R.",
+              "ciudad_id": 186,
+              "ciudad": "Cancún",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 107,
+              "nombre": "Muelle Puerto Juárez",
+              "direccion": "Av. José López Portillo Calle 49, Puerto Juárez, C.P. 77525, Cancún, Q.R.",
+              "ciudad_id": 186,
+              "ciudad": "Cancún",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 105,
+              "nombre": "Zona Hotelera Plaza Fiesta",
+              "direccion": "Blvd. Kukulcán Km 12.5, Mza. 52, Zona Hotelera, Cancún, Q.R.",
+              "ciudad_id": 186,
+              "ciudad": "Cancún",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 118,
+              "nombre": "Aeropuerto Chetumal",
+              "direccion": "Prol. Av. Efraín Aguilar s/n, Interior Aeropuerto, C.P. 77049, Chetumal, Q.R.",
+              "ciudad_id": 187,
+              "ciudad": "Chetumal",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 117,
+              "nombre": "Chetumal",
+              "direccion": "Av. Insurgentes, Col. Veinte de Noviembre, C.P. 77038, Chetumal, Q.R.",
+              "ciudad_id": 187,
+              "ciudad": "Chetumal",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 120,
+              "nombre": "Chiquilá",
+              "direccion": "Carretera Kantunilkín-Chiquilá s/n, Zona Portuaria, C.P. 77320, Chiquilá, Q.R.",
+              "ciudad_id": 188,
+              "ciudad": "Chiquilá",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 310,
+              "nombre": "Cobá",
+              "direccion": "Terminal ADO Cobá, Zona Centro, Cobá, Quintana Roo.",
+              "ciudad_id": 189,
+              "ciudad": "Cobá",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 311,
+              "nombre": "Felipe Carrillo Puerto",
+              "direccion": "Terminal ADO Felipe Carrillo Puerto, Zona Centro, Felipe Carrillo Puerto, Quintana Roo.",
+              "ciudad_id": 190,
+              "ciudad": "Felipe Carrillo Puerto",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 312,
+              "nombre": "José María Morelos",
+              "direccion": "Terminal ADO José María Morelos, Zona Centro, José María Morelos, Quintana Roo.",
+              "ciudad_id": 191,
+              "ciudad": "José María Morelos",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 313,
+              "nombre": "Kantunilkín",
+              "direccion": "Terminal ADO Kantunilkín, Zona Centro, Kantunilkín, Quintana Roo.",
+              "ciudad_id": 192,
+              "ciudad": "Kantunilkín",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 314,
+              "nombre": "La Moneda",
+              "direccion": "Terminal ADO La Moneda, Zona Centro, La Moneda, Quintana Roo.",
+              "ciudad_id": 193,
+              "ciudad": "La Moneda",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 315,
+              "nombre": "Limones",
+              "direccion": "Terminal ADO Limones, Zona Centro, Limones, Quintana Roo.",
+              "ciudad_id": 194,
+              "ciudad": "Limones",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 316,
+              "nombre": "Mahahual",
+              "direccion": "Terminal ADO Mahahual, Zona Centro, Mahahual, Quintana Roo.",
+              "ciudad_id": 195,
+              "ciudad": "Mahahual",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 109,
+              "nombre": "Playa del Carmen Alterna",
+              "direccion": "Av. 20 Norte con Calle 12 Norte, Col. Centro, Solidaridad, Playa del Carmen, Q.R.",
+              "ciudad_id": 196,
+              "ciudad": "Playa del Carmen",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 108,
+              "nombre": "Playa del Carmen Turística",
+              "direccion": "Calle Quinta Avenida esq. Av. Juárez, Col. Centro, C.P. 77710, Playa del Carmen, Q.R.",
+              "ciudad_id": 196,
+              "ciudad": "Playa del Carmen",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 110,
+              "nombre": "Xcaret",
+              "direccion": "Carretera Chetumal-Puerto Juárez Km 282, Solidaridad, Playa del Carmen, Q.R.",
+              "ciudad_id": 196,
+              "ciudad": "Playa del Carmen",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 111,
+              "nombre": "Xplor",
+              "direccion": "Carretera Cancún-Tulum Km 282, Solidaridad, Playa del Carmen, Q.R.",
+              "ciudad_id": 196,
+              "ciudad": "Playa del Carmen",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 317,
+              "nombre": "Plaza Kukulcán",
+              "direccion": "Terminal ADO Plaza Kukulcán, Zona Centro, Plaza Kukulcán, Quintana Roo.",
+              "ciudad_id": 197,
+              "ciudad": "Plaza Kukulcán",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 318,
+              "nombre": "Subteniente López",
+              "direccion": "Terminal ADO Subteniente López, Zona Centro, Subteniente López, Quintana Roo.",
+              "ciudad_id": 198,
+              "ciudad": "Subteniente López",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 113,
+              "nombre": "Aeropuerto Tulum",
+              "direccion": "Blvd. Aeropuerto Internacional de Tulum, Macario Gómez, C.P. 77130, Tulum, Q.R.",
+              "ciudad_id": 199,
+              "ciudad": "Tulum",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 116,
+              "nombre": "Gran Cenote Tulum",
+              "direccion": "Carretera Tulum-Cobá Km 4, Tulum, Q.R.",
+              "ciudad_id": 199,
+              "ciudad": "Tulum",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 112,
+              "nombre": "Tulum",
+              "direccion": "Av. Tulum entre Calle Júpiter y Calle Alfa Norte, C.P. 77760, Tulum, Q.R.",
+              "ciudad_id": 199,
+              "ciudad": "Tulum",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 114,
+              "nombre": "Tulum Zona Arqueológica",
+              "direccion": "Carretera Federal 307, Acceso Zona Arqueológica, Tulum, Q.R.",
+              "ciudad_id": 199,
+              "ciudad": "Tulum",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 115,
+              "nombre": "Xel-Há",
+              "direccion": "Carretera Chetumal-Puerto Juárez Km 240, Tulum, Q.R.",
+              "ciudad_id": 199,
+              "ciudad": "Tulum",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 319,
+              "nombre": "Xavage",
+              "direccion": "Terminal ADO Xavage, Zona Centro, Xavage, Quintana Roo.",
+              "ciudad_id": 200,
+              "ciudad": "Xavage",
+              "estado_id": 11,
+              "estado": "Quintana Roo",
+              "codigo_estado": "QROO"
+            },
+            {
+              "terminal_id": 320,
+              "nombre": "Balancán",
+              "direccion": "Terminal ADO Balancán, Zona Centro, Balancán, Tabasco.",
+              "ciudad_id": 201,
+              "ciudad": "Balancán",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 133,
+              "nombre": "Estación Chontalpa",
+              "direccion": "Carretera Huimanguillo-Malpaso s/n, Estación Chontalpa, Tab.",
+              "ciudad_id": 202,
+              "ciudad": "Chontalpa (Estación Chontalpa)",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 126,
+              "nombre": "Comalcalco",
+              "direccion": "Blvd. Adolfo López Mateos No. 310, Centro, Comalcalco, Tab.",
+              "ciudad_id": 203,
+              "ciudad": "Comalcalco",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 127,
+              "nombre": "Comalcalco Intermedio",
+              "direccion": "Prol. Juárez s/n, Salida a Paraíso, Comalcalco, Tab.",
+              "ciudad_id": 203,
+              "ciudad": "Comalcalco",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 128,
+              "nombre": "Tecolutilla Comalcalco",
+              "direccion": "Calle Principal s/n, Villa Tecolutilla, Comalcalco, Tab.",
+              "ciudad_id": 203,
+              "ciudad": "Comalcalco",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 321,
+              "nombre": "Cárdenas",
+              "direccion": "Terminal ADO Cárdenas, Zona Centro, Cárdenas, Tabasco.",
+              "ciudad_id": 204,
+              "ciudad": "Cárdenas",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 132,
+              "nombre": "Emiliano Zapata Intermedio",
+              "direccion": "Carretera Catazajá-Tenosique, Emiliano Zapata, Tab.",
+              "ciudad_id": 205,
+              "ciudad": "Emiliano Zapata",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 131,
+              "nombre": "Emiliano Zapata Tab.",
+              "direccion": "Av. Corregidora s/n, Centro, Emiliano Zapata, Tab.",
+              "ciudad_id": 205,
+              "ciudad": "Emiliano Zapata",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 125,
+              "nombre": "Frontera",
+              "direccion": "Zona Centro / Libramiento Carretera Federal, C.P. 86750, Frontera, Centla, Tab.",
+              "ciudad_id": 206,
+              "ciudad": "Frontera",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 322,
+              "nombre": "Huimanguillo",
+              "direccion": "Terminal ADO Huimanguillo, Zona Centro, Huimanguillo, Tabasco.",
+              "ciudad_id": 207,
+              "ciudad": "Huimanguillo",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 323,
+              "nombre": "Jonuta",
+              "direccion": "Terminal ADO Jonuta, Zona Centro, Jonuta, Tabasco.",
+              "ciudad_id": 208,
+              "ciudad": "Jonuta",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 324,
+              "nombre": "La Venta",
+              "direccion": "Terminal ADO La Venta, Zona Centro, La Venta, Tabasco.",
+              "ciudad_id": 209,
+              "ciudad": "La Venta",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 325,
+              "nombre": "Macuspana",
+              "direccion": "Terminal ADO Macuspana, Zona Centro, Macuspana, Tabasco.",
+              "ciudad_id": 210,
+              "ciudad": "Macuspana",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 129,
+              "nombre": "Paraíso",
+              "direccion": "Calle Ignacio Comonfort esq. Santos Degollado, Centro, Paraíso, Tab.",
+              "ciudad_id": 211,
+              "ciudad": "Paraíso",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 130,
+              "nombre": "Paraíso Intermedio",
+              "direccion": "Carretera Comalcalco-Paraíso s/n, Paraíso, Tab.",
+              "ciudad_id": 211,
+              "ciudad": "Paraíso",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 326,
+              "nombre": "Teapa",
+              "direccion": "Terminal ADO Teapa, Zona Centro, Teapa, Tabasco.",
+              "ciudad_id": 212,
+              "ciudad": "Teapa",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 134,
+              "nombre": "Tenosique",
+              "direccion": "Calle 26 esq. Calle 47, Col. Centro, C.P. 86901, Tenosique de Pino Suárez, Tab.",
+              "ciudad_id": 213,
+              "ciudad": "Tenosique de Pino Suárez",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 123,
+              "nombre": "Aeropuerto Villahermosa",
+              "direccion": "Carretera Villahermosa-Macuspana Km 13, Dos Montes, C.P. 86280, Villahermosa, Tab.",
+              "ciudad_id": 214,
+              "ciudad": "Villahermosa",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 121,
+              "nombre": "Villahermosa",
+              "direccion": "Av. Francisco Javier Mina No. 297 esq. Lino Merino y Lamberto Castellanos, C.P. 86000, Villahermosa, Tab.",
+              "ciudad_id": 214,
+              "ciudad": "Villahermosa",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 124,
+              "nombre": "Villahermosa CD Industrial",
+              "direccion": "Plaza Industrial, Blvd. Industria Nacional Mexicana 3, Lagunas, C.P. 86019, Villahermosa, Tab.",
+              "ciudad_id": 214,
+              "ciudad": "Villahermosa",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 122,
+              "nombre": "Villahermosa Intermedio",
+              "direccion": "Av. Adolfo Ruiz Cortines No. 6, Prol. Francisco Javier Mina, C.P. 86060, Villahermosa, Tab.",
+              "ciudad_id": 214,
+              "ciudad": "Villahermosa",
+              "estado_id": 12,
+              "estado": "Tabasco",
+              "codigo_estado": "TAB"
+            },
+            {
+              "terminal_id": 327,
+              "nombre": "Matamoros",
+              "direccion": "Terminal ADO Matamoros, Zona Centro, Matamoros, Tamaulipas.",
+              "ciudad_id": 215,
+              "ciudad": "Matamoros",
+              "estado_id": 13,
+              "estado": "Tamaulipas",
+              "codigo_estado": "TAMS"
+            },
+            {
+              "terminal_id": 137,
+              "nombre": "Reynosa",
+              "direccion": "Calle Colón esq. Guadalupe Victoria, Zona Centro, C.P. 88500, Reynosa, Tams.",
+              "ciudad_id": 216,
+              "ciudad": "Reynosa",
+              "estado_id": 13,
+              "estado": "Tamaulipas",
+              "codigo_estado": "TAMS"
+            },
+            {
+              "terminal_id": 138,
+              "nombre": "Reynosa Alterna",
+              "direccion": "Blvd. Hidalgo Km 102, Col. Las Fuentes, Reynosa, Tams.",
+              "ciudad_id": 216,
+              "ciudad": "Reynosa",
+              "estado_id": 13,
+              "estado": "Tamaulipas",
+              "codigo_estado": "TAMS"
+            },
+            {
+              "terminal_id": 139,
+              "nombre": "Reynosa Juárez",
+              "direccion": "Av. Benito Juárez s/n, Centro, Reynosa, Tams.",
+              "ciudad_id": 216,
+              "ciudad": "Reynosa",
+              "estado_id": 13,
+              "estado": "Tamaulipas",
+              "codigo_estado": "TAMS"
+            },
+            {
+              "terminal_id": 328,
+              "nombre": "San Fernando",
+              "direccion": "Terminal ADO San Fernando, Zona Centro, San Fernando, Tamaulipas.",
+              "ciudad_id": 217,
+              "ciudad": "San Fernando",
+              "estado_id": 13,
+              "estado": "Tamaulipas",
+              "codigo_estado": "TAMS"
+            },
+            {
+              "terminal_id": 329,
+              "nombre": "Soto la Marina",
+              "direccion": "Terminal ADO Soto la Marina, Zona Centro, Soto la Marina, Tamaulipas.",
+              "ciudad_id": 218,
+              "ciudad": "Soto la Marina",
+              "estado_id": 13,
+              "estado": "Tamaulipas",
+              "codigo_estado": "TAMS"
+            },
+            {
+              "terminal_id": 135,
+              "nombre": "Tampico",
+              "direccion": "Calle Rosalío Bustamante No. 210, Col. Allende, C.P. 89130, Tampico, Tams.",
+              "ciudad_id": 219,
+              "ciudad": "Tampico",
+              "estado_id": 13,
+              "estado": "Tamaulipas",
+              "codigo_estado": "TAMS"
+            },
+            {
+              "terminal_id": 136,
+              "nombre": "Tampico Alterna Norte",
+              "direccion": "Carretera Tampico-Mante No. 1503, Col. del Bosque, Tampico, Tams.",
+              "ciudad_id": 219,
+              "ciudad": "Tampico",
+              "estado_id": 13,
+              "estado": "Tamaulipas",
+              "codigo_estado": "TAMS"
+            },
+            {
+              "terminal_id": 330,
+              "nombre": "Úrsulo Galván (Estación Manuel)",
+              "direccion": "Terminal ADO Úrsulo Galván (Estación Manuel), Zona Centro, Úrsulo Galván (Estación Manuel), Tamaulipas.",
+              "ciudad_id": 220,
+              "ciudad": "Úrsulo Galván (Estación Manuel)",
+              "estado_id": 13,
+              "estado": "Tamaulipas",
+              "codigo_estado": "TAMS"
+            },
+            {
+              "terminal_id": 331,
+              "nombre": "Apizaco",
+              "direccion": "Terminal ADO Apizaco, Zona Centro, Apizaco, Tlaxcala.",
+              "ciudad_id": 221,
+              "ciudad": "Apizaco",
+              "estado_id": 14,
+              "estado": "Tlaxcala",
+              "codigo_estado": "TLAX"
+            },
+            {
+              "terminal_id": 332,
+              "nombre": "Calpulalpan",
+              "direccion": "Terminal ADO Calpulalpan, Zona Centro, Calpulalpan, Tlaxcala.",
+              "ciudad_id": 222,
+              "ciudad": "Calpulalpan",
+              "estado_id": 14,
+              "estado": "Tlaxcala",
+              "codigo_estado": "TLAX"
+            },
+            {
+              "terminal_id": 141,
+              "nombre": "El Carmen Tequexquitla",
+              "direccion": "Carretera Federal México-Veracruz s/n, El Carmen Tequexquitla, Tlax.",
+              "ciudad_id": 223,
+              "ciudad": "El Carmen Tequexquitla",
+              "estado_id": 14,
+              "estado": "Tlaxcala",
+              "codigo_estado": "TLAX"
+            },
+            {
+              "terminal_id": 333,
+              "nombre": "Huamantla",
+              "direccion": "Terminal ADO Huamantla, Zona Centro, Huamantla, Tlaxcala.",
+              "ciudad_id": 224,
+              "ciudad": "Huamantla",
+              "estado_id": 14,
+              "estado": "Tlaxcala",
+              "codigo_estado": "TLAX"
+            },
+            {
+              "terminal_id": 142,
+              "nombre": "San Felipe Ixtacuixtla",
+              "direccion": "Autopista San Martín-Tlaxcala, San Felipe Ixtacuixtla, Tlax.",
+              "ciudad_id": 225,
+              "ciudad": "San Felipe Ixtacuixtla",
+              "estado_id": 14,
+              "estado": "Tlaxcala",
+              "codigo_estado": "TLAX"
+            },
+            {
+              "terminal_id": 140,
+              "nombre": "Tlaxcala de Xicohténcatl",
+              "direccion": "Terminal de Autobuses de Tlaxcala, Centro, Tlaxcala de Xicohténcatl, Tlax.",
+              "ciudad_id": 226,
+              "ciudad": "Tlaxcala de Xicohténcatl",
+              "estado_id": 14,
+              "estado": "Tlaxcala",
+              "codigo_estado": "TLAX"
+            },
+            {
+              "terminal_id": 158,
+              "nombre": "Acayucan",
+              "direccion": "Calle Artículo 123 s/n, Zona Centro, C.P. 96048, Acayucan, Ver.",
+              "ciudad_id": 227,
+              "ciudad": "Acayucan",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 334,
+              "nombre": "Agua Dulce",
+              "direccion": "Terminal ADO Agua Dulce, Zona Centro, Agua Dulce, Veracruz.",
+              "ciudad_id": 228,
+              "ciudad": "Agua Dulce",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 335,
+              "nombre": "Altotonga",
+              "direccion": "Terminal ADO Altotonga, Zona Centro, Altotonga, Veracruz.",
+              "ciudad_id": 229,
+              "ciudad": "Altotonga",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 336,
+              "nombre": "Alvarado",
+              "direccion": "Terminal ADO Alvarado, Zona Centro, Alvarado, Veracruz.",
+              "ciudad_id": 230,
+              "ciudad": "Alvarado",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 338,
+              "nombre": "Carlos A. Carrillo",
+              "direccion": "Terminal ADO Carlos A. Carrillo, Zona Centro, Carlos A. Carrillo, Veracruz.",
+              "ciudad_id": 232,
+              "ciudad": "Carlos A. Carrillo",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 339,
+              "nombre": "Catemaco",
+              "direccion": "Terminal ADO Catemaco, Zona Centro, Catemaco, Veracruz.",
+              "ciudad_id": 233,
+              "ciudad": "Catemaco",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 340,
+              "nombre": "Cerro Azul",
+              "direccion": "Terminal ADO Cerro Azul, Zona Centro, Cerro Azul, Veracruz.",
+              "ciudad_id": 234,
+              "ciudad": "Cerro Azul",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 165,
+              "nombre": "Chicontepec",
+              "direccion": "Calle Constitución s/n, Centro, Chicontepec de Tejeda, Ver.",
+              "ciudad_id": 235,
+              "ciudad": "Chicontepec",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 341,
+              "nombre": "Ciudad Mendoza",
+              "direccion": "Terminal ADO Ciudad Mendoza, Zona Centro, Ciudad Mendoza, Veracruz.",
+              "ciudad_id": 236,
+              "ciudad": "Ciudad Mendoza",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 342,
+              "nombre": "Coatepec",
+              "direccion": "Terminal ADO Coatepec, Zona Centro, Coatepec, Veracruz.",
+              "ciudad_id": 237,
+              "ciudad": "Coatepec",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 147,
+              "nombre": "Coatzacoalcos",
+              "direccion": "Av. Juan Osorio López, C.P. 96598, Coatzacoalcos, Ver.",
+              "ciudad_id": 238,
+              "ciudad": "Coatzacoalcos",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 148,
+              "nombre": "Coatzacoalcos Ex Caseta",
+              "direccion": "Av. del Puente Adolfo López Mateos, C.P. 96490, Coatzacoalcos, Ver.",
+              "ciudad_id": 238,
+              "ciudad": "Coatzacoalcos",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 149,
+              "nombre": "Terminal Alterna Puerto México",
+              "direccion": "Col. Puerto México, Coatzacoalcos, Ver.",
+              "ciudad_id": 238,
+              "ciudad": "Coatzacoalcos",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 343,
+              "nombre": "Comolica",
+              "direccion": "Terminal ADO Comolica, Zona Centro, Comolica, Veracruz.",
+              "ciudad_id": 239,
+              "ciudad": "Comolica",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 164,
+              "nombre": "Caseta Cosamaloapan",
+              "direccion": "Autopista La Tinaja-Cosoleacaque, Caseta Cosamaloapan, Ver.",
+              "ciudad_id": 241,
+              "ciudad": "Cosamaloapan",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 163,
+              "nombre": "Cosamaloapan",
+              "direccion": "Calle Aquiles Serdán No. 167, Col. Centro, C.P. 95400, Cosamaloapan, Ver.",
+              "ciudad_id": 241,
+              "ciudad": "Cosamaloapan",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 344,
+              "nombre": "Coscomatepec de Bravo",
+              "direccion": "Terminal ADO Coscomatepec de Bravo, Zona Centro, Coscomatepec de Bravo, Veracruz.",
+              "ciudad_id": 242,
+              "ciudad": "Coscomatepec de Bravo",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 345,
+              "nombre": "Cosoleacaque",
+              "direccion": "Terminal ADO Cosoleacaque, Zona Centro, Cosoleacaque, Veracruz.",
+              "ciudad_id": 243,
+              "ciudad": "Cosoleacaque",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 150,
+              "nombre": "Córdoba",
+              "direccion": "Central Camionera de Córdoba, Prolongación Av. 6, C.P. 94630, Córdoba, Ver.",
+              "ciudad_id": 240,
+              "ciudad": "Córdoba",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 346,
+              "nombre": "El Barrio",
+              "direccion": "Terminal ADO El Barrio, Zona Centro, El Barrio, Veracruz.",
+              "ciudad_id": 244,
+              "ciudad": "El Barrio",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 347,
+              "nombre": "Emiliano Zapata VER",
+              "direccion": "Terminal ADO Emiliano Zapata, Zona Centro, Emiliano Zapata, Veracruz.",
+              "ciudad_id": 245,
+              "ciudad": "Emiliano Zapata",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 348,
+              "nombre": "Emilio Carranza",
+              "direccion": "Terminal ADO Emilio Carranza, Zona Centro, Emilio Carranza, Veracruz.",
+              "ciudad_id": 246,
+              "ciudad": "Emilio Carranza",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 349,
+              "nombre": "Fortín de las Flores",
+              "direccion": "Terminal ADO Fortín de las Flores, Zona Centro, Fortín de las Flores, Veracruz.",
+              "ciudad_id": 247,
+              "ciudad": "Fortín de las Flores",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 350,
+              "nombre": "Gutiérrez Zamora",
+              "direccion": "Terminal ADO Gutiérrez Zamora, Zona Centro, Gutiérrez Zamora, Veracruz.",
+              "ciudad_id": 248,
+              "ciudad": "Gutiérrez Zamora",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 169,
+              "nombre": "Huatusco",
+              "direccion": "Av. 2 Poniente No. 315, Centro, Huatusco de Chicuellar, Ver.",
+              "ciudad_id": 249,
+              "ciudad": "Huatusco",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 175,
+              "nombre": "Isla",
+              "direccion": "Av. Raúl Sandoval s/n, Centro, Ciudad Isla, Ver.",
+              "ciudad_id": 250,
+              "ciudad": "Isla",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 351,
+              "nombre": "Joachín",
+              "direccion": "Terminal ADO Joachín, Zona Centro, Joachín, Veracruz.",
+              "ciudad_id": 251,
+              "ciudad": "Joachín",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 157,
+              "nombre": "Chachalacas Alterna Cardel",
+              "direccion": "Carretera Cardel-Chachalacas, Úrsulo Galván, José Cardel, Ver.",
+              "ciudad_id": 252,
+              "ciudad": "José Cardel",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 156,
+              "nombre": "José Cardel",
+              "direccion": "Calle Emiliano Zapata No. 78, Col. Centro, C.P. 91680, José Cardel, Ver.",
+              "ciudad_id": 252,
+              "ciudad": "José Cardel",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 352,
+              "nombre": "Juan Díaz Covarrubias",
+              "direccion": "Terminal ADO Juan Díaz Covarrubias, Zona Centro, Juan Díaz Covarrubias, Veracruz.",
+              "ciudad_id": 253,
+              "ciudad": "Juan Díaz Covarrubias",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 353,
+              "nombre": "Juan Rodríguez Clara",
+              "direccion": "Terminal ADO Juan Rodríguez Clara, Zona Centro, Juan Rodríguez Clara, Veracruz.",
+              "ciudad_id": 254,
+              "ciudad": "Juan Rodríguez Clara",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 354,
+              "nombre": "Jáltipan de Morelos",
+              "direccion": "Terminal ADO Jáltipan de Morelos, Zona Centro, Jáltipan de Morelos, Veracruz.",
+              "ciudad_id": 255,
+              "ciudad": "Jáltipan de Morelos",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 355,
+              "nombre": "La Gloria",
+              "direccion": "Terminal ADO La Gloria, Zona Centro, La Gloria, Veracruz.",
+              "ciudad_id": 256,
+              "ciudad": "La Gloria",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 356,
+              "nombre": "La Tinaja",
+              "direccion": "Terminal ADO La Tinaja, Zona Centro, La Tinaja, Veracruz.",
+              "ciudad_id": 257,
+              "ciudad": "La Tinaja",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 173,
+              "nombre": "Las Choapas",
+              "direccion": "Av. 20 de Noviembre No. 412, Col. Centro, Las Choapas, Ver.",
+              "ciudad_id": 258,
+              "ciudad": "Las Choapas",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 174,
+              "nombre": "Terminal Alterna Las Choapas",
+              "direccion": "Blvd. Antonio M. Quirasco, Las Choapas, Ver.",
+              "ciudad_id": 258,
+              "ciudad": "Las Choapas",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 166,
+              "nombre": "Lerdo de Tejada",
+              "direccion": "Av. Juan de la Luz Enríquez s/n, Centro, Lerdo de Tejada, Ver.",
+              "ciudad_id": 259,
+              "ciudad": "Lerdo de Tejada",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 357,
+              "nombre": "Martínez de la Torre",
+              "direccion": "Terminal ADO Martínez de la Torre, Zona Centro, Martínez de la Torre, Veracruz.",
+              "ciudad_id": 260,
+              "ciudad": "Martínez de la Torre",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 159,
+              "nombre": "Minatitlán",
+              "direccion": "Calle Sebastián Lerdo de Tejada No. 10, Col. Centro, C.P. 96700, Minatitlán, Ver.",
+              "ciudad_id": 261,
+              "ciudad": "Minatitlán",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 160,
+              "nombre": "Minatitlán Terminal Sur",
+              "direccion": "Blvd. Institutos Tecnológicos, Col. Nueva Mina, Minatitlán, Ver.",
+              "ciudad_id": 261,
+              "ciudad": "Minatitlán",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 358,
+              "nombre": "Misantla",
+              "direccion": "Terminal ADO Misantla, Zona Centro, Misantla, Veracruz.",
+              "ciudad_id": 262,
+              "ciudad": "Misantla",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 170,
+              "nombre": "Nanchital",
+              "direccion": "Blvd. Lázaro Cárdenas s/n, Centro, Nanchital de Lázaro Cárdenas del Río, Ver.",
+              "ciudad_id": 263,
+              "ciudad": "Nanchital de Lázaro Cárdenas del Río",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 359,
+              "nombre": "Naranjos",
+              "direccion": "Terminal ADO Naranjos, Zona Centro, Naranjos, Veracruz.",
+              "ciudad_id": 264,
+              "ciudad": "Naranjos",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 360,
+              "nombre": "Nautla",
+              "direccion": "Terminal ADO Nautla, Zona Centro, Nautla, Veracruz.",
+              "ciudad_id": 265,
+              "ciudad": "Nautla",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 151,
+              "nombre": "Orizaba",
+              "direccion": "Prolongación de Avenida Oriente 6 No. 564, Orizaba, Ver.",
+              "ciudad_id": 266,
+              "ciudad": "Orizaba",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 361,
+              "nombre": "Otatitlán",
+              "direccion": "Terminal ADO Otatitlán, Zona Centro, Otatitlán, Veracruz.",
+              "ciudad_id": 267,
+              "ciudad": "Otatitlán",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 171,
+              "nombre": "Ozuluama",
+              "direccion": "Calle Hidalgo s/n, Centro, Ozuluama de Mascareñas, Ver.",
+              "ciudad_id": 268,
+              "ciudad": "Ozuluama de Mascareñas",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 362,
+              "nombre": "Palma Sola",
+              "direccion": "Terminal ADO Palma Sola, Zona Centro, Palma Sola, Veracruz.",
+              "ciudad_id": 269,
+              "ciudad": "Palma Sola",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 364,
+              "nombre": "Papantla de Olarte",
+              "direccion": "Terminal ADO Papantla de Olarte, Zona Centro, Papantla de Olarte, Veracruz.",
+              "ciudad_id": 271,
+              "ciudad": "Papantla de Olarte",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 365,
+              "nombre": "Paso de Ovejas",
+              "direccion": "Terminal ADO Paso de Ovejas, Zona Centro, Paso de Ovejas, Veracruz.",
+              "ciudad_id": 272,
+              "ciudad": "Paso de Ovejas",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 155,
+              "nombre": "Perote",
+              "direccion": "Calle Francisco I. Madero No. 18, Col. Centro, C.P. 91270, Perote, Ver.",
+              "ciudad_id": 273,
+              "ciudad": "Perote",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 366,
+              "nombre": "Platón Sánchez",
+              "direccion": "Terminal ADO Platón Sánchez, Zona Centro, Platón Sánchez, Veracruz.",
+              "ciudad_id": 274,
+              "ciudad": "Platón Sánchez",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 367,
+              "nombre": "Playa Vicente",
+              "direccion": "Terminal ADO Playa Vicente, Zona Centro, Playa Vicente, Veracruz.",
+              "ciudad_id": 275,
+              "ciudad": "Playa Vicente",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 152,
+              "nombre": "Poza Rica",
+              "direccion": "Calle Álamo, Col. Palma Sola, C.P. 93320, Poza Rica de Hidalgo, Ver.",
+              "ciudad_id": 276,
+              "ciudad": "Poza Rica",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 153,
+              "nombre": "Poza Rica Alterna Centro",
+              "direccion": "Calle 6 Norte, Col. Obrera, C.P. 93260, Poza Rica de Hidalgo, Ver.",
+              "ciudad_id": 276,
+              "ciudad": "Poza Rica",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 154,
+              "nombre": "Poza Rica Alterna Petrolera",
+              "direccion": "Blvd. Adolfo Ruiz Cortines, Col. Petrolera, Poza Rica, Ver.",
+              "ciudad_id": 276,
+              "ciudad": "Poza Rica",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 363,
+              "nombre": "Pánuco",
+              "direccion": "Terminal ADO Pánuco, Zona Centro, Pánuco, Veracruz.",
+              "ciudad_id": 270,
+              "ciudad": "Pánuco",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 368,
+              "nombre": "Rinconada",
+              "direccion": "Terminal ADO Rinconada, Zona Centro, Rinconada, Veracruz.",
+              "ciudad_id": 277,
+              "ciudad": "Rinconada",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 369,
+              "nombre": "San Andrés Tuxtla",
+              "direccion": "Terminal ADO San Andrés Tuxtla, Zona Centro, San Andrés Tuxtla, Veracruz.",
+              "ciudad_id": 278,
+              "ciudad": "San Andrés Tuxtla",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 370,
+              "nombre": "San Rafael",
+              "direccion": "Terminal ADO San Rafael, Zona Centro, San Rafael, Veracruz.",
+              "ciudad_id": 279,
+              "ciudad": "San Rafael",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 371,
+              "nombre": "Santa Cruz",
+              "direccion": "Terminal ADO Santa Cruz, Zona Centro, Santa Cruz, Veracruz.",
+              "ciudad_id": 280,
+              "ciudad": "Santa Cruz",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 372,
+              "nombre": "Santiago Tuxtla",
+              "direccion": "Terminal ADO Santiago Tuxtla, Zona Centro, Santiago Tuxtla, Veracruz.",
+              "ciudad_id": 281,
+              "ciudad": "Santiago Tuxtla",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 373,
+              "nombre": "Tampico Alto",
+              "direccion": "Terminal ADO Tampico Alto, Zona Centro, Tampico Alto, Veracruz.",
+              "ciudad_id": 282,
+              "ciudad": "Tampico Alto",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 374,
+              "nombre": "Tantoyuca",
+              "direccion": "Terminal ADO Tantoyuca, Zona Centro, Tantoyuca, Veracruz.",
+              "ciudad_id": 283,
+              "ciudad": "Tantoyuca",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 168,
+              "nombre": "Costa Esmeralda",
+              "direccion": "Carretera Federal Nautla-Poza Rica, Franja Costa Esmeralda, Tecolutla, Ver.",
+              "ciudad_id": 284,
+              "ciudad": "Tecolutla",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 167,
+              "nombre": "Tecolutla",
+              "direccion": "Av. Carlos Prieto s/n, Centro, Tecolutla, Ver.",
+              "ciudad_id": 284,
+              "ciudad": "Tecolutla",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 172,
+              "nombre": "Tempoal",
+              "direccion": "Av. 5 de Mayo s/n, Centro, Tempoal de Sánchez, Ver.",
+              "ciudad_id": 285,
+              "ciudad": "Tempoal",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 375,
+              "nombre": "Tepetzintla",
+              "direccion": "Terminal ADO Tepetzintla, Zona Centro, Tepetzintla, Veracruz.",
+              "ciudad_id": 286,
+              "ciudad": "Tepetzintla",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 162,
+              "nombre": "Tierra Blanca",
+              "direccion": "Av. Aquiles Serdán No. 502, Col. Centro, C.P. 95100, Tierra Blanca, Ver.",
+              "ciudad_id": 287,
+              "ciudad": "Tierra Blanca",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 376,
+              "nombre": "Tihuatlán",
+              "direccion": "Terminal ADO Tihuatlán, Zona Centro, Tihuatlán, Veracruz.",
+              "ciudad_id": 288,
+              "ciudad": "Tihuatlán",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 377,
+              "nombre": "Tlacotalpan",
+              "direccion": "Terminal ADO Tlacotalpan, Zona Centro, Tlacotalpan, Veracruz.",
+              "ciudad_id": 289,
+              "ciudad": "Tlacotalpan",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 378,
+              "nombre": "Tlapacoyan",
+              "direccion": "Terminal ADO Tlapacoyan, Zona Centro, Tlapacoyan, Veracruz.",
+              "ciudad_id": 290,
+              "ciudad": "Tlapacoyan",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 379,
+              "nombre": "Tres Valles",
+              "direccion": "Terminal ADO Tres Valles, Zona Centro, Tres Valles, Veracruz.",
+              "ciudad_id": 291,
+              "ciudad": "Tres Valles",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 161,
+              "nombre": "Tuxpan",
+              "direccion": "Blvd. Jesús Reyes Heroles / Calle Genaro Rodríguez No. 1, Col. Centro, C.P. 92800, Tuxpan, Ver.",
+              "ciudad_id": 292,
+              "ciudad": "Tuxpan",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 380,
+              "nombre": "Vega de Alatorre",
+              "direccion": "Terminal ADO Vega de Alatorre, Zona Centro, Vega de Alatorre, Veracruz.",
+              "ciudad_id": 293,
+              "ciudad": "Vega de Alatorre",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 145,
+              "nombre": "Aeropuerto Veracruz",
+              "direccion": "Carretera Veracruz-Xalapa Km 13.5, C.P. 91698, Veracruz, Ver.",
+              "ciudad_id": 294,
+              "ciudad": "Veracruz",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 143,
+              "nombre": "Veracruz",
+              "direccion": "Prol. Av. Salvador Díaz Mirón No. 1698, Col. Centro, C.P. 91910, Veracruz, Ver.",
+              "ciudad_id": 294,
+              "ciudad": "Veracruz",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 144,
+              "nombre": "Veracruz Norte",
+              "direccion": "Av. Dr. Rafael Cuervo x Playa Linda, C.P. 91810, Veracruz, Ver.",
+              "ciudad_id": 294,
+              "ciudad": "Veracruz",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 381,
+              "nombre": "Villa Azueta",
+              "direccion": "Terminal ADO Villa Azueta, Zona Centro, Villa Azueta, Veracruz.",
+              "ciudad_id": 295,
+              "ciudad": "Villa Azueta",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 146,
+              "nombre": "Xalapa CAXA",
+              "direccion": "Av. 20 de Noviembre Oriente No. 271, Col. Álvaro Obregón, C.P. 91066, Xalapa Enríquez, Ver.",
+              "ciudad_id": 296,
+              "ciudad": "Xalapa Enríquez",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 382,
+              "nombre": "Yecuatla",
+              "direccion": "Terminal ADO Yecuatla, Zona Centro, Yecuatla, Veracruz.",
+              "ciudad_id": 297,
+              "ciudad": "Yecuatla",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 383,
+              "nombre": "Zempoala",
+              "direccion": "Terminal ADO Zempoala, Zona Centro, Zempoala, Veracruz.",
+              "ciudad_id": 298,
+              "ciudad": "Zempoala",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 384,
+              "nombre": "Álamo",
+              "direccion": "Terminal ADO Álamo, Zona Centro, Álamo, Veracruz.",
+              "ciudad_id": 299,
+              "ciudad": "Álamo",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 337,
+              "nombre": "Ángel R. Cabada",
+              "direccion": "Terminal ADO Ángel R. Cabada, Zona Centro, Ángel R. Cabada, Veracruz.",
+              "ciudad_id": 231,
+              "ciudad": "Ángel R. Cabada",
+              "estado_id": 15,
+              "estado": "Veracruz",
+              "codigo_estado": "VER"
+            },
+            {
+              "terminal_id": 385,
+              "nombre": "Chichén Itzá",
+              "direccion": "Terminal ADO Chichén Itzá, Zona Centro, Chichén Itzá, Yucatán.",
+              "ciudad_id": 300,
+              "ciudad": "Chichén Itzá",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            },
+            {
+              "terminal_id": 180,
+              "nombre": "Aeropuerto Mérida",
+              "direccion": "Aeropuerto Internacional de Mérida, Área de Ascenso y Descenso, C.P. 97291, Mérida, Yuc.",
+              "ciudad_id": 303,
+              "ciudad": "Mérida",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            },
+            {
+              "terminal_id": 177,
+              "nombre": "Mérida Altabrisa",
+              "direccion": "Calle 26 No. 199-916, Col. Altabrisa, C.P. 97133, Mérida, Yuc.",
+              "ciudad_id": 303,
+              "ciudad": "Mérida",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            },
+            {
+              "terminal_id": 176,
+              "nombre": "Mérida Centro Histórico",
+              "direccion": "Central de Autobuses de Mérida, Calle 70 No. 555, Col. Centro, C.P. 97000, Mérida, Yuc.",
+              "ciudad_id": 303,
+              "ciudad": "Mérida",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            },
+            {
+              "terminal_id": 179,
+              "nombre": "Mérida Term Caucel",
+              "direccion": "Av. San Pedro y Calle 56, C.P. 97314, Mérida, Yuc.",
+              "ciudad_id": 303,
+              "ciudad": "Mérida",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            },
+            {
+              "terminal_id": 178,
+              "nombre": "Mérida Terminal Paseo 60",
+              "direccion": "Calle 60 esq. Av. Cupules, Col. Centro, C.P. 97000, Mérida, Yuc.",
+              "ciudad_id": 303,
+              "ciudad": "Mérida",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            },
+            {
+              "terminal_id": 386,
+              "nombre": "Mérida Periférico",
+              "direccion": "Terminal ADO Mérida Periférico, Zona Centro, Mérida Periférico, Yucatán.",
+              "ciudad_id": 301,
+              "ciudad": "Mérida Periférico",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            },
+            {
+              "terminal_id": 387,
+              "nombre": "Mérida Terminal Única",
+              "direccion": "Terminal ADO Mérida Terminal Única, Zona Centro, Mérida Terminal Única, Yucatán.",
+              "ciudad_id": 302,
+              "ciudad": "Mérida Terminal Única",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            },
+            {
+              "terminal_id": 388,
+              "nombre": "Oxkutzcab",
+              "direccion": "Terminal ADO Oxkutzcab, Zona Centro, Oxkutzcab, Yucatán.",
+              "ciudad_id": 304,
+              "ciudad": "Oxkutzcab",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            },
+            {
+              "terminal_id": 389,
+              "nombre": "Peto",
+              "direccion": "Terminal ADO Peto, Zona Centro, Peto, Yucatán.",
+              "ciudad_id": 305,
+              "ciudad": "Peto",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            },
+            {
+              "terminal_id": 390,
+              "nombre": "Tekax de Álvaro Obregón",
+              "direccion": "Terminal ADO Tekax de Álvaro Obregón, Zona Centro, Tekax de Álvaro Obregón, Yucatán.",
+              "ciudad_id": 306,
+              "ciudad": "Tekax de Álvaro Obregón",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            },
+            {
+              "terminal_id": 391,
+              "nombre": "Ticul",
+              "direccion": "Terminal ADO Ticul, Zona Centro, Ticul, Yucatán.",
+              "ciudad_id": 307,
+              "ciudad": "Ticul",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            },
+            {
+              "terminal_id": 392,
+              "nombre": "Tizimín",
+              "direccion": "Terminal ADO Tizimín, Zona Centro, Tizimín, Yucatán.",
+              "ciudad_id": 308,
+              "ciudad": "Tizimín",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            },
+            {
+              "terminal_id": 393,
+              "nombre": "Tzucacab",
+              "direccion": "Terminal ADO Tzucacab, Zona Centro, Tzucacab, Yucatán.",
+              "ciudad_id": 309,
+              "ciudad": "Tzucacab",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            },
+            {
+              "terminal_id": 394,
+              "nombre": "Valladolid",
+              "direccion": "Terminal ADO Valladolid, Zona Centro, Valladolid, Yucatán.",
+              "ciudad_id": 310,
+              "ciudad": "Valladolid",
+              "estado_id": 16,
+              "estado": "Yucatán",
+              "codigo_estado": "YUC"
+            }
+          ]
+        }
+      },
+      "sqlstate": null,
+      "ms": 9.68,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-003",
+      "module": "Catálogo",
+      "scenario": "Búsqueda de corridas por origen/destino con asientos libres",
+      "input": "159→147",
+      "expected": "200 + validación",
+      "obtained": {
+        "status": 200,
+        "body": {
+          "total": 5,
+          "data": [
+            {
+              "corrida_id": 792,
+              "fecha_hora_salida": "2026-12-14 22:30:00",
+              "ruta": "CDMX - COATZACOALCOS",
+              "marca": "ADO Platino",
+              "clase_servicio": "Lujo",
+              "matricula": "AD0837BLX",
+              "numero_asientos": 27,
+              "origen": "Minatitlán",
+              "destino": "Coatzacoalcos",
+              "minutos_viaje": 35,
+              "asientos": 27,
+              "asientos_libres": 24
+            },
+            {
+              "corrida_id": 1257,
+              "fecha_hora_salida": "2026-12-15 10:40:00",
+              "ruta": "VERACRUZ - COATZACOALCOS",
+              "marca": "AU",
+              "clase_servicio": "Económico",
+              "matricula": "AD0582BAG",
+              "numero_asientos": 45,
+              "origen": "Minatitlán",
+              "destino": "Coatzacoalcos",
+              "minutos_viaje": 35,
+              "asientos": 45,
+              "asientos_libres": 45
+            },
+            {
+              "corrida_id": 2207,
+              "fecha_hora_salida": "2026-12-16 07:00:00",
+              "ruta": "ACAYUCAN - LAS CHOAPAS",
+              "marca": "ADO GL",
+              "clase_servicio": "Ejecutivo",
+              "matricula": "AD1175CAZ",
+              "numero_asientos": 40,
+              "origen": "Minatitlán",
+              "destino": "Coatzacoalcos",
+              "minutos_viaje": 30,
+              "asientos": 40,
+              "asientos_libres": 40
+            },
+            {
+              "corrida_id": 2812,
+              "fecha_hora_salida": "2026-12-16 22:30:00",
+              "ruta": "MINATITLÁN - COATZACOALCOS",
+              "marca": "ADO GL",
+              "clase_servicio": "Ejecutivo",
+              "matricula": "AD1339CHV",
+              "numero_asientos": 40,
+              "origen": "Minatitlán",
+              "destino": "Coatzacoalcos",
+              "minutos_viaje": 40,
+              "asientos": 40,
+              "asientos_libres": 40
+            },
+            {
+              "corrida_id": 3154,
+              "fecha_hora_salida": "2026-12-17 06:10:00",
+              "ruta": "CDMX - COATZACOALCOS",
+              "marca": "AU",
+              "clase_servicio": "Económico",
+              "matricula": "AD0026ABC",
+              "numero_asientos": 49,
+              "origen": "Minatitlán",
+              "destino": "Coatzacoalcos",
+              "minutos_viaje": 35,
+              "asientos": 49,
+              "asientos_libres": 49
+            }
+          ]
+        }
+      },
+      "sqlstate": null,
+      "ms": 14.3,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-004",
+      "module": "Disponibilidad",
+      "scenario": "Mapa de asientos con estado por tramo",
+      "input": "corrida 792",
+      "expected": "200 + validación",
+      "obtained": {
+        "status": 200,
+        "body": {
+          "corrida_id": 792,
+          "origen_id": 159,
+          "destino_id": 147,
+          "tramos": [
+            14
+          ],
+          "asientos": [
+            {
+              "asiento_id": 30256,
+              "numero_asiento": "1",
+              "libre": false,
+              "estado": "vendido",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30267,
+              "numero_asiento": "2",
+              "libre": false,
+              "estado": "vendido",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30276,
+              "numero_asiento": "3",
+              "libre": false,
+              "estado": "vendido",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30277,
+              "numero_asiento": "4",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30278,
+              "numero_asiento": "5",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30279,
+              "numero_asiento": "6",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30280,
+              "numero_asiento": "7",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30281,
+              "numero_asiento": "8",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30282,
+              "numero_asiento": "9",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30257,
+              "numero_asiento": "10",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30258,
+              "numero_asiento": "11",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30259,
+              "numero_asiento": "12",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30260,
+              "numero_asiento": "13",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30261,
+              "numero_asiento": "14",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30262,
+              "numero_asiento": "15",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30263,
+              "numero_asiento": "16",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30264,
+              "numero_asiento": "17",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30265,
+              "numero_asiento": "18",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30266,
+              "numero_asiento": "19",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30268,
+              "numero_asiento": "20",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30269,
+              "numero_asiento": "21",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30270,
+              "numero_asiento": "22",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30271,
+              "numero_asiento": "23",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30272,
+              "numero_asiento": "24",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30273,
+              "numero_asiento": "25",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30274,
+              "numero_asiento": "26",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            },
+            {
+              "asiento_id": 30275,
+              "numero_asiento": "27",
+              "libre": true,
+              "estado": "libre",
+              "bloqueo_expira": null
+            }
+          ]
+        }
+      },
+      "sqlstate": null,
+      "ms": 6.58,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-005",
+      "module": "Tarifas",
+      "scenario": "Tarifa vigente devuelve precio base positivo",
+      "input": "159→147",
+      "expected": "200 + validación",
+      "obtained": {
+        "status": 200,
+        "body": {
+          "total": 4,
+          "data": [
+            {
+              "tarifa_id": 16394,
+              "origen_id": 159,
+              "destino_id": 147,
+              "marca_id": 2,
+              "marca": "AU",
+              "clase_servicio": "Económico",
+              "precio_base": "142.00",
+              "vigencia_inicio": "2026-01-01",
+              "vigencia_fin": "2027-02-28",
+              "precio_con_iva": "164.72"
+            },
+            {
+              "tarifa_id": 16396,
+              "origen_id": 159,
+              "destino_id": 147,
+              "marca_id": 4,
+              "marca": "ADO",
+              "clase_servicio": "Primera",
+              "precio_base": "168.00",
+              "vigencia_inicio": "2026-01-01",
+              "vigencia_fin": "2027-02-28",
+              "precio_con_iva": "194.88"
+            },
+            {
+              "tarifa_id": 16395,
+              "origen_id": 159,
+              "destino_id": 147,
+              "marca_id": 3,
+              "marca": "ADO GL",
+              "clase_servicio": "Ejecutivo",
+              "precio_base": "192.00",
+              "vigencia_inicio": "2026-01-01",
+              "vigencia_fin": "2027-02-28",
+              "precio_con_iva": "222.72"
+            },
+            {
+              "tarifa_id": 16393,
+              "origen_id": 159,
+              "destino_id": 147,
+              "marca_id": 1,
+              "marca": "ADO Platino",
+              "clase_servicio": "Lujo",
+              "precio_base": "224.00",
+              "vigencia_inicio": "2026-01-01",
+              "vigencia_fin": "2027-02-28",
+              "precio_con_iva": "259.84"
+            }
+          ]
+        }
+      },
+      "sqlstate": null,
+      "ms": 3.76,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-006",
+      "module": "Venta",
+      "scenario": "Reservación válida bloquea el asiento y congela precio",
+      "input": {
+        "cliente_id": 1,
+        "corrida": 792,
+        "asiento": 30277
+      },
+      "expected": "201 + validación",
+      "obtained": {
+        "status": 201,
+        "body": {
+          "reservacion_id": 2512,
+          "clave_reservacion": "6874CB71CB",
+          "expira_en": "2026-12-11 06:07:01.223",
+          "total": 224,
+          "tarifa_id": 16393,
+          "tramos": [
+            14
+          ],
+          "detalles": [
+            {
+              "detalle_id": 4332,
+              "precio": 224,
+              "asiento_id": 30277
+            }
+          ],
+          "estado": "pendiente"
+        }
+      },
+      "sqlstate": null,
+      "ms": 23.05,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-007",
+      "module": "Venta",
+      "scenario": "Consulta de reservación con detalle y asiento",
+      "input": 2512,
+      "expected": "200 + validación",
+      "obtained": {
+        "status": 200,
+        "body": {
+          "reservacion_id": 2512,
+          "cliente_id": 1,
+          "clave_reservacion": "6874CB71CB",
+          "fecha_creacion": "2026-12-11 05:52:01.212484",
+          "expira_en": "2026-12-11 06:07:01.223",
+          "total": "224.00",
+          "estado": "pendiente",
+          "canal_venta": "web",
+          "detalles": [
+            {
+              "detalle_id": 4332,
+              "nombre_pasajero": "Ana",
+              "apellidos_pasajero": "Prueba E2E",
+              "precio": "224.00",
+              "estado": "pendiente",
+              "tipo_tarifa_id": 1,
+              "categoria_id": 1,
+              "asientos": "4"
+            }
+          ],
+          "pagos": []
+        }
+      },
+      "sqlstate": null,
+      "ms": 3.92,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-008",
+      "module": "Pagos",
+      "scenario": "Pago con monto distinto al total es rechazado",
+      "input": {
+        "rid": 2512,
+        "monto": 1
+      },
+      "expected": "422 + validación",
+      "obtained": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "MONTO_NO_COINCIDE",
+            "message": "El monto no coincide con el total de la reservación",
+            "request_id": "4524bcdf-dd56-4d59-9337-0700b14f6e5b"
+          }
+        }
+      },
+      "sqlstate": null,
+      "ms": 5.2,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-009",
+      "module": "Pagos",
+      "scenario": "Pago aprobado emite boleto y ocupa el asiento",
+      "input": {
+        "rid": 2512
+      },
+      "expected": "200 + validación",
+      "obtained": {
+        "status": 200,
+        "body": {
+          "idempotente": false,
+          "pago_id": 2634,
+          "monto": 224,
+          "boletos": [
+            "BOL-20260004182"
+          ],
+          "total": 224
+        }
+      },
+      "sqlstate": null,
+      "ms": 8.7,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-010",
+      "module": "Boletos",
+      "scenario": "Consulta de boleto con corrida, ruta y asientos",
+      "input": "BOL-20260004182",
+      "expected": "200 + validación",
+      "obtained": {
+        "status": 200,
+        "body": {
+          "boleto_id": "BOL-20260004182",
+          "estado": "vigente",
+          "fecha_emision": "2026-12-11 05:52:01.240653",
+          "folio_factura": null,
+          "detalle_id": 4332,
+          "nombre_pasajero": "Ana",
+          "apellidos_pasajero": "Prueba E2E",
+          "precio": "224.00",
+          "seguro": false,
+          "tipo_tarifa": "Tarifa Regular",
+          "categoria": "Adulto",
+          "reservacion_id": 2512,
+          "clave_reservacion": "6874CB71CB",
+          "canal_venta": "web",
+          "corrida_id": 792,
+          "fecha_hora_salida": "2026-12-14 22:30:00",
+          "ruta": "CDMX - COATZACOALCOS",
+          "marca": "ADO Platino",
+          "clase_servicio": "Lujo",
+          "matricula": "AD0837BLX",
+          "origen": "Minatitlán",
+          "destino": "Coatzacoalcos",
+          "asientos": "4",
+          "cancelacion": null
+        }
+      },
+      "sqlstate": null,
+      "ms": 5.96,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-011",
+      "module": "Pagos",
+      "scenario": "Reintento del mismo pago es idempotente (no duplica boletos)",
+      "input": "referencia E2E-2512",
+      "expected": "<400 + validación",
+      "obtained": {
+        "status": 200,
+        "body": {
+          "idempotente": true,
+          "pago": {
+            "pago_id": 2634,
+            "monto": "224.00",
+            "estado": "aprobado",
+            "referencia": "E2E-2512"
+          },
+          "boletos": [
+            {
+              "boleto_id": "BOL-20260004182",
+              "estado": "vigente"
+            }
+          ]
+        }
+      },
+      "sqlstate": null,
+      "ms": 8.02,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-012",
+      "module": "Cancelaciones",
+      "scenario": "Cancelación reembolsa al monedero y libera el asiento",
+      "input": "BOL-20260004182",
+      "expected": "201 + validación",
+      "obtained": {
+        "status": 201,
+        "body": {
+          "cancelacion_id": 419,
+          "boleto_id": "BOL-20260004182",
+          "monto_reembolso": 224,
+          "estado_reembolso": "abonado",
+          "boleto_estado": "cancelado"
+        }
+      },
+      "sqlstate": null,
+      "ms": 12.2,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-013",
+      "module": "Cancelaciones",
+      "scenario": "Doble cancelación es bloqueada (idempotencia del reembolso)",
+      "input": "BOL-20260004182",
+      "expected": "409 + validación",
+      "obtained": {
+        "status": 409,
+        "body": {
+          "error": {
+            "code": "BOLETO_NO_CANCELABLE",
+            "message": "El boleto está cancelado",
+            "request_id": "e1bc421e-d28a-40a1-932f-f15328687083"
+          }
+        }
+      },
+      "sqlstate": null,
+      "ms": 3.24,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-014",
+      "module": "Disponibilidad",
+      "scenario": "Asiento ya bloqueado no se puede reservar",
+      "input": 30277,
+      "expected": "409 + validación",
+      "obtained": {
+        "status": 409,
+        "body": {
+          "error": {
+            "code": "ASIENTO_OCUPADO",
+            "message": "Uno o más asientos ya no están disponibles",
+            "details": {
+              "asientos": [
+                30277
+              ]
+            },
+            "request_id": "53bcc792-3816-471c-a924-0c4842795233"
+          }
+        }
+      },
+      "sqlstate": null,
+      "ms": 4.57,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-015",
+      "module": "Catálogo",
+      "scenario": "Corrida inexistente devuelve 404",
+      "input": "corrida 99999999",
+      "expected": "404",
+      "obtained": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "CORRIDA_NO_EXISTE",
+            "message": "Corrida no encontrada",
+            "request_id": "53522cfd-bacb-4ae9-91ee-1880e86aa698"
+          }
+        }
+      },
+      "sqlstate": null,
+      "ms": 2.63,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-016",
+      "module": "Catálogo",
+      "scenario": "Trayecto inválido en la ruta es rechazado",
+      "input": "origen=1 destino=394",
+      "expected": "422 + validación",
+      "obtained": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "RUTA_INVALIDA",
+            "message": "El origen/destino no pertenece a la ruta de la corrida",
+            "request_id": "250bba49-8e0e-48a9-a5fa-d9e829470e73"
+          }
+        }
+      },
+      "sqlstate": null,
+      "ms": 3.12,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-017",
+      "module": "Clientes",
+      "scenario": "Cliente inexistente devuelve 404",
+      "input": "cliente 99999999",
+      "expected": "404",
+      "obtained": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "CLIENTE_NO_EXISTE",
+            "message": "Cliente no encontrado",
+            "request_id": "05904ccc-8a8c-4651-9105-09de1ac9b6f8"
+          }
+        }
+      },
+      "sqlstate": null,
+      "ms": 2.31,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-018",
+      "module": "Seguridad",
+      "scenario": "Inyección SQL en parámetro no altera el esquema",
+      "input": "origen=1;DROP TABLE boleto",
+      "expected": "400 + validación",
+      "obtained": {
+        "status": 400,
+        "body": {
+          "respuesta": {
+            "error": {
+              "code": "VALIDACION",
+              "message": "Parámetros inválidos",
+              "details": [
+                {
+                  "campo": "origen",
+                  "mensaje": "Expected number, received nan"
+                }
+              ],
+              "request_id": "57871236-3c31-44f8-925d-0c7fe49dd36b"
+            }
+          },
+          "tablas": 30
+        }
+      },
+      "sqlstate": null,
+      "ms": 2.07,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-019",
+      "module": "Seguridad",
+      "scenario": "Consola SQL rechaza sentencias de escritura",
+      "input": "DELETE FROM boleto",
+      "expected": "422 + validación",
+      "obtained": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "SOLO_LECTURA",
+            "message": "Solo se permiten consultas SELECT/WITH",
+            "request_id": "072afc02-aa1c-44bd-8cc3-5f20f1b8a97c"
+          }
+        }
+      },
+      "sqlstate": null,
+      "ms": 2.93,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-020",
+      "module": "Seguridad",
+      "scenario": "Consola SQL rechaza múltiples sentencias",
+      "input": "SELECT 1; DROP TABLE boleto",
+      "expected": "422 + validación",
+      "obtained": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "UNA_SENTENCIA",
+            "message": "Ejecuta una sola sentencia por vez",
+            "request_id": "58a90c32-5e7f-4674-9a5a-9251d00bc58f"
+          }
+        }
+      },
+      "sqlstate": null,
+      "ms": 1.42,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-021",
+      "module": "Seguridad",
+      "scenario": "Consola SQL permite SELECT y limita filas",
+      "input": "SELECT * FROM terminal LIMIT 5",
+      "expected": "200 + validación",
+      "obtained": {
+        "status": 200,
+        "body": {
+          "filas": 5,
+          "columnas": [
+            "terminal_id",
+            "nombre",
+            "direccion",
+            "ciudad_id"
+          ],
+          "duracion_ms": 0.86,
+          "data": [
+            {
+              "terminal_id": 1,
+              "nombre": "México TAPO",
+              "direccion": "Calzada Ignacio Zaragoza No. 200, Col. 10 de Mayo, C.P. 15390, Venustiano Carranza, CDMX.",
+              "ciudad_id": 38
+            },
+            {
+              "terminal_id": 2,
+              "nombre": "México TAPO Colón",
+              "direccion": "Calzada Ignacio Zaragoza No. 200, Col. 10 de Mayo, C.P. 15390, Venustiano Carranza, CDMX.",
+              "ciudad_id": 38
+            },
+            {
+              "terminal_id": 3,
+              "nombre": "México TAPO Lujo",
+              "direccion": "Calzada Ignacio Zaragoza No. 200, Col. 10 de Mayo, C.P. 15390, Venustiano Carranza, CDMX.",
+              "ciudad_id": 38
+            },
+            {
+              "terminal_id": 4,
+              "nombre": "México TAPO Texcoco",
+              "direccion": "Calzada Ignacio Zaragoza No. 200, C.P. 15390, Venustiano Carranza, CDMX.",
+              "ciudad_id": 38
+            },
+            {
+              "terminal_id": 5,
+              "nombre": "Aeropuerto AICM T1, CDMX",
+              "direccion": "Av. Capitán Carlos León, Terminal 1, Venustiano Carranza, C.P. 15620, Ciudad de México.",
+              "ciudad_id": 31
+            }
+          ]
+        }
+      },
+      "sqlstate": null,
+      "ms": 2.57,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-022",
+      "module": "Reportes",
+      "scenario": "Reporte administrativo agrega ingresos y ocupación",
+      "input": "GET /api/admin/reportes",
+      "expected": "200 + validación",
+      "obtained": {
+        "status": 200,
+        "body": {
+          "resumen": {
+            "ingresos_totales": "3540723.01",
+            "pagos_aprobados": 2326,
+            "pagos_rechazados": 129,
+            "boletos_vigentes": 3351,
+            "boletos_cancelados": 414,
+            "reembolsos": "425170.08",
+            "reservas_activas": 20,
+            "saldo_monedero": "1155166.10"
+          },
+          "ventas_por_dia": [
+            {
+              "dia": "2026-11-11",
+              "monto": "43382.45",
+              "pagos": 22
+            },
+            {
+              "dia": "2026-11-12",
+              "monto": "34244.00",
+              "pagos": 31
+            },
+            {
+              "dia": "2026-11-13",
+              "monto": "37562.32",
+              "pagos": 30
+            },
+            {
+              "dia": "2026-11-14",
+              "monto": "57479.36",
+              "pagos": 31
+            },
+            {
+              "dia": "2026-11-15",
+              "monto": "27398.32",
+              "pagos": 31
+            },
+            {
+              "dia": "2026-11-16",
+              "monto": "38068.70",
+              "pagos": 32
+            },
+            {
+              "dia": "2026-11-17",
+              "monto": "41171.08",
+              "pagos": 26
+            },
+            {
+              "dia": "2026-11-18",
+              "monto": "46242.49",
+              "pagos": 36
+            },
+            {
+              "dia": "2026-11-19",
+              "monto": "32232.48",
+              "pagos": 29
+            },
+            {
+              "dia": "2026-11-20",
+              "monto": "50174.66",
+              "pagos": 29
+            },
+            {
+              "dia": "2026-11-21",
+              "monto": "52164.74",
+              "pagos": 32
+            },
+            {
+              "dia": "2026-11-22",
+              "monto": "45173.38",
+              "pagos": 27
+            },
+            {
+              "dia": "2026-11-23",
+              "monto": "44756.35",
+              "pagos": 31
+            },
+            {
+              "dia": "2026-11-24",
+              "monto": "38635.38",
+              "pagos": 30
+            },
+            {
+              "dia": "2026-11-25",
+              "monto": "42475.64",
+              "pagos": 31
+            },
+            {
+              "dia": "2026-11-26",
+              "monto": "61064.90",
+              "pagos": 30
+            },
+            {
+              "dia": "2026-11-27",
+              "monto": "44130.98",
+              "pagos": 31
+            },
+            {
+              "dia": "2026-11-28",
+              "monto": "36765.82",
+              "pagos": 28
+            },
+            {
+              "dia": "2026-11-29",
+              "monto": "70004.05",
+              "pagos": 33
+            },
+            {
+              "dia": "2026-11-30",
+              "monto": "46474.24",
+              "pagos": 33
+            },
+            {
+              "dia": "2026-12-01",
+              "monto": "34410.60",
+              "pagos": 24
+            },
+            {
+              "dia": "2026-12-02",
+              "monto": "59318.45",
+              "pagos": 31
+            },
+            {
+              "dia": "2026-12-03",
+              "monto": "38585.50",
+              "pagos": 25
+            },
+            {
+              "dia": "2026-12-04",
+              "monto": "31082.48",
+              "pagos": 28
+            },
+            {
+              "dia": "2026-12-05",
+              "monto": "47244.00",
+              "pagos": 32
+            },
+            {
+              "dia": "2026-12-06",
+              "monto": "33267.30",
+              "pagos": 28
+            },
+            {
+              "dia": "2026-12-07",
+              "monto": "36791.70",
+              "pagos": 29
+            },
+            {
+              "dia": "2026-12-08",
+              "monto": "37557.50",
+              "pagos": 29
+            },
+            {
+              "dia": "2026-12-09",
+              "monto": "55588.11",
+              "pagos": 28
+            },
+            {
+              "dia": "2026-12-10",
+              "monto": "42026.80",
+              "pagos": 32
+            },
+            {
+              "dia": "2026-12-11",
+              "monto": "50874.50",
+              "pagos": 34
+            },
+            {
+              "dia": "2026-12-12",
+              "monto": "43355.14",
+              "pagos": 27
+            },
+            {
+              "dia": "2026-12-13",
+              "monto": "39814.82",
+              "pagos": 27
+            },
+            {
+              "dia": "2026-12-14",
+              "monto": "13292.00",
+              "pagos": 11
+            }
+          ],
+          "por_metodo": [
+            {
+              "metodo_pago": "tarjeta_credito",
+              "pagos": 793,
+              "monto": "1547737.03"
+            },
+            {
+              "metodo_pago": "tarjeta_debito",
+              "pagos": 712,
+              "monto": "1056180.18"
+            },
+            {
+              "metodo_pago": "efectivo",
+              "pagos": 401,
+              "monto": "445667.68"
+            },
+            {
+              "metodo_pago": "transferencia",
+              "pagos": 205,
+              "monto": "384237.54"
+            },
+            {
+              "metodo_pago": "saldo_max",
+              "pagos": 215,
+              "monto": "106900.58"
+            }
+          ],
+          "top_rutas": [
+            {
+              "ruta": "ACAPULCO - LÁZARO CÁRDENAS",
+              "boletos": 65,
+              "ingresos": "48208.80"
+            },
+            {
+              "ruta": "MÉRIDA - VILLAHERMOSA",
+              "boletos": 60,
+              "ingresos": "47957.70"
+            },
+            {
+              "ruta": "CDMX - EL CARMEN TEQUEXQUITLA",
+              "boletos": 68,
+              "ingresos": "41643.86"
+            },
+            {
+              "ruta": "VILLAHERMOSA - MÉRIDA",
+              "boletos": 55,
+              "ingresos": "40545.10"
+            },
+            {
+              "ruta": "CDMX - MATAMOROS",
+              "boletos": 17,
+              "ingresos": "39703.60"
+            },
+            {
+              "ruta": "VERACRUZ - REYNOSA",
+              "boletos": 15,
+              "ingresos": "39522.00"
+            },
+            {
+              "ruta": "TAPACHULA - TUXTLA GUTIÉRREZ",
+              "boletos": 71,
+              "ingresos": "36376.74"
+            },
+            {
+              "ruta": "CHETUMAL - CANCÚN",
+              "boletos": 42,
+              "ingresos": "31503.88"
+            },
+            {
+              "ruta": "MÉRIDA - FELIPE CARRILLO PUERTO",
+              "boletos": 49,
+              "ingresos": "30496.34"
+            },
+            {
+              "ruta": "TUXTLA GUTIÉRREZ - CDMX",
+              "boletos": 16,
+              "ingresos": "29745.16"
+            }
+          ],
+          "ocupacion": [
+            {
+              "corrida_id": 2153,
+              "fecha_hora_salida": "2026-12-16 06:30:00",
+              "ruta": "TUXTLA GUTIÉRREZ - TAPACHULA",
+              "asientos_vendidos": "9",
+              "asientos_total": "27",
+              "ocupacion_pct": "33.3"
+            },
+            {
+              "corrida_id": 2479,
+              "fecha_hora_salida": "2026-12-16 21:00:00",
+              "ruta": "MÉRIDA - VILLAHERMOSA",
+              "asientos_vendidos": "11",
+              "asientos_total": "40",
+              "ocupacion_pct": "27.5"
+            },
+            {
+              "corrida_id": 3850,
+              "fecha_hora_salida": "2026-12-17 12:00:00",
+              "ruta": "CHETUMAL - CANCÚN",
+              "asientos_vendidos": "7",
+              "asientos_total": "27",
+              "ocupacion_pct": "25.9"
+            },
+            {
+              "corrida_id": 8009,
+              "fecha_hora_salida": "2026-12-20 18:45:00",
+              "ruta": "MÉRIDA - MÉRIDA",
+              "asientos_vendidos": "7",
+              "asientos_total": "27",
+              "ocupacion_pct": "25.9"
+            },
+            {
+              "corrida_id": 1582,
+              "fecha_hora_salida": "2026-12-15 21:30:00",
+              "ruta": "VILLAHERMOSA - MÉRIDA",
+              "asientos_vendidos": "9",
+              "asientos_total": "40",
+              "ocupacion_pct": "22.5"
+            },
+            {
+              "corrida_id": 13143,
+              "fecha_hora_salida": "2026-12-23 15:55:00",
+              "ruta": "TAPACHULA - TUXTLA GUTIÉRREZ",
+              "asientos_vendidos": "6",
+              "asientos_total": "27",
+              "ocupacion_pct": "22.2"
+            },
+            {
+              "corrida_id": 1042,
+              "fecha_hora_salida": "2026-12-15 05:20:00",
+              "ruta": "VERACRUZ - CATEMACO",
+              "asientos_vendidos": "10",
+              "asientos_total": "49",
+              "ocupacion_pct": "20.4"
+            },
+            {
+              "corrida_id": 7788,
+              "fecha_hora_salida": "2026-12-20 16:45:00",
+              "ruta": "ACAPULCO - LÁZARO CÁRDENAS",
+              "asientos_vendidos": "5",
+              "asientos_total": "27",
+              "ocupacion_pct": "18.5"
+            },
+            {
+              "corrida_id": 1172,
+              "fecha_hora_salida": "2026-12-15 06:35:00",
+              "ruta": "AXOCHIAPAN - CDMX",
+              "asientos_vendidos": "5",
+              "asientos_total": "27",
+              "ocupacion_pct": "18.5"
+            },
+            {
+              "corrida_id": 13067,
+              "fecha_hora_salida": "2026-12-23 13:00:00",
+              "ruta": "CATEMACO - VERACRUZ",
+              "asientos_vendidos": "5",
+              "asientos_total": "27",
+              "ocupacion_pct": "18.5"
+            }
+          ],
+          "cancelaciones": [
+            {
+              "mes": "2026-12-01",
+              "cancelaciones": 237,
+              "monto": "217995.88"
+            },
+            {
+              "mes": "2026-11-01",
+              "cancelaciones": 151,
+              "monto": "175423.70"
+            },
+            {
+              "mes": "2026-10-01",
+              "cancelaciones": 25,
+              "monto": "30544.50"
+            },
+            {
+              "mes": "2026-09-01",
+              "cancelaciones": 1,
+              "monto": "1206.00"
+            }
+          ]
+        }
+      },
+      "sqlstate": null,
+      "ms": 3857.4,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    },
+    {
+      "id": "TC-023",
+      "module": "Concurrencia",
+      "scenario": "Dos compradores simultáneos por el mismo asiento: sin sobreventa",
+      "input": {
+        "asiento": 30278
+      },
+      "expected": "1 creada + 1 conflicto 409",
+      "obtained": {
+        "exitos": 1,
+        "conflictos": 1,
+        "estados": [
+          201,
+          409
+        ]
+      },
+      "sqlstate": null,
+      "ms": 20.68,
+      "status": "PASS",
+      "evidence": "http://127.0.0.1:8091"
+    }
+  ]
+}

@@ -44,6 +44,8 @@ API REST, consola web con diagrama entidad-relación interactivo y administraci�
 | Consola React Flow | **VERIFICADO** | `/app/` |
 | Conexiones DBeaver | **CONFIGURADO** | `docs/07-user-guides/DBEAVER_USER_GUIDE.md` |
 | Credenciales de producción | **NO EXISTEN** (entorno local; ver `docs/06-installation/PRODUCTION_SECRETS.md`) | — |
+| Windows 10/11 | **SOPORTADO** con Docker Desktop + PowerShell (ver [Windows](#windows)) | `docs/06-installation/INSTALL_WINDOWS.md` |
+| Evidencia de carga y pruebas | **VERIFICADO** | `evidencia/2026-12-11/resumen.md` |
 | Facturación fiscal real (PAC/SAT) | **NO IMPLEMENTADO** (simulada, marcada como tal) | `docs/10-security/SECURITY_ARCHITECTURE.md` |
 
 ---
@@ -199,7 +201,31 @@ systemctl --user daemon-reload
 systemctl --user enable --now ado-api
 ```
 
-### 3. Checklist antes de exponerlo fuera de `127.0.0.1`
+### 3. Windows
+
+La base, la API y la consola son idénticas; los scripts Bash se sustituyen por PowerShell.
+
+```powershell
+# Requisitos: Docker Desktop (contenedores Linux), cliente PostgreSQL 18, Node.js 20+
+pwsh -File scripts\windows\ado.ps1 setup
+pwsh -File scripts\windows\ado.ps1 load
+pwsh -File scripts\windows\ado.ps1 migrate
+pwsh -File scripts\windows\ado.ps1 healthcheck
+
+cd backend; npm install; npm run dev     # http://127.0.0.1:8090/app/
+```
+
+| Linux | Windows |
+|---|---|
+| `scripts/*.sh` | `scripts\windows\ado.ps1 <acción>` |
+| `~/.config/ado/ado.env` | `%USERPROFILE%\.config\ado\ado.env` |
+| `tests/run_tests.sh` | Git Bash, o `node tests\api\run.mjs` |
+| LF | `.gitattributes` fuerza CRLF solo en `.ps1`/`.bat` |
+
+Guía completa, con problemas frecuentes y desinstalación:
+[`docs/06-installation/INSTALL_WINDOWS.md`](docs/06-installation/INSTALL_WINDOWS.md).
+
+### 4. Checklist antes de exponerlo fuera de `127.0.0.1`
 
 1. **Contraseñas nuevas** por entorno (nunca las de este README).
 2. `ssl=on` en PostgreSQL y `hostssl` en `pg_hba.conf`.
@@ -319,6 +345,7 @@ Documentación interactiva: `http://127.0.0.1:8090/docs`.
 ## Documentación
 
 Empieza por [`docs/DOCUMENTATION_INDEX.md`](docs/DOCUMENTATION_INDEX.md).
+La evidencia de carga y pruebas está en [`evidencia/README.md`](evidencia/README.md).
 Incluye arquitectura, diccionario de datos generado del catálogo, reglas de negocio,
 ADR, seguridad, rendimiento medido, runbook, respaldo/recuperación y reporte final.
 
