@@ -17,7 +17,7 @@ API REST, consola web con diagrama entidad-relación interactivo y administraci�
 | 3 | [Arquitectura](#arquitectura) | Diagrama de componentes y stack técnico |
 | 4 | [Los 7 módulos](#los-7-módulos) | Tablas por dominio funcional |
 | 5 | [API REST (resumen)](#api-rest-resumen) | Endpoints principales |
-| 6 | [Documentación](#documentación) | Índice completo de los 49 documentos |
+| 6 | [Documentación](#documentación) | Índice completo de la documentación |
 | 7 | [Nota sobre el alcance](#nota-sobre-el-alcance) | Limitaciones y avisos |
 
 **Enlaces directos:** [Consola web](http://127.0.0.1:8090/app/) ·
@@ -40,6 +40,7 @@ API REST, consola web con diagrama entidad-relación interactivo y administraci�
 | Persistencia tras reinicio | **VERIFICADO** | `evidencia/local/persistencia.txt` |
 | Consola React Flow | **VERIFICADO** | `/app/` |
 | Conexiones DBeaver | **CONFIGURADO** | `docs/07-user-guides/DBEAVER_USER_GUIDE.md` |
+| Credenciales de producción | **NO EXISTEN** (entorno local; ver `docs/06-installation/PRODUCTION_SECRETS.md`) | — |
 | Facturación fiscal real (PAC/SAT) | **NO IMPLEMENTADO** (simulada, marcada como tal) | `docs/10-security/SECURITY_ARCHITECTURE.md` |
 
 ---

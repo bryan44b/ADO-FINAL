@@ -70,6 +70,7 @@ nav:
       - Arch Linux: 06-installation/INSTALL_ARCH_LINUX.md
       - Docker: 06-installation/INSTALL_DOCKER.md
       - Windows: 06-installation/INSTALL_WINDOWS.md
+      - Credenciales: 06-installation/PRODUCTION_SECRETS.md
   - Guías:
       - DBeaver: 07-user-guides/DBEAVER_USER_GUIDE.md
       - Consola web: 07-user-guides/USER_MANUAL.md

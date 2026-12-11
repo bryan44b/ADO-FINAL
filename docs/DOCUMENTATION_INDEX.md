@@ -34,6 +34,7 @@
 - [Arch Linux / Omarchy](06-installation/INSTALL_ARCH_LINUX.md)
 - [Windows (PowerShell original)](06-installation/INSTALL_WINDOWS.md)
 - [Docker Compose](06-installation/INSTALL_DOCKER.md)
+- [Credenciales: qué existe y cómo se crean](06-installation/PRODUCTION_SECRETS.md)
 
 ## 07 · Guías de usuario
 - [Guía de DBeaver](07-user-guides/DBEAVER_USER_GUIDE.md)
