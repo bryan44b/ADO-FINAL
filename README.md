@@ -242,10 +242,10 @@ y [`docs/10-security/SECURITY_ARCHITECTURE.md`](docs/10-security/SECURITY_ARCHIT
 # Ver las contraseñas de esta instalación
 grep -E 'POSTGRES_PASSWORD|ADO_READONLY_PASSWORD' ~/.config/ado/ado.env
 
-# Rotar el rol de lectura: cambia el rol y luego el archivo de entorno
-psql -h 127.0.0.1 -p 5435 -U ado_admin -d ado_final \
-  -c "ALTER ROLE ado_readonly PASSWORD 'nueva_contraseña';"
-# edita ADO_READONLY_PASSWORD en ~/.config/ado/ado.env con el mismo valor
+# Rotación automatizada (actualiza roles, ~/.config/ado/ado.env y backend/.env)
+./scripts/rotate-credentials.sh
+./scripts/rotate-credentials.sh --only readonly
+./scripts/rotate-credentials.sh --restart-api   # además reinicia la API
 ```
 
 DBeaver pedirá la contraseña una vez; si marcas *Save Password* la guarda cifrada en su workspace.
