@@ -8,6 +8,25 @@ Sistema relacional para la operación de autotransporte de pasajeros: **30 tabla
 **restricciones nativas sin triggers ni funciones PL/pgSQL**, datos operativos consistentes,
 API REST, consola web con diagrama entidad-relación interactivo y administración con DBeaver.
 
+## Índice
+
+| # | Sección | Qué encontrarás |
+|---|---|---|
+| 1 | [Estado del proyecto](#estado-del-proyecto) | Qué está verificado y qué queda fuera de alcance |
+| 2 | [Inicio rápido](#inicio-rápido) | Comandos para levantar la base, la API y las pruebas |
+| 3 | [Arquitectura](#arquitectura) | Diagrama de componentes y stack técnico |
+| 4 | [Los 7 módulos](#los-7-módulos) | Tablas por dominio funcional |
+| 5 | [API REST (resumen)](#api-rest-resumen) | Endpoints principales |
+| 6 | [Documentación](#documentación) | Índice completo de los 49 documentos |
+| 7 | [Nota sobre el alcance](#nota-sobre-el-alcance) | Limitaciones y avisos |
+
+**Enlaces directos:** [Consola web](http://127.0.0.1:8090/app/) ·
+[Swagger](http://127.0.0.1:8090/docs) · [Portal de documentación](http://127.0.0.1:8095/) ·
+[ERD global](docs/erd/ado_full.svg) · [Guía de DBeaver](docs/07-user-guides/DBEAVER_USER_GUIDE.md) ·
+[Índice de documentación](docs/DOCUMENTATION_INDEX.md)
+
+## Estado del proyecto
+
 | Componente | Estado | Evidencia |
 |---|---|---|
 | PostgreSQL 18 en Docker (puerto 5435) | **VERIFICADO** | `scripts/status-database.sh` |
