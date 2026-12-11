@@ -14,5 +14,5 @@ Base: $ADO_DB_NAME
 Usuario: $ADO_DB_USER
 Password: definida en $ADO_ENV_FILE (no se versiona)
 EOF
-log "Abriendo DBeaver (perfil ADO-FINAL)"
-exec dbeaver -data "$CFG/workspace" -name "ADO-FINAL"
+log "Abriendo DBeaver con las conexiones ADO-FINAL LOCAL y ADO-FINAL READONLY"
+exec dbeaver -name "ADO-FINAL" "$@"
