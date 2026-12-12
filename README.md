@@ -45,6 +45,7 @@ API REST, consola web con diagrama entidad-relación interactivo y administraci�
 | Conexiones DBeaver | **CONFIGURADO** | `docs/07-user-guides/DBEAVER_USER_GUIDE.md` |
 | Credenciales de producción | **NO EXISTEN** (entorno local; ver `docs/06-installation/PRODUCTION_SECRETS.md`) | — |
 | Windows 10/11 | **SOPORTADO** con Docker Desktop + PowerShell (ver [Windows](#windows)) | `docs/06-installation/INSTALL_WINDOWS.md` |
+| Arranque automático | **CONFIGURADO** con servicios systemd de usuario | `scripts/install-services.sh` |
 | Evidencia de carga y pruebas | **VERIFICADO** | `evidencia/2026-12-11/resumen.md` |
 | Facturación fiscal real (PAC/SAT) | **NO IMPLEMENTADO** (simulada, marcada como tal) | `docs/10-security/SECURITY_ARCHITECTURE.md` |
 
@@ -70,6 +71,10 @@ cd backend && npm install && npm run dev
 
 # 6. Pruebas completas sobre base aislada
 ./tests/run_tests.sh
+
+# 7. O todo de una vez (base + API + portal) y su estado
+./scripts/start-all.sh
+./scripts/status-all.sh
 ```
 
 Abrir la administración gráfica:

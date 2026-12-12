@@ -74,6 +74,30 @@ cd backend && npm run build && npm start
 cd ../frontend && npm install && npm run build   # genera backend/web
 ```
 
+## 4b. Arranque automático (servicios systemd de usuario)
+
+Para que la API y el portal vuelvan solos tras cada inicio de sesión:
+
+```bash
+./scripts/install-services.sh     # compila, instala y habilita ado-api y ado-docs
+./scripts/status-all.sh           # estado consolidado
+./scripts/start-all.sh            # arranca base + API + portal (idempotente)
+```
+
+| Unidad | Puerto | Comando |
+|---|---|---|
+| `ado-api.service` | 8090 | `node dist/server.js` (build de producción) |
+| `ado-docs.service` | 8095 | `mkdocs serve` |
+
+```bash
+systemctl --user status ado-api ado-docs
+journalctl --user -u ado-api -f
+systemctl --user restart ado-api
+```
+
+El contenedor de PostgreSQL ya arranca solo (`restart: unless-stopped`).
+Si necesitas que los servicios corran sin iniciar sesión: `loginctl enable-linger $USER`.
+
 ## 5. DBeaver
 
 ```bash

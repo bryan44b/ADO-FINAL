@@ -67,6 +67,13 @@
 | Restauración | 30 tablas, 4,181 boletos, 3,618,441 asientos |
 | Reinicio del contenedor | datos intactos |
 
+## 5b. Operación
+
+- Servicios de usuario instalados: `ado-api.service` (8090) y `ado-docs.service` (8095),
+  habilitados en `default.target` → arrancan al iniciar sesión.
+- `scripts/start-all.sh` (idempotente) y `scripts/status-all.sh` (exit 1 si algo cae).
+- PostgreSQL vuelve solo por `restart: unless-stopped`.
+
 ## 6. Pendientes y bloqueos
 
 | Tema | Estado |

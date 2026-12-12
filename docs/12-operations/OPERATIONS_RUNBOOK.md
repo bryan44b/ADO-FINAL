@@ -10,6 +10,15 @@
 | Estado | `./scripts/status-database.sh` | 30 tablas |
 | Salud completa | `./scripts/healthcheck.sh` | 6 comprobaciones |
 
+## 1b. Todo el entorno de una vez
+
+| Objetivo | Comando |
+|---|---|
+| Arrancar base + API + portal | `./scripts/start-all.sh` |
+| Estado consolidado | `./scripts/status-all.sh` (exit 1 si algo está caído) |
+| Instalar arranque automático | `./scripts/install-services.sh` |
+| Logs de la API | `journalctl --user -u ado-api -f` |
+
 ## 2. Diagnóstico de conexiones
 
 ```sql
