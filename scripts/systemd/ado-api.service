@@ -8,7 +8,11 @@ WorkingDirectory=__ROOT__/backend
 EnvironmentFile=%h/.config/ado/ado.env
 Environment=NODE_ENV=production
 Environment=PATH=%h/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin
+# Despierta Docker (socket activation) y arranca el contenedor si no está activo.
+# Es idempotente: si ya corre, no hace nada.
+ExecStartPre=/usr/bin/docker start ado-postgres
 ExecStart=/usr/bin/env node dist/server.js
+TimeoutStartSec=120
 Restart=on-failure
 RestartSec=3
 StandardOutput=append:/tmp/ado-api.log

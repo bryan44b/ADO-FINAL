@@ -27,3 +27,5 @@ coverage/
 site/
 .venv-docs/
 backend/web/
+mirror/node_modules/
+mirror/sync.log
