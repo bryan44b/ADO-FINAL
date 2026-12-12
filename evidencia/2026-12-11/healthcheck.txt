@@ -1,0 +1,7 @@
+[1;32m[ok ][0m contenedor healthy (healthy)
+[1;32m[ok ][0m conexion psql (1)
+[1;32m[ok ][0m 30 tablas de negocio (30)
+[1;32m[ok ][0m extension btree_gist (1)
+[1;32m[ok ][0m zona horaria (America/Mexico_City)
+[1;32m[ok ][0m sin triggers de usuario (0)
+[1;32m[ok ][0m migraciones aplicadas (3)

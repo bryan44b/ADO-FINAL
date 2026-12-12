@@ -1,0 +1,44 @@
+---
+title: 01 · Geografía, rutas y terminales — ADO-FINAL
+---
+erDiagram
+  direction LR
+  %% estado — 16 filas
+  estado {
+    integer estado_id PK
+    character_varying32 nombre
+    character_varying4 codigo_estado
+  }
+  %% ciudad — 310 filas
+  ciudad {
+    integer ciudad_id PK
+    character_varying80 nombre
+    integer estado_id FK
+  }
+  %% terminal — 394 filas
+  terminal {
+    integer terminal_id PK
+    character_varying50 nombre
+    text direccion
+    integer ciudad_id FK
+  }
+  %% ruta — 5516 filas
+  ruta {
+    integer ruta_id PK
+    character_varying100 nombre
+  }
+  %% tramo — 5890 filas
+  tramo {
+    integer tramo_id PK
+    integer ruta_id FK
+    integer terminal_origen_id FK
+    integer terminal_destino_id FK
+    smallint secuencia
+    integer min_salida
+    integer min_llegada
+  }
+  estado ||--o{ ciudad : "estado_id"
+  ciudad ||--o{ terminal : "ciudad_id"
+  ruta ||--o{ tramo : "ruta_id"
+  terminal ||--o{ tramo : "terminal_origen_id"
+  terminal ||--o{ tramo : "terminal_destino_id"

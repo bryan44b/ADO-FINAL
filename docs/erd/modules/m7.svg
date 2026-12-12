@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="1683" viewBox="0 0 420 1683" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.28"/></filter></defs>
+<rect width="100%" height="100%" fill="#0b1220"/>
+<text x="60" y="44" fill="#e2e8f0" font-size="26" font-weight="700">07 · Venta, boletos y ledger</text>
+<text x="60" y="68" fill="#7c8aa5" font-size="13">Base ado_final · PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) · 30 tablas · generado 2026-12-11T04:29:14</text>
+<path d="M210,376 C210,376 210,330 210,330" fill="none" stroke="#fb923c" stroke-opacity="0.42" stroke-width="1.3"/>
+<path d="M210,638 C210,638 210,592 210,592" fill="none" stroke="#fb923c" stroke-opacity="0.42" stroke-width="1.3"/>
+<path d="M210,764 C210,764 210,330 210,330" fill="none" stroke="#fb923c" stroke-opacity="0.42" stroke-width="1.3"/>
+<path d="M210,975 C210,975 210,592 210,592" fill="none" stroke="#fb923c" stroke-opacity="0.42" stroke-width="1.3"/>
+<path d="M210,975 C210,975 210,1123 210,1123" fill="none" stroke="#fb923c" stroke-opacity="0.42" stroke-width="1.3"/>
+<path d="M210,1169 C210,1169 210,1123 210,1123" fill="none" stroke="#fb923c" stroke-opacity="0.42" stroke-width="1.3"/>
+<path d="M210,1363 C210,1363 210,1317 210,1317" fill="none" stroke="#fb923c" stroke-opacity="0.42" stroke-width="1.3"/>
+<path d="M210,1363 C210,1363 210,929 210,929" fill="none" stroke="#fb923c" stroke-opacity="0.42" stroke-width="1.3"/>
+<text x="60" y="114" fill="#fb923c" font-size="13" font-weight="700" letter-spacing=".4">07 · Venta, boletos y ledger</text>
+<g filter="url(#sh)">
+<rect x="60" y="148" width="300" height="182" rx="8" fill="#111c31" stroke="#fb923c" stroke-width="1.6"/>
+<path d="M60,182 h300" stroke="#fb923c" stroke-opacity=".45"/>
+<rect x="60" y="148" width="300" height="34" rx="8" fill="#fb923c" fill-opacity=".16"/>
+<text x="72" y="170" fill="#eaf2ff" font-size="14" font-weight="700">carrito_reservacion</text>
+<text x="348" y="170" fill="#fb923c" font-size="10.5" text-anchor="end">2500 filas</text>
+<text x="70" y="196" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="196" fill="#dbe6f5" font-size="11">reservacion_id</text>
+<text x="350" y="196" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="213" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="213" fill="#dbe6f5" font-size="11">cliente_id</text>
+<text x="350" y="213" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="230" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="230" fill="#dbe6f5" font-size="11">clave_reservacion</text>
+<text x="350" y="230" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(10)</text>
+<text x="70" y="247" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="247" fill="#dbe6f5" font-size="11">fecha_creacion</text>
+<text x="350" y="247" fill="#7c8aa5" font-size="9.5" text-anchor="end">timestamp without time zone</text>
+<text x="70" y="264" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="264" fill="#dbe6f5" font-size="11">expira_en</text>
+<text x="350" y="264" fill="#7c8aa5" font-size="9.5" text-anchor="end">timestamp without time zone</text>
+<text x="70" y="281" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="281" fill="#dbe6f5" font-size="11">total</text>
+<text x="350" y="281" fill="#7c8aa5" font-size="9.5" text-anchor="end">numeric(10,2)</text>
+<text x="70" y="298" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="298" fill="#dbe6f5" font-size="11">estado</text>
+<text x="350" y="298" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+<text x="70" y="315" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="315" fill="#dbe6f5" font-size="11">canal_venta</text>
+<text x="350" y="315" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+</g>
+<g filter="url(#sh)">
+<rect x="60" y="376" width="300" height="216" rx="8" fill="#111c31" stroke="#fb923c" stroke-width="1.6"/>
+<path d="M60,410 h300" stroke="#fb923c" stroke-opacity=".45"/>
+<rect x="60" y="376" width="300" height="34" rx="8" fill="#fb923c" fill-opacity=".16"/>
+<text x="72" y="398" fill="#eaf2ff" font-size="14" font-weight="700">detalle_carrito</text>
+<text x="348" y="398" fill="#fb923c" font-size="10.5" text-anchor="end">4316 filas</text>
+<text x="70" y="424" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="424" fill="#dbe6f5" font-size="11">detalle_id</text>
+<text x="350" y="424" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="441" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="441" fill="#dbe6f5" font-size="11">reservacion_id</text>
+<text x="350" y="441" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="458" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="458" fill="#dbe6f5" font-size="11">tarifa_id</text>
+<text x="350" y="458" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="475" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="475" fill="#dbe6f5" font-size="11">tipo_tarifa_id</text>
+<text x="350" y="475" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="492" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="492" fill="#dbe6f5" font-size="11">categoria_id</text>
+<text x="350" y="492" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="509" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="509" fill="#dbe6f5" font-size="11">nombre_pasajero</text>
+<text x="350" y="509" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(60)</text>
+<text x="70" y="526" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="526" fill="#dbe6f5" font-size="11">apellidos_pasajero</text>
+<text x="350" y="526" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(100)</text>
+<text x="70" y="543" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="543" fill="#dbe6f5" font-size="11">precio</text>
+<text x="350" y="543" fill="#7c8aa5" font-size="9.5" text-anchor="end">numeric(10,2)</text>
+<text x="70" y="560" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="560" fill="#dbe6f5" font-size="11">seguro</text>
+<text x="350" y="560" fill="#7c8aa5" font-size="9.5" text-anchor="end">boolean</text>
+<text x="70" y="577" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="577" fill="#dbe6f5" font-size="11">estado</text>
+<text x="350" y="577" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+</g>
+<g filter="url(#sh)">
+<rect x="60" y="638" width="300" height="80" rx="8" fill="#111c31" stroke="#fb923c" stroke-width="1.6"/>
+<path d="M60,672 h300" stroke="#fb923c" stroke-opacity=".45"/>
+<rect x="60" y="638" width="300" height="34" rx="8" fill="#fb923c" fill-opacity=".16"/>
+<text x="72" y="660" fill="#eaf2ff" font-size="14" font-weight="700">detalle_disponibilidad</text>
+<text x="348" y="660" fill="#fb923c" font-size="10.5" text-anchor="end">5271 filas</text>
+<text x="70" y="686" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="686" fill="#dbe6f5" font-size="11">detalle_id</text>
+<text x="350" y="686" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="703" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="703" fill="#dbe6f5" font-size="11">disponibilidad_id</text>
+<text x="350" y="703" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+</g>
+<g filter="url(#sh)">
+<rect x="60" y="764" width="300" height="165" rx="8" fill="#111c31" stroke="#fb923c" stroke-width="1.6"/>
+<path d="M60,798 h300" stroke="#fb923c" stroke-opacity=".45"/>
+<rect x="60" y="764" width="300" height="34" rx="8" fill="#fb923c" fill-opacity=".16"/>
+<text x="72" y="786" fill="#eaf2ff" font-size="14" font-weight="700">pago</text>
+<text x="348" y="786" fill="#fb923c" font-size="10.5" text-anchor="end">2621 filas</text>
+<text x="70" y="812" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="812" fill="#dbe6f5" font-size="11">pago_id</text>
+<text x="350" y="812" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="829" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="829" fill="#dbe6f5" font-size="11">reservacion_id</text>
+<text x="350" y="829" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="846" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="846" fill="#dbe6f5" font-size="11">metodo_pago</text>
+<text x="350" y="846" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(30)</text>
+<text x="70" y="863" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="863" fill="#dbe6f5" font-size="11">monto</text>
+<text x="350" y="863" fill="#7c8aa5" font-size="9.5" text-anchor="end">numeric(10,2)</text>
+<text x="70" y="880" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="880" fill="#dbe6f5" font-size="11">referencia</text>
+<text x="350" y="880" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(50)</text>
+<text x="70" y="897" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="897" fill="#dbe6f5" font-size="11">fecha_hora</text>
+<text x="350" y="897" fill="#7c8aa5" font-size="9.5" text-anchor="end">timestamp without time zone</text>
+<text x="70" y="914" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="914" fill="#dbe6f5" font-size="11">estado</text>
+<text x="350" y="914" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+</g>
+<g filter="url(#sh)">
+<rect x="60" y="975" width="300" height="148" rx="8" fill="#111c31" stroke="#fb923c" stroke-width="1.6"/>
+<path d="M60,1009 h300" stroke="#fb923c" stroke-opacity=".45"/>
+<rect x="60" y="975" width="300" height="34" rx="8" fill="#fb923c" fill-opacity=".16"/>
+<text x="72" y="997" fill="#eaf2ff" font-size="14" font-weight="700">boleto</text>
+<text x="348" y="997" fill="#fb923c" font-size="10.5" text-anchor="end">4180 filas</text>
+<text x="70" y="1023" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="1023" fill="#dbe6f5" font-size="11">boleto_id</text>
+<text x="350" y="1023" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+<text x="70" y="1040" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="1040" fill="#dbe6f5" font-size="11">folio_factura</text>
+<text x="350" y="1040" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+<text x="70" y="1057" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="1057" fill="#dbe6f5" font-size="11">detalle_id</text>
+<text x="350" y="1057" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="1074" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="1074" fill="#dbe6f5" font-size="11">boleto_reemplazado_id</text>
+<text x="350" y="1074" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+<text x="70" y="1091" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="1091" fill="#dbe6f5" font-size="11">estado</text>
+<text x="350" y="1091" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+<text x="70" y="1108" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="1108" fill="#dbe6f5" font-size="11">fecha_emision</text>
+<text x="350" y="1108" fill="#7c8aa5" font-size="9.5" text-anchor="end">timestamp without time zone</text>
+</g>
+<g filter="url(#sh)">
+<rect x="60" y="1169" width="300" height="148" rx="8" fill="#111c31" stroke="#fb923c" stroke-width="1.6"/>
+<path d="M60,1203 h300" stroke="#fb923c" stroke-opacity=".45"/>
+<rect x="60" y="1169" width="300" height="34" rx="8" fill="#fb923c" fill-opacity=".16"/>
+<text x="72" y="1191" fill="#eaf2ff" font-size="14" font-weight="700">cancelacion</text>
+<text x="348" y="1191" fill="#fb923c" font-size="10.5" text-anchor="end">412 filas</text>
+<text x="70" y="1217" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="1217" fill="#dbe6f5" font-size="11">cancelacion_id</text>
+<text x="350" y="1217" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="1234" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="1234" fill="#dbe6f5" font-size="11">boleto_id</text>
+<text x="350" y="1234" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+<text x="70" y="1251" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="1251" fill="#dbe6f5" font-size="11">fecha_cancelacion</text>
+<text x="350" y="1251" fill="#7c8aa5" font-size="9.5" text-anchor="end">timestamp without time zone</text>
+<text x="70" y="1268" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="1268" fill="#dbe6f5" font-size="11">motivo</text>
+<text x="350" y="1268" fill="#7c8aa5" font-size="9.5" text-anchor="end">text</text>
+<text x="70" y="1285" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="1285" fill="#dbe6f5" font-size="11">monto_reembolso</text>
+<text x="350" y="1285" fill="#7c8aa5" font-size="9.5" text-anchor="end">numeric(10,2)</text>
+<text x="70" y="1302" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="1302" fill="#dbe6f5" font-size="11">estado_reembolso</text>
+<text x="350" y="1302" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+</g>
+<g filter="url(#sh)">
+<rect x="60" y="1363" width="300" height="182" rx="8" fill="#111c31" stroke="#fb923c" stroke-width="1.6"/>
+<path d="M60,1397 h300" stroke="#fb923c" stroke-opacity=".45"/>
+<rect x="60" y="1363" width="300" height="34" rx="8" fill="#fb923c" fill-opacity=".16"/>
+<text x="72" y="1385" fill="#eaf2ff" font-size="14" font-weight="700">detalle_saldo_max</text>
+<text x="348" y="1385" fill="#fb923c" font-size="10.5" text-anchor="end">428 filas</text>
+<text x="70" y="1411" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="1411" fill="#dbe6f5" font-size="11">detalle_saldo_id</text>
+<text x="350" y="1411" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="1428" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="1428" fill="#dbe6f5" font-size="11">cancelacion_id</text>
+<text x="350" y="1428" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="1445" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="1445" fill="#dbe6f5" font-size="11">saldo_max_id</text>
+<text x="350" y="1445" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="1462" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="1462" fill="#dbe6f5" font-size="11">pago_id</text>
+<text x="350" y="1462" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="1479" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="1479" fill="#dbe6f5" font-size="11">tipo_movimiento</text>
+<text x="350" y="1479" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+<text x="70" y="1496" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="1496" fill="#dbe6f5" font-size="11">monto</text>
+<text x="350" y="1496" fill="#7c8aa5" font-size="9.5" text-anchor="end">numeric(10,2)</text>
+<text x="70" y="1513" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="1513" fill="#dbe6f5" font-size="11">fecha_hora</text>
+<text x="350" y="1513" fill="#7c8aa5" font-size="9.5" text-anchor="end">timestamp without time zone</text>
+<text x="70" y="1530" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="1530" fill="#dbe6f5" font-size="11">descripcion</text>
+<text x="350" y="1530" fill="#7c8aa5" font-size="9.5" text-anchor="end">text</text>
+</g>
+</svg>

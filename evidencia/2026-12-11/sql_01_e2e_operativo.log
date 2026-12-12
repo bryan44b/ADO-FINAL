@@ -1,0 +1,7 @@
+ set_config 
+------------
+ auto
+(1 row)
+
+psql:/home/tramas/Projects/ADO-FINAL/tests/01_e2e_operativo.sql:403: NOTICE:  E2E_MODE=FULL: Stage 6 & factura populated; executing read-only operational verification (0 synthetic rows).
+psql:/home/tramas/Projects/ADO-FINAL/tests/01_e2e_operativo.sql:1179: NOTICE:  01_e2e_operativo.sql PASSED (rolling back transaction cleanly).

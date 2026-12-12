@@ -1,0 +1,16 @@
+[Unit]
+Description=ADO-FINAL portal de documentación (MkDocs)
+Documentation=file://__ROOT__/docs/DOCUMENTATION_INDEX.md
+
+[Service]
+Type=simple
+WorkingDirectory=__ROOT__
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=__ROOT__/.venv-docs/bin/mkdocs serve -a 127.0.0.1:8095
+Restart=on-failure
+RestartSec=3
+StandardOutput=append:/tmp/ado-docs.log
+StandardError=append:/tmp/ado-docs.log
+
+[Install]
+WantedBy=default.target

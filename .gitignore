@@ -1,0 +1,31 @@
+# Credenciales y datos locales (nunca se versionan)
+.env
+.env.*
+!.env.example
+
+# Datos y respaldos
+backups/
+*.dump
+*.sql.gz
+evidencia/local/
+
+# Backend / Frontend
+node_modules/
+dist/
+build/
+*.log
+# La evidencia versionada sí incluye sus logs
+!evidencia/*/*.log
+coverage/
+
+# Editores / SO
+.vscode/settings.json
+.idea/
+.DS_Store
+
+# Documentación generada
+site/
+.venv-docs/
+backend/web/
+mirror/node_modules/
+mirror/sync.log

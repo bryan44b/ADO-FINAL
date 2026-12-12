@@ -1,0 +1,6 @@
+psql:/home/tramas/Projects/ADO-FINAL/tests/02_e2e_transaccional.sql:230: NOTICE:  Workflow 1 PASSED (booking, seguro, Infante, retry, split saldo_max, CFDI, ledger cargo).
+psql:/home/tramas/Projects/ADO-FINAL/tests/02_e2e_transaccional.sql:362: NOTICE:  Workflow 2 PASSED (100%/80%/50% refund tiers, seat release, wallet abono reconciliation, 0.00 drain).
+psql:/home/tramas/Projects/ADO-FINAL/tests/02_e2e_transaccional.sql:508: NOTICE:  Workflow 3 PASSED (de_paso disjoint segment reuse A->B + B->C and ticket exchange cambiado).
+psql:/home/tramas/Projects/ADO-FINAL/tests/02_e2e_transaccional.sql:568: NOTICE:  Workflow 4 PASSED (exact +2h cart expiration & seat release).
+psql:/home/tramas/Projects/ADO-FINAL/tests/02_e2e_transaccional.sql:650: NOTICE:  Workflow 5 PASSED (NOM-087 >300m run, new customer/wallet/contribuyente, setval nextval checks).
+psql:/home/tramas/Projects/ADO-FINAL/tests/02_e2e_transaccional.sql:656: NOTICE:  02_e2e_transaccional.sql PASSED (rolling back all workflows cleanly).

@@ -1,0 +1,33 @@
+---
+title: 06 · Facturación — ADO-FINAL
+---
+erDiagram
+  direction LR
+  %% contribuyente — 50 filas
+  contribuyente {
+    integer contribuyente_id PK
+    integer cuenta_id FK
+    character_varying13 rfc
+    character_varying150 razon_social
+    character_varying5 regimen_fiscal
+    character_varying5 uso_cfdi
+    character_varying10 codigo_postal
+    character_varying100 correo
+  }
+  %% factura — 2000 filas
+  factura {
+    character_varying20 folio_factura PK
+    uuid uuid_sat
+    integer contribuyente_id FK
+    character_varying13 rfc
+    character_varying150 razon_social
+    character_varying5 regimen_fiscal
+    character_varying5 uso_cfdi
+    character_varying10 codigo_postal
+    numeric10,2 subtotal
+    numeric10,2 impuestos
+    numeric10,2 total
+    timestamp_without_time_zone fecha
+    character_varying30 estatus
+  }
+  contribuyente ||--o{ factura : "contribuyente_id"

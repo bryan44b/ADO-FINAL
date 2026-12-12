@@ -1,0 +1,356 @@
+Timing is off.
+Pager usage is off.
+SET
+#### 1. Búsqueda de corridas por origen/destino (API /api/corridas)
+                                                                                  QUERY PLAN                                                                                   
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=260.30..260.32 rows=7 width=36) (actual time=2.258..2.269 rows=50.00 loops=1)
+   Buffers: shared hit=738 read=55
+   ->  Sort  (cost=260.30..260.32 rows=7 width=36) (actual time=2.256..2.264 rows=50.00 loops=1)
+         Sort Key: c.fecha_hora_salida
+         Sort Method: top-N heapsort  Memory: 30kB
+         Buffers: shared hit=738 read=55
+         ->  Nested Loop  (cost=119.85..260.21 rows=7 width=36) (actual time=0.525..2.163 rows=111.00 loops=1)
+               Buffers: shared hit=735 read=55
+               ->  Nested Loop  (cost=119.72..259.18 rows=7 width=40) (actual time=0.510..2.007 rows=111.00 loops=1)
+                     Buffers: shared hit=513 read=55
+                     ->  Nested Loop  (cost=119.43..257.03 rows=7 width=38) (actual time=0.477..1.334 rows=111.00 loops=1)
+                           Buffers: shared hit=234 read=1
+                           ->  Nested Loop  (cost=119.14..255.43 rows=1 width=34) (actual time=0.453..0.848 rows=4.00 loops=1)
+                                 Buffers: shared hit=115 read=1
+                                 ->  Nested Loop  (cost=118.99..247.26 rows=1 width=38) (actual time=0.446..0.831 rows=4.00 loops=1)
+                                       Buffers: shared hit=107 read=1
+                                       ->  Nested Loop  (cost=118.84..239.08 rows=1 width=42) (actual time=0.409..0.781 rows=4.00 loops=1)
+                                             Join Filter: (r.ruta_id = to_.ruta_id)
+                                             Buffers: shared hit=99 read=1
+                                             ->  Hash Join  (cost=118.56..236.44 rows=1 width=16) (actual time=0.386..0.722 rows=4.00 loops=1)
+                                                   Hash Cond: (td.ruta_id = to_.ruta_id)
+                                                   Join Filter: (td.secuencia >= to_.secuencia)
+                                                   Rows Removed by Join Filter: 1
+                                                   Buffers: shared hit=88
+                                                   ->  Seq Scan on tramo td  (cost=0.00..117.62 rows=98 width=10) (actual time=0.025..0.339 rows=98.00 loops=1)
+                                                         Filter: (terminal_destino_id = 147)
+                                                         Rows Removed by Filter: 5792
+                                                         Buffers: shared hit=44
+                                                   ->  Hash  (cost=117.62..117.62 rows=75 width=10) (actual time=0.348..0.348 rows=75.00 loops=1)
+                                                         Buckets: 1024  Batches: 1  Memory Usage: 12kB
+                                                         Buffers: shared hit=44
+                                                         ->  Seq Scan on tramo to_  (cost=0.00..117.62 rows=75 width=10) (actual time=0.004..0.326 rows=75.00 loops=1)
+                                                               Filter: (terminal_origen_id = 159)
+                                                               Rows Removed by Filter: 5815
+                                                               Buffers: shared hit=44
+                                             ->  Index Scan using pk_ruta on ruta r  (cost=0.28..2.63 rows=1 width=26) (actual time=0.012..0.012 rows=1.00 loops=4)
+                                                   Index Cond: (ruta_id = td.ruta_id)
+                                                   Index Searches: 4
+                                                   Buffers: shared hit=11 read=1
+                                       ->  Index Only Scan using pk_terminal on terminal t_dest  (cost=0.15..8.17 rows=1 width=4) (actual time=0.011..0.011 rows=1.00 loops=4)
+                                             Index Cond: (terminal_id = 159)
+                                             Heap Fetches: 4
+                                             Index Searches: 4
+                                             Buffers: shared hit=8
+                                 ->  Index Only Scan using pk_terminal on terminal tdes  (cost=0.15..8.17 rows=1 width=4) (actual time=0.002..0.003 rows=1.00 loops=4)
+                                       Index Cond: (terminal_id = 147)
+                                       Heap Fetches: 4
+                                       Index Searches: 4
+                                       Buffers: shared hit=8
+                           ->  Index Scan using ix_corrida_ruta on corrida c  (cost=0.29..1.43 rows=17 width=20) (actual time=0.014..0.117 rows=27.75 loops=4)
+                                 Index Cond: (ruta_id = r.ruta_id)
+                                 Filter: (((estado)::text = ANY ('{programada,abordando}'::text[])) AND (fecha_hora_salida > now()))
+                                 Index Searches: 4
+                                 Buffers: shared hit=119
+                     ->  Index Scan using pk_autobus on autobus a  (cost=0.29..0.31 rows=1 width=10) (actual time=0.006..0.006 rows=1.00 loops=111)
+                           Index Cond: (autobus_id = c.autobus_id)
+                           Index Searches: 111
+                           Buffers: shared hit=279 read=54
+               ->  Index Only Scan using pk_marca on marca m  (cost=0.13..0.15 rows=1 width=4) (actual time=0.001..0.001 rows=1.00 loops=111)
+                     Index Cond: (marca_id = a.marca_id)
+                     Heap Fetches: 111
+                     Index Searches: 111
+                     Buffers: shared hit=222
+ Planning:
+   Buffers: shared hit=665 read=20 dirtied=1
+ Planning Time: 8.558 ms
+ Execution Time: 2.423 ms
+(67 rows)
+
+#### 2. Disponibilidad de asientos de una corrida (mapa de asientos)
+                                                                               QUERY PLAN                                                                                
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=339.06..339.09 rows=1 width=7) (actual time=0.155..0.170 rows=27.00 loops=1)
+   Group Key: s.asiento_id
+   Filter: (count(d.*) = 1)
+   Buffers: shared hit=115
+   ->  Sort  (cost=339.06..339.07 rows=1 width=62) (actual time=0.147..0.149 rows=27.00 loops=1)
+         Sort Key: s.asiento_id
+         Sort Method: quicksort  Memory: 26kB
+         Buffers: shared hit=115
+         ->  Nested Loop  (cost=0.86..339.05 rows=1 width=62) (actual time=0.031..0.123 rows=27.00 loops=1)
+               Buffers: shared hit=112
+               ->  Index Scan using ix_asiento_corrida on asiento s  (cost=0.43..9.11 rows=39 width=6) (actual time=0.007..0.013 rows=27.00 loops=1)
+                     Index Cond: (corrida_id = 792)
+                     Index Searches: 1
+                     Buffers: shared hit=4
+               ->  Index Scan using uq_disponibilidad_asiento_tramo on disponibilidad d  (cost=0.43..8.45 rows=1 width=60) (actual time=0.003..0.004 rows=1.00 loops=27)
+                     Index Cond: ((asiento_id = s.asiento_id) AND (tramo_id = ANY ('{14}'::integer[])))
+                     Index Searches: 27
+                     Buffers: shared hit=108
+ Planning:
+   Buffers: shared hit=161
+ Planning Time: 0.709 ms
+ Execution Time: 0.210 ms
+(22 rows)
+
+#### 3. Tarifa vigente por par y marca
+                                                                     QUERY PLAN                                                                     
+----------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.29..8.32 rows=1 width=13) (actual time=0.018..0.019 rows=1.00 loops=1)
+   Buffers: shared hit=3
+   ->  Index Scan Backward using uq_tarifa_tramo_vigencia on tarifa  (cost=0.29..8.32 rows=1 width=13) (actual time=0.017..0.017 rows=1.00 loops=1)
+         Index Cond: ((terminal_origen_id = 159) AND (terminal_destino_id = 147) AND (marca_id = 2) AND (vigencia_inicio <= CURRENT_DATE))
+         Filter: (CURRENT_DATE <= vigencia_fin)
+         Index Searches: 1
+         Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=115 read=1
+ Planning Time: 0.389 ms
+ Execution Time: 0.035 ms
+(11 rows)
+
+#### 4. Historial de boletos de un cliente
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=194.84..195.01 rows=69 width=37) (actual time=0.956..0.964 rows=42.00 loops=1)
+   Buffers: shared hit=206
+   ->  Sort  (cost=194.84..195.01 rows=69 width=37) (actual time=0.954..0.959 rows=42.00 loops=1)
+         Sort Key: b.fecha_emision DESC
+         Sort Method: quicksort  Memory: 27kB
+         Buffers: shared hit=206
+         ->  Nested Loop  (cost=61.32..192.73 rows=69 width=37) (actual time=0.095..0.927 rows=42.00 loops=1)
+               Buffers: shared hit=206
+               ->  Hash Join  (cost=61.04..167.55 rows=71 width=9) (actual time=0.089..0.782 rows=42.00 loops=1)
+                     Hash Cond: (dc.reservacion_id = r.reservacion_id)
+                     Buffers: shared hit=80
+                     ->  Seq Scan on detalle_carrito dc  (cost=0.00..95.16 rows=4316 width=13) (actual time=0.008..0.319 rows=4317.00 loops=1)
+                           Buffers: shared hit=52
+                     ->  Hash  (cost=60.53..60.53 rows=41 width=4) (actual time=0.074..0.075 rows=42.00 loops=1)
+                           Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                           Buffers: shared hit=28
+                           ->  Bitmap Heap Scan on carrito_reservacion r  (cost=4.60..60.53 rows=41 width=4) (actual time=0.015..0.065 rows=42.00 loops=1)
+                                 Recheck Cond: (cliente_id = 1)
+                                 Heap Blocks: exact=26
+                                 Buffers: shared hit=28
+                                 ->  Bitmap Index Scan on ix_carrito_cliente  (cost=0.00..4.59 rows=41 width=0) (actual time=0.007..0.007 rows=44.00 loops=1)
+                                       Index Cond: (cliente_id = 1)
+                                       Index Searches: 1
+                                       Buffers: shared hit=2
+               ->  Index Scan using uq_boleto_detalle on boleto b  (cost=0.28..0.35 rows=1 width=36) (actual time=0.003..0.003 rows=1.00 loops=42)
+                     Index Cond: (detalle_id = dc.detalle_id)
+                     Index Searches: 42
+                     Buffers: shared hit=126
+ Planning:
+   Buffers: shared hit=229
+ Planning Time: 0.753 ms
+ Execution Time: 1.001 ms
+(32 rows)
+
+#### 5. Ingresos por día (reporte administrativo)
+                                                                 QUERY PLAN                                                                 
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=143.47..143.97 rows=200 width=36) (actual time=1.436..1.438 rows=34.00 loops=1)
+   Sort Key: ((date_trunc('day'::text, p.fecha_hora))::date)
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=36
+   ->  HashAggregate  (cost=133.32..135.82 rows=200 width=36) (actual time=1.402..1.414 rows=34.00 loops=1)
+         Group Key: ((date_trunc('day'::text, p.fecha_hora))::date)
+         Batches: 1  Memory Usage: 40kB
+         Buffers: shared hit=33
+         ->  HashAggregate  (cost=108.20..121.73 rows=773 width=57) (actual time=1.275..1.340 rows=165.00 loops=1)
+               Group Key: (date_trunc('day'::text, p.fecha_hora))::date, p.metodo_pago
+               Batches: 1  Memory Usage: 113kB
+               Buffers: shared hit=33
+               ->  Seq Scan on pago p  (cost=0.00..102.40 rows=774 width=22) (actual time=0.017..0.879 rows=986.00 loops=1)
+                     Filter: (((estado)::text = 'aprobado'::text) AND ((date_trunc('day'::text, fecha_hora))::date >= (CURRENT_DATE - 30)))
+                     Rows Removed by Filter: 1636
+                     Buffers: shared hit=33
+ Planning:
+   Buffers: shared hit=118
+ Planning Time: 0.396 ms
+ Execution Time: 1.485 ms
+(20 rows)
+
+#### 6. Búsqueda de cliente por correo (normalizado)
+                                                             QUERY PLAN                                                             
+------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using ix_cliente_correo_lower on cliente  (cost=0.28..8.29 rows=1 width=4) (actual time=0.008..0.009 rows=0.00 loops=1)
+   Index Cond: (lower((correo)::text) = 'cliente0001@example.com'::text)
+   Index Searches: 1
+   Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=47
+ Planning Time: 0.192 ms
+ Execution Time: 0.023 ms
+(8 rows)
+
+#### 7. Reservaciones pendientes por expirar (job de liberación)
+                                                               QUERY PLAN                                                               
+----------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on carrito_reservacion  (cost=8.29..48.82 rows=19 width=12) (actual time=0.008..0.009 rows=0.00 loops=1)
+   Recheck Cond: ((expira_en < (now() + '00:05:00'::interval)) AND ((estado)::text = 'pendiente'::text))
+   Buffers: shared hit=1
+   ->  Bitmap Index Scan on ix_carrito_pendiente_expira  (cost=0.00..8.29 rows=19 width=0) (actual time=0.004..0.004 rows=0.00 loops=1)
+         Index Cond: (expira_en < (now() + '00:05:00'::interval))
+         Index Searches: 1
+         Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=9
+ Planning Time: 0.096 ms
+ Execution Time: 0.018 ms
+(11 rows)
+
+================= MISMO PLAN SIN ÍNDICES =================
+BEGIN
+SET
+SET
+SET
+#### 1b. Corridas por origen/destino sin índices
+                                                                                 QUERY PLAN                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=3340.17..3340.19 rows=7 width=36) (actual time=19.648..19.665 rows=50.00 loops=1)
+   Buffers: shared hit=1076 read=25
+   ->  Sort  (cost=3340.17..3340.19 rows=7 width=36) (actual time=19.646..19.660 rows=50.00 loops=1)
+         Sort Key: c.fecha_hora_salida
+         Sort Method: top-N heapsort  Memory: 30kB
+         Buffers: shared hit=1076 read=25
+         ->  Nested Loop  (cost=3118.74..3340.08 rows=7 width=36) (actual time=17.758..19.603 rows=111.00 loops=1)
+               Buffers: shared hit=1076 read=25
+               ->  Seq Scan on terminal tdes  (cost=0.00..10.93 rows=1 width=4) (actual time=0.090..0.106 rows=1.00 loops=1)
+                     Filter: (terminal_id = 147)
+                     Rows Removed by Filter: 393
+                     Buffers: shared hit=4 read=2
+               ->  Nested Loop  (cost=3118.74..3329.08 rows=7 width=40) (actual time=17.666..19.482 rows=111.00 loops=1)
+                     Buffers: shared hit=1072 read=23
+                     ->  Seq Scan on terminal t_dest  (cost=0.00..10.93 rows=1 width=4) (actual time=0.019..0.055 rows=1.00 loops=1)
+                           Filter: (terminal_id = 159)
+                           Rows Removed by Filter: 393
+                           Buffers: shared hit=5 read=1
+                     ->  Nested Loop  (cost=3118.74..3318.09 rows=7 width=44) (actual time=17.645..19.414 rows=111.00 loops=1)
+                           Join Filter: (m.marca_id = a.marca_id)
+                           Rows Removed by Join Filter: 166
+                           Buffers: shared hit=1067 read=22
+                           ->  Hash Join  (cost=3118.74..3316.69 rows=7 width=48) (actual time=17.621..19.339 rows=111.00 loops=1)
+                                 Hash Cond: (a.autobus_id = c.autobus_id)
+                                 Buffers: shared hit=1066 read=22
+                                 ->  Seq Scan on autobus a  (cost=0.00..166.00 rows=8500 width=10) (actual time=0.003..1.076 rows=8500.00 loops=1)
+                                       Buffers: shared hit=59 read=22
+                                 ->  Hash  (cost=3118.66..3118.66 rows=7 width=46) (actual time=17.608..17.614 rows=111.00 loops=1)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 18kB
+                                       Buffers: shared hit=1007
+                                       ->  Hash Join  (cost=348.29..3118.66 rows=7 width=46) (actual time=1.231..17.572 rows=111.00 loops=1)
+                                             Hash Cond: (c.ruta_id = r.ruta_id)
+                                             Join Filter: (td.secuencia >= to_.secuencia)
+                                             Rows Removed by Join Filter: 23
+                                             Buffers: shared hit=1007
+                                             ->  Hash Join  (cost=118.56..2883.93 rows=1260 width=30) (actual time=0.274..16.561 rows=1364.00 loops=1)
+                                                   Hash Cond: (c.ruta_id = to_.ruta_id)
+                                                   Buffers: shared hit=923
+                                                   ->  Seq Scan on corrida c  (cost=0.00..2523.07 rows=92231 width=20) (actual time=0.038..12.367 rows=92241.00 loops=1)
+                                                         Filter: (((estado)::text = ANY ('{programada,abordando}'::text[])) AND (fecha_hora_salida > now()))
+                                                         Rows Removed by Filter: 1706
+                                                         Buffers: shared hit=879
+                                                   ->  Hash  (cost=117.62..117.62 rows=75 width=10) (actual time=0.206..0.207 rows=75.00 loops=1)
+                                                         Buckets: 1024  Batches: 1  Memory Usage: 12kB
+                                                         Buffers: shared hit=44
+                                                         ->  Seq Scan on tramo to_  (cost=0.00..117.62 rows=75 width=10) (actual time=0.004..0.196 rows=75.00 loops=1)
+                                                               Filter: (terminal_origen_id = 159)
+                                                               Rows Removed by Filter: 5815
+                                                               Buffers: shared hit=44
+                                             ->  Hash  (cost=228.50..228.50 rows=98 width=36) (actual time=0.884..0.886 rows=98.00 loops=1)
+                                                   Buckets: 1024  Batches: 1  Memory Usage: 16kB
+                                                   Buffers: shared hit=84
+                                                   ->  Hash Join  (cost=118.85..228.50 rows=98 width=36) (actual time=0.270..0.862 rows=98.00 loops=1)
+                                                         Hash Cond: (r.ruta_id = td.ruta_id)
+                                                         Buffers: shared hit=84
+                                                         ->  Seq Scan on ruta r  (cost=0.00..95.16 rows=5516 width=26) (actual time=0.003..0.269 rows=5516.00 loops=1)
+                                                               Buffers: shared hit=40
+                                                         ->  Hash  (cost=117.62..117.62 rows=98 width=10) (actual time=0.264..0.264 rows=98.00 loops=1)
+                                                               Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                                                               Buffers: shared hit=44
+                                                               ->  Seq Scan on tramo td  (cost=0.00..117.62 rows=98 width=10) (actual time=0.002..0.250 rows=98.00 loops=1)
+                                                                     Filter: (terminal_destino_id = 147)
+                                                                     Rows Removed by Filter: 5792
+                                                                     Buffers: shared hit=44
+                           ->  Materialize  (cost=0.00..1.06 rows=4 width=4) (actual time=0.000..0.000 rows=2.50 loops=111)
+                                 Storage: Memory  Maximum Storage: 17kB
+                                 Buffers: shared hit=1
+                                 ->  Seq Scan on marca m  (cost=0.00..1.04 rows=4 width=4) (actual time=0.014..0.014 rows=4.00 loops=1)
+                                       Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=82
+ Planning Time: 3.788 ms
+ Execution Time: 19.735 ms
+(73 rows)
+
+#### 3b. Tarifa vigente sin índices
+                                                                                   QUERY PLAN                                                                                   
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=879.01..879.02 rows=1 width=13) (actual time=5.715..5.717 rows=1.00 loops=1)
+   Buffers: shared hit=1 read=185
+   ->  Sort  (cost=879.01..879.02 rows=1 width=13) (actual time=5.714..5.714 rows=1.00 loops=1)
+         Sort Key: vigencia_inicio DESC
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=1 read=185
+         ->  Seq Scan on tarifa  (cost=0.00..879.00 rows=1 width=13) (actual time=5.145..5.704 rows=1.00 loops=1)
+               Filter: ((terminal_origen_id = 159) AND (terminal_destino_id = 147) AND (marca_id = 2) AND (CURRENT_DATE >= vigencia_inicio) AND (CURRENT_DATE <= vigencia_fin))
+               Rows Removed by Filter: 25199
+               Buffers: shared hit=1 read=185
+ Planning Time: 0.147 ms
+ Execution Time: 5.746 ms
+(12 rows)
+
+#### 4b. Historial de boletos sin índices
+                                                                       QUERY PLAN                                                                        
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=299.43..299.61 rows=69 width=37) (actual time=2.140..2.147 rows=42.00 loops=1)
+   Buffers: shared hit=121 read=31
+   ->  Sort  (cost=299.43..299.61 rows=69 width=37) (actual time=2.139..2.144 rows=42.00 loops=1)
+         Sort Key: b.fecha_emision DESC
+         Sort Method: quicksort  Memory: 27kB
+         Buffers: shared hit=121 read=31
+         ->  Hash Join  (cost=196.16..297.33 rows=69 width=37) (actual time=1.604..2.115 rows=42.00 loops=1)
+               Hash Cond: (b.detalle_id = dc.detalle_id)
+               Buffers: shared hit=121 read=31
+               ->  Seq Scan on boleto b  (cost=0.00..84.80 rows=4180 width=36) (actual time=0.011..0.215 rows=4181.00 loops=1)
+                     Buffers: shared hit=43
+               ->  Hash  (cost=195.27..195.27 rows=71 width=9) (actual time=1.588..1.589 rows=42.00 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                     Buffers: shared hit=78 read=31
+                     ->  Hash Join  (cost=88.76..195.27 rows=71 width=9) (actual time=0.965..1.574 rows=42.00 loops=1)
+                           Hash Cond: (dc.reservacion_id = r.reservacion_id)
+                           Buffers: shared hit=78 read=31
+                           ->  Seq Scan on detalle_carrito dc  (cost=0.00..95.16 rows=4316 width=13) (actual time=0.005..0.289 rows=4317.00 loops=1)
+                                 Buffers: shared hit=52
+                           ->  Hash  (cost=88.25..88.25 rows=41 width=4) (actual time=0.955..0.955 rows=42.00 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                                 Buffers: shared hit=26 read=31
+                                 ->  Seq Scan on carrito_reservacion r  (cost=0.00..88.25 rows=41 width=4) (actual time=0.413..0.937 rows=42.00 loops=1)
+                                       Filter: (cliente_id = 1)
+                                       Rows Removed by Filter: 2459
+                                       Buffers: shared hit=26 read=31
+ Planning:
+   Buffers: shared hit=27
+ Planning Time: 0.397 ms
+ Execution Time: 2.187 ms
+(30 rows)
+
+#### 6b. Cliente por correo sin índices
+                                             QUERY PLAN                                              
+-----------------------------------------------------------------------------------------------------
+ Seq Scan on cliente  (cost=0.00..49.00 rows=1 width=4) (actual time=0.628..0.628 rows=0.00 loops=1)
+   Filter: (lower((correo)::text) = 'cliente0001@example.com'::text)
+   Rows Removed by Filter: 2000
+   Buffers: shared hit=19
+ Planning Time: 0.053 ms
+ Execution Time: 0.638 ms
+(6 rows)
+
+ROLLBACK

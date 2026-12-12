@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="1377" viewBox="0 0 420 1377" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.28"/></filter></defs>
+<rect width="100%" height="100%" fill="#0b1220"/>
+<text x="60" y="44" fill="#e2e8f0" font-size="26" font-weight="700">02 · Flota, corridas y asientos</text>
+<text x="60" y="68" fill="#7c8aa5" font-size="13">Base ado_final · PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) · 30 tablas · generado 2026-12-11T04:29:14</text>
+<path d="M210,417 C210,417 210,245 210,245" fill="none" stroke="#60a5fa" stroke-opacity="0.42" stroke-width="1.3"/>
+<path d="M210,417 C210,417 210,371 210,371" fill="none" stroke="#60a5fa" stroke-opacity="0.42" stroke-width="1.3"/>
+<path d="M210,543 C210,543 210,245 210,245" fill="none" stroke="#60a5fa" stroke-opacity="0.42" stroke-width="1.3"/>
+<path d="M210,737 C210,737 210,691 210,691" fill="none" stroke="#60a5fa" stroke-opacity="0.42" stroke-width="1.3"/>
+<path d="M210,965 C210,965 210,919 210,919" fill="none" stroke="#60a5fa" stroke-opacity="0.42" stroke-width="1.3"/>
+<path d="M210,1108 C210,1108 210,1062 210,1062" fill="none" stroke="#60a5fa" stroke-opacity="0.42" stroke-width="1.3"/>
+<text x="60" y="114" fill="#60a5fa" font-size="13" font-weight="700" letter-spacing=".4">02 · Flota, corridas y asientos</text>
+<g filter="url(#sh)">
+<rect x="60" y="148" width="300" height="97" rx="8" fill="#111c31" stroke="#60a5fa" stroke-width="1.6"/>
+<path d="M60,182 h300" stroke="#60a5fa" stroke-opacity=".45"/>
+<rect x="60" y="148" width="300" height="34" rx="8" fill="#60a5fa" fill-opacity=".16"/>
+<text x="72" y="170" fill="#eaf2ff" font-size="14" font-weight="700">marca</text>
+<text x="348" y="170" fill="#60a5fa" font-size="10.5" text-anchor="end">4 filas</text>
+<text x="70" y="196" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="196" fill="#dbe6f5" font-size="11">marca_id</text>
+<text x="350" y="196" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="213" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="213" fill="#dbe6f5" font-size="11">nombre</text>
+<text x="350" y="213" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(50)</text>
+<text x="70" y="230" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="230" fill="#dbe6f5" font-size="11">clase_servicio</text>
+<text x="350" y="230" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(30)</text>
+</g>
+<g filter="url(#sh)">
+<rect x="60" y="291" width="300" height="80" rx="8" fill="#111c31" stroke="#60a5fa" stroke-width="1.6"/>
+<path d="M60,325 h300" stroke="#60a5fa" stroke-opacity=".45"/>
+<rect x="60" y="291" width="300" height="34" rx="8" fill="#60a5fa" fill-opacity=".16"/>
+<text x="72" y="313" fill="#eaf2ff" font-size="14" font-weight="700">amenidad</text>
+<text x="348" y="313" fill="#60a5fa" font-size="10.5" text-anchor="end">18 filas</text>
+<text x="70" y="339" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="339" fill="#dbe6f5" font-size="11">amenidad_id</text>
+<text x="350" y="339" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="356" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="356" fill="#dbe6f5" font-size="11">nombre</text>
+<text x="350" y="356" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(50)</text>
+</g>
+<g filter="url(#sh)">
+<rect x="60" y="417" width="300" height="80" rx="8" fill="#111c31" stroke="#60a5fa" stroke-width="1.6"/>
+<path d="M60,451 h300" stroke="#60a5fa" stroke-opacity=".45"/>
+<rect x="60" y="417" width="300" height="34" rx="8" fill="#60a5fa" fill-opacity=".16"/>
+<text x="72" y="439" fill="#eaf2ff" font-size="14" font-weight="700">marca_amenidad</text>
+<text x="348" y="439" fill="#60a5fa" font-size="10.5" text-anchor="end">33 filas</text>
+<text x="70" y="465" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="465" fill="#dbe6f5" font-size="11">marca_id</text>
+<text x="350" y="465" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="482" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="482" fill="#dbe6f5" font-size="11">amenidad_id</text>
+<text x="350" y="482" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+</g>
+<g filter="url(#sh)">
+<rect x="60" y="543" width="300" height="148" rx="8" fill="#111c31" stroke="#60a5fa" stroke-width="1.6"/>
+<path d="M60,577 h300" stroke="#60a5fa" stroke-opacity=".45"/>
+<rect x="60" y="543" width="300" height="34" rx="8" fill="#60a5fa" fill-opacity=".16"/>
+<text x="72" y="565" fill="#eaf2ff" font-size="14" font-weight="700">autobus</text>
+<text x="348" y="565" fill="#60a5fa" font-size="10.5" text-anchor="end">8500 filas</text>
+<text x="70" y="591" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="591" fill="#dbe6f5" font-size="11">autobus_id</text>
+<text x="350" y="591" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="608" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="608" fill="#dbe6f5" font-size="11">marca_id</text>
+<text x="350" y="608" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="625" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="625" fill="#dbe6f5" font-size="11">matricula</text>
+<text x="350" y="625" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(10)</text>
+<text x="70" y="642" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="642" fill="#dbe6f5" font-size="11">modelo</text>
+<text x="350" y="642" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(50)</text>
+<text x="70" y="659" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="659" fill="#dbe6f5" font-size="11">numero_asientos</text>
+<text x="350" y="659" fill="#7c8aa5" font-size="9.5" text-anchor="end">smallint</text>
+<text x="70" y="676" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="676" fill="#dbe6f5" font-size="11">estado_autobus</text>
+<text x="350" y="676" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+</g>
+<g filter="url(#sh)">
+<rect x="60" y="737" width="300" height="182" rx="8" fill="#111c31" stroke="#60a5fa" stroke-width="1.6"/>
+<path d="M60,771 h300" stroke="#60a5fa" stroke-opacity=".45"/>
+<rect x="60" y="737" width="300" height="34" rx="8" fill="#60a5fa" fill-opacity=".16"/>
+<text x="72" y="759" fill="#eaf2ff" font-size="14" font-weight="700">corrida</text>
+<text x="348" y="759" fill="#60a5fa" font-size="10.5" text-anchor="end">93947 filas</text>
+<text x="70" y="785" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="785" fill="#dbe6f5" font-size="11">corrida_id</text>
+<text x="350" y="785" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="802" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="802" fill="#dbe6f5" font-size="11">autobus_id</text>
+<text x="350" y="802" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="819" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="819" fill="#dbe6f5" font-size="11">ruta_id</text>
+<text x="350" y="819" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="836" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="836" fill="#dbe6f5" font-size="11">fecha_hora_salida</text>
+<text x="350" y="836" fill="#7c8aa5" font-size="9.5" text-anchor="end">timestamp without time zone</text>
+<text x="70" y="853" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="853" fill="#dbe6f5" font-size="11">tipo_corrida</text>
+<text x="350" y="853" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+<text x="70" y="870" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="870" fill="#dbe6f5" font-size="11">estado</text>
+<text x="350" y="870" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+<text x="70" y="887" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="887" fill="#dbe6f5" font-size="11">anden</text>
+<text x="350" y="887" fill="#7c8aa5" font-size="9.5" text-anchor="end">smallint</text>
+<text x="70" y="904" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="904" fill="#dbe6f5" font-size="11">puerta</text>
+<text x="350" y="904" fill="#7c8aa5" font-size="9.5" text-anchor="end">smallint</text>
+</g>
+<g filter="url(#sh)">
+<rect x="60" y="965" width="300" height="97" rx="8" fill="#111c31" stroke="#60a5fa" stroke-width="1.6"/>
+<path d="M60,999 h300" stroke="#60a5fa" stroke-opacity=".45"/>
+<rect x="60" y="965" width="300" height="34" rx="8" fill="#60a5fa" fill-opacity=".16"/>
+<text x="72" y="987" fill="#eaf2ff" font-size="14" font-weight="700">asiento</text>
+<text x="348" y="987" fill="#60a5fa" font-size="10.5" text-anchor="end">3618441 filas</text>
+<text x="70" y="1013" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="1013" fill="#dbe6f5" font-size="11">asiento_id</text>
+<text x="350" y="1013" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="1030" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="1030" fill="#dbe6f5" font-size="11">corrida_id</text>
+<text x="350" y="1030" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="1047" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="1047" fill="#dbe6f5" font-size="11">numero_asiento</text>
+<text x="350" y="1047" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(4)</text>
+</g>
+<g filter="url(#sh)">
+<rect x="60" y="1108" width="300" height="131" rx="8" fill="#111c31" stroke="#60a5fa" stroke-width="1.6"/>
+<path d="M60,1142 h300" stroke="#60a5fa" stroke-opacity=".45"/>
+<rect x="60" y="1108" width="300" height="34" rx="8" fill="#60a5fa" fill-opacity=".16"/>
+<text x="72" y="1130" fill="#eaf2ff" font-size="14" font-weight="700">disponibilidad</text>
+<text x="348" y="1130" fill="#60a5fa" font-size="10.5" text-anchor="end">3969413 filas</text>
+<text x="70" y="1156" fill="#fbbf24" font-size="10.5" font-weight="700">PK</text>
+<text x="94" y="1156" fill="#dbe6f5" font-size="11">disponibilidad_id</text>
+<text x="350" y="1156" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="1173" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="1173" fill="#dbe6f5" font-size="11">asiento_id</text>
+<text x="350" y="1173" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="1190" fill="#7dd3fc" font-size="10.5" font-weight="400">FK</text>
+<text x="94" y="1190" fill="#dbe6f5" font-size="11">tramo_id</text>
+<text x="350" y="1190" fill="#7c8aa5" font-size="9.5" text-anchor="end">integer</text>
+<text x="70" y="1207" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="1207" fill="#dbe6f5" font-size="11">estado</text>
+<text x="350" y="1207" fill="#7c8aa5" font-size="9.5" text-anchor="end">varchar(20)</text>
+<text x="70" y="1224" fill="#c3cfdf" font-size="10.5" font-weight="400">  </text>
+<text x="94" y="1224" fill="#dbe6f5" font-size="11">bloqueo_expira</text>
+<text x="350" y="1224" fill="#7c8aa5" font-size="9.5" text-anchor="end">timestamp without time zone</text>
+</g>
+</svg>

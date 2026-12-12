@@ -1,0 +1,43 @@
+[1;34m[ado][0m 1/5 Clonando esquema y datos a 'ado_final_test' (TEMPLATE ado_final)
+[1;32m[ok ][0m Base de pruebas recreada
+[1;34m[ado][0m 2/5 Verificación de integridad (99_verificacion.sql)
+[1;32m[ok ][0m 53 reglas de integridad OK
+[1;34m[ado][0m 3/5 Suites SQL E2E, transaccional y negativa
+[1;32m[ok ][0m SQL 01_e2e_operativo
+[1;32m[ok ][0m SQL 02_e2e_transaccional
+[1;32m[ok ][0m SQL 03_pruebas_negativas
+[1;34m[ado][0m 4/5 API efímera en 127.0.0.1:8091 sobre 'ado_final_test'
+[1;34m[ado][0m 5/5 Pruebas HTTP positivas, negativas y de concurrencia
+
+ADO-FINAL · pruebas HTTP contra http://127.0.0.1:8091
+────────────────────────────────────────────────────────────
+✅ TC-001 Healthcheck responde 200 y base arriba 
+✅ TC-002 Listado de terminales con jerarquía estado/ciudad 
+✅ TC-003 Búsqueda de corridas por origen/destino con asientos libres 
+✅ TC-004 Mapa de asientos con estado por tramo 
+✅ TC-005 Tarifa vigente devuelve precio base positivo 
+✅ TC-006 Reservación válida bloquea el asiento y congela precio 
+✅ TC-007 Consulta de reservación con detalle y asiento 
+✅ TC-008 Pago con monto distinto al total es rechazado 
+✅ TC-009 Pago aprobado emite boleto y ocupa el asiento 
+✅ TC-010 Consulta de boleto con corrida, ruta y asientos 
+✅ TC-011 Reintento del mismo pago es idempotente (no duplica boletos) 
+✅ TC-012 Cancelación reembolsa al monedero y libera el asiento 
+✅ TC-013 Doble cancelación es bloqueada (idempotencia del reembolso) 
+✅ TC-014 Asiento ya bloqueado no se puede reservar 
+✅ TC-015 Corrida inexistente devuelve 404 
+✅ TC-016 Trayecto inválido en la ruta es rechazado 
+✅ TC-017 Cliente inexistente devuelve 404 
+✅ TC-018 Inyección SQL en parámetro no altera el esquema 
+✅ TC-019 Consola SQL rechaza sentencias de escritura 
+✅ TC-020 Consola SQL rechaza múltiples sentencias 
+✅ TC-021 Consola SQL permite SELECT y limita filas 
+✅ TC-022 Reporte administrativo agrega ingresos y ocupación 
+✅ TC-023 Dos compradores simultáneos por el mismo asiento: sin sobreventa 
+
+────────────────────────────────────────────────────────────
+Total 23 · PASS 23 · FAIL 0 · 100%
+Evidencia: evidencia/local/test_report.json
+[1;32m[ok ][0m Pruebas HTTP aprobadas
+
+[1;32m[ok ][0m BATERÍA COMPLETA APROBADA

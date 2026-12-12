@@ -1,0 +1,31 @@
+---
+title: 03 · Personal y conductores — ADO-FINAL
+---
+erDiagram
+  direction LR
+  %% empleado — 11392 filas
+  empleado {
+    integer empleado_id PK
+    character_varying60 nombre
+    character_varying60 apellido_paterno
+    character_varying60 apellido_materno
+    character_varying30 tipo_empleado
+    integer terminal_id FK
+  }
+  %% conductor — 6915 filas
+  conductor {
+    integer empleado_id PK,FK,FK
+    character_varying30 tipo_empleado FK
+    character_varying50 numero_licencia
+    date vencimiento_licencia
+    character_varying30 estado_actual
+  }
+  %% corrida_conductor — 142135 filas
+  corrida_conductor {
+    integer corrida_id PK,FK
+    integer empleado_id PK,FK
+    character_varying20 rol
+  }
+  empleado ||--o{ conductor : "empleado_id"
+  empleado ||--o{ conductor : "tipo_empleado"
+  conductor ||--o{ corrida_conductor : "empleado_id"

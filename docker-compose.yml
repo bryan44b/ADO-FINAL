@@ -1,0 +1,49 @@
+name: ado-final
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: ado-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${ADO_DB_NAME:-ado_final}
+      POSTGRES_USER: ${ADO_DB_USER:-ado_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD}
+      TZ: America/Mexico_City
+      PGTZ: America/Mexico_City
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+    ports:
+      # Solo loopback: la base no se expone a la red local ni a Internet.
+      - "127.0.0.1:${ADO_DB_PORT:-5435}:5432"
+    volumes:
+      - ado_pgdata:/var/lib/postgresql
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${ADO_DB_USER:-ado_admin} -d ${ADO_DB_NAME:-ado_final}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    shm_size: 256mb
+    command:
+      - postgres
+      - -c
+      - timezone=America/Mexico_City
+      - -c
+      - log_timezone=America/Mexico_City
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - work_mem=16MB
+      - -c
+      - max_connections=100
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - pg_stat_statements.max=5000
+      - -c
+      - pg_stat_statements.track=all
+
+volumes:
+  ado_pgdata:
+    name: ado_pgdata

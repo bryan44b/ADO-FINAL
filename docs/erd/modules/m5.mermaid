@@ -1,0 +1,33 @@
+---
+title: 05 · Clientes y monedero — ADO-FINAL
+---
+erDiagram
+  direction LR
+  %% cliente — 2000 filas
+  cliente {
+    integer cliente_id PK
+    character_varying100 correo
+    character_varying15 numero_celular
+  }
+  %% cuenta — 1400 filas
+  cuenta {
+    integer cuenta_id PK
+    integer cliente_id FK
+    character_varying60 nombre
+    character_varying100 apellidos
+    date fecha_nacimiento
+    character_varying20 genero
+    character_varying10 codigo_postal
+    text password_hash
+  }
+  %% saldo_max — 840 filas
+  saldo_max {
+    integer saldo_max_id PK
+    integer cuenta_id FK
+    numeric10,2 saldo
+    text nip_hash
+    timestamp_without_time_zone fecha_creacion
+    date fecha_vigencia
+  }
+  cliente ||--o{ cuenta : "cliente_id"
+  cuenta ||--o{ saldo_max : "cuenta_id"
