@@ -31,7 +31,7 @@ const pgc = new pg.Client({
   user: process.env.PGUSER ?? "ado_admin",
   password: process.env.PGPASSWORD ?? process.env.POSTGRES_PASSWORD,
 });
-const mongoc = new MongoClient(process.env.MONGO_URI ?? "mongodb://127.0.0.1:27018");
+const mongoc = new MongoClient(process.env.MONGO_URI ?? "mongodb://127.0.0.1:27017");
 const dbName = process.env.MONGO_DB ?? "ado_final";
 
 const fmt = (n) => n.toLocaleString("es-MX");

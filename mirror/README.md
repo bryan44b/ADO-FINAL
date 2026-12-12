@@ -7,7 +7,7 @@ PostgreSQL sigue siendo la fuente de verdad; MongoDB es una réplica para consul
 
 | Dato | Valor |
 |---|---|
-| MongoDB local | `mongodb://127.0.0.1:27018` (mongod 8.0.5 en `~/.local/opt/mongodb`, servicio `ado-mongo`) |
+| MongoDB local | `mongodb://127.0.0.1:27017` (mongod 8.0.5 en `~/.local/opt/mongodb`, servicio `ado-mongo`) |
 | Base | `ado_final` |
 | Colecciones | 30 + `_meta` |
 | Documentos | **7,914,164** (idéntico a PostgreSQL, verificado) |
@@ -21,7 +21,7 @@ Verificación: `npm run verify` (compara `count(*)` de las 30 tablas con `countD
 ### Con mongosh
 
 ```bash
-~/.local/opt/mongosh/bin/mongosh "mongodb://127.0.0.1:27018/ado_final"
+~/.local/opt/mongosh/bin/mongosh "mongodb://127.0.0.1:27017/ado_final"
 ```
 
 ```javascript
@@ -32,13 +32,18 @@ db.getCollection("cliente").countDocuments()    // 2000
 db._meta.findOne()
 ```
 
-### Con MongoDB Compass
+### Con MongoDB Compass (instalado)
 
-Compass no está instalado (su paquete es `.deb` y requiere administrador). Dos opciones:
+Compass 1.46.3 está instalado sin privilegios en `~/.local/opt/compass` y aparece en el menú de
+aplicaciones como **MongoDB Compass**. El servidor escucha en el puerto estándar **27017**, así que
+basta abrir Compass y pulsar *Connect* (New Connection → `mongodb://127.0.0.1:27017`).
 
-1. **Atlas**: si usas tu suscripción, el visor web de Atlas ya muestra la base.
-2. **Local**: descarga Compass desde <https://www.mongodb.com/try/download/compass> y conéctate a
-   `mongodb://127.0.0.1:27018`.
+### DBeaver Community
+
+El paquete Arch de DBeaver 26.2.5 **no incluye la extensión de MongoDB** (solo trae PostgreSQL,
+MySQL y otros). Para ver MongoDB dentro de DBeaver haría falta instalar esa extensión, lo que
+requiere permisos de administrador o una copia de DBeaver en el HOME. Mientras tanto:
+PostgreSQL se administra en DBeaver y la réplica MongoDB en Compass.
 
 ## Sincronizar
 

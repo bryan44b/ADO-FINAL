@@ -45,7 +45,7 @@ const SKIP = opt("skip") ? String(opt("skip")).split(",") : [];
 const APPEND = Boolean(opt("append", false));
 const MAX_ROWS = Number(opt("max", 0)) || 0;
 const BATCH = Number(opt("batch", 2000)) || 2000;
-const MONGO_URI = process.env.MONGO_URI ?? "mongodb://127.0.0.1:27018";
+const MONGO_URI = process.env.MONGO_URI ?? "mongodb://127.0.0.1:27017";
 const MONGO_DB = process.env.MONGO_DB ?? "ado_final";
 
 const pgClient = new pg.Client({
